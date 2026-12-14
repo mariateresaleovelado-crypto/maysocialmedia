@@ -137,7 +137,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 @media(max-width:760px){.pg{flex-basis:86%}.pages{gap:12px}.thumbs button{width:40px}.cnt{min-width:110px;font-size:17px}}
 </style>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Catálogo de May Social Media" hidden>
-<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><button type="button" class="vb" id="dl2" hidden>Descargar PDF</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
+<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
 <div class="book">
 <div class="pages" id="pages" tabindex="0" aria-label="Páginas del catálogo"></div>
 <div class="nav2"><button class="ar" id="prev" aria-label="Página anterior">←</button><div class="cnt" id="cnt" aria-live="polite"></div><button class="ar" id="next" aria-label="Página siguiente">→</button></div>
@@ -402,7 +402,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:30;background:var(--ink);color:var(--bg);border:1.5px solid var(--pink);border-radius:10px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;width:min(580px,calc(100% - 24px));transition:transform .35s,opacity .35s,visibility .35s;opacity:0;visibility:hidden;pointer-events:none;margin-bottom:env(safe-area-inset-bottom)}
 .bar.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}.bar span{flex:1;font-size:15px}.bar .btn{background:var(--acc);border-color:var(--acc);color:#fff;min-height:44px;white-space:nowrap}
 </style>
-<footer><div class="wrap"><a href="#inicio" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing y redes sociales<br>Guadalajara, Madrid y online</span></div></footer>
+<footer><div class="wrap"><a href="#inicio" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing y redes sociales<br>Guadalajara, Madrid y online</span><a class="rec" href="https://wa.me/?text=Te%20recomiendo%20May%20Social%20Media%20para%20el%20marketing%20y%20las%20redes%20de%20tu%20negocio%3A%20https%3A%2F%2Fmaysocialmedia.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg>Recomienda May Social Media</a><small class="recs">¿Conoces un negocio al que le vendría bien? Compártelo por WhatsApp</small></div></footer>
 <div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#contacto">Pedir presupuesto</a></div>
 
 
@@ -561,8 +561,8 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 /* catálogo */
 const CP=["Portada","Sobre mí","Servicios","Planes","Packs y oferta","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img src="cat/p-${i+1}.jpg?v=51" alt="Catálogo, página ${i+1}: ${t}" loading="${i<2?'eager':'lazy'}"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img src="cat/p-${i+1}.jpg?v=51" alt="" loading="lazy"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img src="cat/p-${i+1}.jpg?v=51" alt="Catálogo, página ${i+1}: ${t}" loading="eager" decoding="async"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img src="cat/p-${i+1}.jpg?v=51" alt="" decoding="async"></button>`).join('');
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
 function go(i){i=Math.max(0,Math.min(CP.length-per(),i));pages.scrollTo({left:pgs[i].offsetLeft-pages.offsetLeft-4})}
@@ -584,9 +584,10 @@ function openV(){lastF=document.activeElement;vw.hidden=false;document.body.styl
 function closeV(){vw.hidden=true;document.body.style.overflow='';lastF&&lastF.focus()}
 $$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openV()}));
 $('#vclose').addEventListener('click',closeV);
+$('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo May Social Media',text:'Mira el catálogo de May Social Media, marketing y redes sociales para negocios',url:'https://maysocialmedia.es/cat/catalogo-may-social-media.pdf'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')closeV();if(e.key=='ArrowRight'&&document.activeElement!==pages)go(cur+per());if(e.key=='ArrowLeft'&&document.activeElement!==pages)go(cur-per())});
 (async()=>{let dlx=null;try{dlx=window.claude&&await window.claude.use('downloads')}catch(e){}
-  if(!dlx)return;$('#dl2').hidden=false;
+  if(!dlx)return;
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
@@ -594,7 +595,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')c
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}
-  $('#dl2').addEventListener('click',e=>makePdf(e.currentTarget));
+  $('#dl2').addEventListener('click',e=>{e.preventDefault();makePdf(e.currentTarget)});
 })();
 
 /* scroll */
@@ -905,6 +906,13 @@ body[data-page="servicios"] .bar{display:none!important}
 .tkr b{font-size:15px;font-weight:600}
 .tkg{font-weight:700;font-size:15px;white-space:nowrap;color:var(--acc)}
 @media(max-width:560px){.tkg{display:none}}
+.vt img{background:none!important;padding:0!important;height:30px!important;filter:brightness(0) invert(1)}
+a.vb{text-decoration:none;display:inline-flex;align-items:center}
+.rec{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:99px;box-shadow:4px 4px 0 var(--ink);transition:transform .2s}
+.rec:hover{transform:translate(-2px,-2px)}
+.rec svg{width:20px;height:20px}
+.recs{display:block;margin-top:8px;font-size:13px;opacity:.7}
+footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
 </style>
 <script>
 (function(){
@@ -920,7 +928,7 @@ function show(h,smooth){const[pg,el]=resolve(h);
  if(pg!==cur){blocks.forEach(b=>b.classList.toggle('off',b.dataset.page!==pg));cur=pg;
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===pg?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.title=TITLES[pg];document.body.dataset.page=pg;window.scrollTo(0,0);
-  document.querySelectorAll('[data-page="'+pg+'"] .rv').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.2)e.classList.add('in')});
+  document.querySelectorAll('[data-page="'+pg+'"] .rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-page="'+pg+'"] img[loading=lazy]').forEach(i=>i.loading='eager');
   smooth=false}
  const top=el&&!el.matches('[data-page]:first-of-type')?el:null;
  if(el&&el!==document.querySelector('[data-page="'+pg+'"]')){const y=el.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:y,behavior:smooth?'smooth':'auto'})}
