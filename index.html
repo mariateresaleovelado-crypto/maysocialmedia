@@ -1289,35 +1289,31 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!stop)v.play().catch((
 @media(min-width:1900px){.qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.qc h3{font-size:clamp(23px,1.35vw,34px)}}
 @media(max-width:640px){.qgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.qc{min-height:430px}}
 
-/* letra más grande en Sobre mí, Cómo trabajo y Contacto */
-@media(min-width:1151px){
-#sobre-mi .lead,#proceso .lead,#contacto .lead{font-size:clamp(19px,1.2vw,29px)!important}
-#sobre-mi h2,#proceso .main h2,#contacto h2{font-size:clamp(56px,3.2vw,78px)!important}
-#sobre-mi .kick,#proceso .main .kick,#contacto .kick{font-size:clamp(16px,.95vw,23px)!important}
-#sobre-mi .quote p{font-size:clamp(19px,1.15vw,27px)!important}
-#sobre-mi .quote small{font-size:clamp(12px,.75vw,18px)!important}
-#sobre-mi .svch small,#sobre-mi .svch span{font-size:clamp(14px,.85vw,20px)!important}
-#sobre-mi .svt button span{font-size:clamp(15px,.95vw,22px)!important}
-#sobre-mi .main h3,#sobre-mi .main b{font-size:clamp(20px,1.25vw,30px)!important}
-#sobre-mi .main p:not(.lead){font-size:clamp(16px,1vw,24px)!important}
-#sobre-mi .cta2 .btn,#contacto .main .btn,#contacto form .btn{font-size:clamp(16px,.95vw,22px)!important}
-#proceso .tline button span{font-size:clamp(22px,1.3vw,31px)!important}
-#proceso .tnum,#proceso .tchip,#proceso .tdr small{font-size:clamp(15px,.85vw,20px)!important}
-#proceso #tdet h3{font-size:clamp(32px,2.2vw,52px)!important}
-#proceso #tdet p{font-size:clamp(19px,1.2vw,29px)!important}
-#proceso #tdet li{font-size:clamp(18px,1.05vw,25px)!important}
-#proceso .tnext,#proceso .acall .btn{font-size:clamp(16px,.95vw,22px)!important}
-#proceso .acall small{font-size:clamp(13px,.8vw,19px)!important}
-#proceso .acall .actt{font-size:clamp(22px,1.3vw,31px)!important}
-#proceso .acall li{font-size:clamp(15px,.95vw,22px)!important}
-#contacto .ways small{font-size:clamp(16px,1vw,24px)!important}
-#contacto .ways b,#contacto .ways b a{font-size:clamp(22px,1.35vw,32px)!important}
-#contacto .note{font-size:clamp(15px,.85vw,20px)!important}
-#contacto form label,#contacto form .sel{font-size:clamp(17px,1vw,23px)!important}
-#contacto form input,#contacto form textarea{font-size:clamp(17px,1vw,23px)!important}
-#contacto .cph{width:clamp(130px,11vw,250px)!important;height:auto!important}
-#contacto form input{padding-top:.7em!important;padding-bottom:.7em!important}
-}
+
+/* ===== una sola escala de letra para toda la web ===== */
+:root{--f-h2:clamp(34px,8vw,48px);--f-h3:clamp(22px,1.55vw,36px);--f-h4:clamp(19px,1.25vw,28px);--f-lead:clamp(18px,1.2vw,27px);--f-txt:clamp(16.5px,1.02vw,23px);--f-sm:clamp(13.5px,.82vw,18px);--f-btn:clamp(16px,.95vw,21px);--f-price:clamp(44px,2.9vw,68px)}
+@media(min-width:700px){:root{--f-h2:clamp(48px,3.15vw,76px)}}
+:where(button,input,select,textarea){font-family:Figtree,sans-serif}
+section h2{font-size:var(--f-h2)!important;line-height:1.08!important}
+section h3,section .ctx h3{font-size:var(--f-h3)!important}
+section h4,section summary>span,section summary:not(:has(span)),section figcaption,section .cn,section .main .pr,section .tfb b,section .acall .actt,section .ways b,section .ways b a,section .tline button span,section .quote p,section .main>.grow b{font-size:var(--f-h4)!important}
+section .lead{font-size:var(--f-lead)!important;line-height:1.55!important}
+section p:not(.lead):not(.note):not(.cnote),section li,section label,section td,section .nm,section .tpc span,section .tl button,section .svt button span,section .qin button,section input,section textarea,section select,section .sel{font-size:var(--f-txt)!important}
+section .quote p{font-size:var(--f-h4)!important}
+section small,section .kick,section .note,section .cnote,section .tag,section .cbadge,section th .cp,section .tnum,section .tchip,section .svch span,section .qsteps span,section .csteps li,section .csteps b,section .tfp,section .tlx a,section .ofs,section .ofp,section .plz,section .where span,footer span,footer small,footer a{font-size:var(--f-sm)!important}
+section .kick{font-weight:700}
+section .btn,section button.add,section .tnext,section .cmpb,section .ctab,section .ofb,section .qgo b{font-size:var(--f-btn)!important}
+section .plan .big,section .pack .big,section .row1 .big{font-size:var(--f-price)!important}
+section .plan .big small{font-size:var(--f-sm)!important}
+.links a{font-size:clamp(16px,.95vw,21px)!important}
+#contacto .cph{width:clamp(120px,10vw,230px)!important;height:auto!important}
+/* menos hueco arriba y abajo en cada apartado */
+@media(min-width:900px){section[data-page],section#en-tu-negocio,section#faq{padding-top:clamp(36px,2.6vw,60px)!important;padding-bottom:clamp(44px,3vw,72px)!important}}
+.hero .lead{font-size:var(--f-lead)!important}
+.hero .kick{font-size:var(--f-sm)!important;font-weight:700}
+.hero .btn{font-size:var(--f-btn)!important}
+.hero h1{font-size:clamp(44px,4.2vw,104px)!important;line-height:1.06!important}
+@media(min-width:1700px){.hero .sim{zoom:1.3}}
 </style>
 </body>
 </html>
