@@ -87,7 +87,7 @@ export default {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
         body: cuerpo(modelo, rapido),
-        signal: AbortSignal.timeout(rapido ? 12000 : 15000)
+        signal: AbortSignal.timeout(rapido ? 6000 : 10000)
       });
       const data = await r.json().catch(() => ({}));
       const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
