@@ -235,6 +235,22 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 </div></section>
 
 <style>
+#en-tu-negocio{padding:96px 0}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1.5px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--pink)}
+.gal figure:nth-child(2){margin-top:48px}.gal figure:nth-child(2) img{box-shadow:8px 8px 0 var(--acc)}
+.gal figcaption{margin-top:14px;font:400 20px Fraunces,serif}.gal figcaption small{display:block;font:500 14px Figtree;color:var(--soft);margin-top:2px}
+@media(max-width:700px){.gal{gap:14px}.gal figure:nth-child(2){margin-top:28px}.gal img{box-shadow:5px 5px 0 var(--pink)}.gal figcaption{font-size:16px}.gal figcaption small{font-size:12.5px}}
+</style>
+<section id="en-tu-negocio"><div class="wrap">
+<div class="rv"><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p></div>
+<div class="gal rv">
+<figure><img src="img/fruteria.jpg" alt="María Teresa grabando con el móvil a la dueña de una frutería de barrio" width="1200" height="1600" loading="lazy"><figcaption>Comercio de barrio<small>El trato de siempre, contado en vídeo</small></figcaption></figure>
+<figure><img src="img/lavadero.jpg" alt="María Teresa en un lavadero de coches mientras lavan un coche a presión" width="1200" height="1600" loading="lazy"><figcaption>Servicios y talleres<small>El antes y el después que engancha</small></figcaption></figure>
+</div>
+</div></section>
+
+<style>
 .about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .ph{position:relative;max-width:420px;width:100%;padding-bottom:70px}
 .ph .main{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border:1.5px solid var(--ink);border-radius:10px;box-shadow:10px 10px 0 var(--acc);background:var(--pink)}
