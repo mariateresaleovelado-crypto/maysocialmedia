@@ -22,7 +22,7 @@
 html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .35em;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
 h2{font-size:clamp(34px,5vw,58px)}h3{font-size:22px}em{font-style:italic}
-a{color:inherit}.wrap{max-width:1600px;margin:0 auto;padding:0 clamp(20px,4.5vw,80px)}
+a{color:inherit}.wrap{max-width:none;margin:0;padding:0 clamp(20px,3.2vw,64px)}
 .btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:50px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--acc)}.btn.gh{background:transparent;color:var(--ink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -90,21 +90,6 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <p class="disc">Simulación orientativa basada en crecimientos habituales de cuentas bien gestionadas. Cada negocio es distinto: no es una garantía de resultados.</p>
 </div>
 </div></header>
-<style>
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-bottom:1.5px solid var(--ink);background:var(--ink)}
-.strip figure{margin:0;position:relative;overflow:hidden}
-.strip img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.strip figure:hover img{transform:scale(1.04)}
-.strip figcaption{position:absolute;left:14px;bottom:14px;background:#fff7fa;color:#35102c;border:1.5px solid #35102c;border-radius:4px;padding:5px 11px;font:600 14px Figtree,sans-serif}
-@media(max-width:900px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip figure{flex:0 0 62%;scroll-snap-align:start}}
-</style>
-<div class="strip" aria-label="Así trabajo">
-<figure><img src="img/estrategia.jpg" alt="María Teresa explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy"><figcaption>Estrategia</figcaption></figure>
-<figure><img src="img/plan-redes.jpg" alt="María Teresa planificando el calendario de redes" width="1200" height="1600" loading="lazy"><figcaption>Planificación</figcaption></figure>
-<figure><img src="img/diseno.jpg" alt="María Teresa diseñando en una tableta" width="1200" height="1600" loading="lazy"><figcaption>Diseño</figcaption></figure>
-<figure><img src="img/edicion-video.jpg" alt="María Teresa editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy"><figcaption>Vídeo y edición</figcaption></figure>
-<figure><img src="img/escritorio.jpg" alt="María Teresa trabajando en su escritorio" width="1200" height="1600" loading="lazy" style="object-position:50% 70%"><figcaption>Seguimiento</figcaption></figure>
-</div>
 
 
 <style>
@@ -157,7 +142,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 </div></div>
 
 <style>
-#test .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+#test .side>div{justify-content:flex-start}
 .quiz{border:1.5px solid var(--ink);border-radius:10px;background:var(--card);overflow:hidden}
 .qbar{height:6px;background:var(--pk2)}.qbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
 .qin{padding:28px}.qin h3{font-size:26px}
@@ -176,10 +161,17 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 .shead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}.shead .sph{aspect-ratio:4/5;object-position:50% 35%;max-width:300px;justify-self:end;box-shadow:8px 8px 0 var(--pink)}
 @media(max-width:820px){.phead,.pwrap,.fwrap,.shead{grid-template-columns:minmax(0,1fr);gap:24px}.phead .sph,.shead .sph{max-width:340px;justify-self:start}.pwrap .sph{max-width:340px}.fwrap .sph{margin-top:0;max-width:340px}}
 </style>
-<section id="test"><div class="wrap">
-<div class="rv"><div class="kick">Test de 30 segundos</div><h2>¿Qué plan necesita <em>tu negocio</em>?</h2><p class="lead">Responde tres preguntas y te digo por dónde empezaría yo.</p></div>
-<div class="quiz rv"><div class="qbar"><i id="qb"></i></div><div class="qin" id="quiz"></div></div>
-</div></section>
+<style>
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,27%);gap:clamp(24px,3vw,56px);align-items:stretch}
+.side>.sp{display:block;width:100%;height:100%;min-height:330px;contain:size;object-fit:cover;border:1.5px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--pink)}
+.side.acc>.sp{box-shadow:8px 8px 0 var(--acc)}
+.side>div{display:flex;flex-direction:column;justify-content:flex-start}
+@media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}.side>.sp{contain:none;height:auto;min-height:0;aspect-ratio:4/3}}
+</style>
+<section id="test"><div class="wrap side rv"><div>
+<div><div class="kick">Test de 30 segundos</div><h2>¿Qué plan necesita <em>tu negocio</em>?</h2><p class="lead">Responde tres preguntas y te digo por dónde empezaría yo.</p></div>
+<div class="quiz" style="margin-top:28px"><div class="qbar"><i id="qb"></i></div><div class="qin" id="quiz"></div></div>
+</div><img class="sp" src="img/plan-redes.jpg" alt="María Teresa planificando el calendario de redes" width="1200" height="1600" loading="lazy" style="object-position:50% 35%"></div></section>
 
 <style>
 #servicios{background:var(--pk2)}
@@ -204,8 +196,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 @media(max-width:820px){.tp.wimg{display:block}.tbn{aspect-ratio:1/1;object-position:50% 22%;margin-bottom:16px}.tabs{grid-template-columns:minmax(0,1fr)}.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border-right:0;border-bottom:1.5px solid var(--ink)}.tl button{border:1.5px solid var(--line);border-radius:8px;font-size:14.5px;padding:10px 12px;min-height:50px;gap:8px;line-height:1.2}.tl button:last-child:nth-child(odd){grid-column:1/-1}.tl button svg{width:20px;height:20px}.tl button[aria-selected=true]{border-color:var(--ink)}.tp{padding:16px 12px}.it .x{grid-template-columns:minmax(0,1fr) auto 26px;gap:10px;padding:12px}.nm{font-size:15.5px}.pr{font-size:18px}.pr small{display:block;font-size:11px}.chev{width:26px;height:26px}.ib p{margin:0 12px 12px}.ib .add{margin:0 12px 14px}}
 </style>
 <section id="servicios"><div class="wrap">
-<div class="rv"><div class="kick">Servicios y precios</div><h2>Todo el marketing de tu negocio, <em>en un solo sitio</em></h2><p class="lead">Elige un área, abre cada servicio para ver qué incluye y añade lo que te interese a tu presupuesto.</p></div>
-<div class="tabs rv"><div class="tl" role="tablist" id="tl"></div><div class="tp" role="tabpanel" id="tp"></div></div>
+<div class="side rv"><div><div class="kick">Servicios y precios</div><h2>Todo el marketing de tu negocio, <em>en un solo sitio</em></h2><p class="lead">Elige un área, abre cada servicio para ver qué incluye y añade lo que te interese a tu presupuesto.</p><div class="tabs"><div class="tl" role="tablist" id="tl"></div><div class="tp" role="tabpanel" id="tp"></div></div></div><img class="sp" src="img/diseno.jpg" alt="María Teresa diseñando en una tableta" width="1200" height="1600" loading="lazy" style="object-position:50% 32%"></div>
 </div></section>
 
 <style>
@@ -235,8 +226,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 @media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.plan{border-right:0;border-bottom:1.5px solid var(--ink)}.packs{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="planes"><div class="wrap">
-<div class="rv"><div class="kick">Planes mensuales</div><h2>Constancia cada mes, <em>sin permanencia</em></h2><p class="lead">Elige un plan y olvídate de pensar qué publicar. Puedes cambiarlo o dejarlo cuando quieras.</p></div>
-<div class="pgrid rv" id="plans"></div>
+<div class="side acc rv"><div><div class="kick">Planes mensuales</div><h2>Constancia cada mes, <em>sin permanencia</em></h2><p class="lead">Elige un plan y olvídate de pensar qué publicar. Puedes cambiarlo o dejarlo cuando quieras.</p><div class="pgrid" id="plans"></div></div><img class="sp" src="img/escritorio.jpg" alt="María Teresa trabajando en su escritorio" width="1200" height="1600" loading="lazy" style="object-position:50% 62%"></div>
 <button class="cmpb" id="cmpb" aria-expanded="false">Comparar planes punto por punto ↓</button>
 <div class="cmp scroll" id="cmp"></div>
 <h3 style="margin-top:56px;font-size:34px">Packs de pago único</h3>
@@ -259,8 +249,8 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 </style>
 <section id="proceso"><div class="wrap">
 <div class="kick">Cómo trabajo</div><h2>De la primera llamada <em>al primer informe</em></h2><p class="lead">Pulsa cada paso para ver qué pasa en él.</p>
-<div class="tline" id="tline"><i class="fill" id="tfill"></i></div>
-<div class="tdet" id="tdet" aria-live="polite"></div>
+<div class="side" style="margin-top:8px"><div style="justify-content:flex-start"><div class="tline" id="tline"><i class="fill" id="tfill"></i></div>
+<div class="tdet" id="tdet" aria-live="polite"></div></div><img class="sp" src="img/estrategia.jpg" alt="María Teresa explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy" style="object-position:45% 30%"></div>
 </div></section>
 
 <style>
@@ -277,8 +267,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px 14px 20px}.gal img{box-shadow:4px 4px 0 var(--pink)}.gal figure:nth-child(even) img{box-shadow:4px 4px 0 var(--acc)}.gal figcaption{font-size:15.5px}.gal figcaption small{font-size:12.5px}.galx summary{font-size:19px;padding:16px}}
 </style>
 <section id="en-tu-negocio"><div class="wrap">
-<div class="rv"><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p></div>
-<details class="galx rv"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
+<div class="side acc rv"><div><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p><details class="galx"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
 <figure><img src="img/grabando.jpg" alt="María Teresa grabando a una chica con un estabilizador" width="1200" height="1600" loading="lazy"><figcaption>Marcas y creadores<small>Reels grabados en la calle</small></figcaption></figure>
 <figure><img src="img/fruteria.jpg" alt="María Teresa grabando a la dueña de una frutería" width="1200" height="1600" loading="lazy"><figcaption>Comercio de barrio<small>El trato de siempre, contado en vídeo</small></figcaption></figure>
 <figure><img src="img/gimnasio.jpg" alt="María Teresa grabando a un entrenador en un gimnasio" width="1200" height="1600" loading="lazy"><figcaption>Gimnasios y entrenadores<small>Ejercicios y consejos en formato reel</small></figcaption></figure>
@@ -286,7 +275,8 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <figure><img src="img/farmacia.jpg" alt="María Teresa enseñando un vídeo a una farmacéutica" width="1200" height="1600" loading="lazy"><figcaption>Salud y belleza<small>Consejo experto en vídeos cortos</small></figcaption></figure>
 <figure><img src="img/cafeteria.jpg" alt="María Teresa preparando contenido en una cafetería" width="1200" height="1600" loading="lazy"><figcaption>Hostelería<small>Producto que entra por los ojos</small></figcaption></figure>
 <figure><img src="img/maria-teresa.jpg" alt="María Teresa en una tienda de antigüedades" width="1200" height="1600" loading="lazy"><figcaption>Tiendas con historia<small>Piezas únicas con escaparate digital</small></figcaption></figure>
-</div></details></div>
+</div></details></div><img class="sp" src="img/edicion-video.jpg" alt="María Teresa editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy" style="object-position:45% 35%;max-height:460px;align-self:start;height:100%"></div>
+</div>
 </div></section>
 
 <style>
