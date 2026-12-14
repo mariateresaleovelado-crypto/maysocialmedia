@@ -217,7 +217,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 </style>
 <section id="resumen" data-page="inicio"><div class="wrap">
 <div class="st-head"><div class="kick">Así trabajo contigo</div><h2>De tu primer mensaje <em>a ver resultados</em></h2><p class="lead">Siete pasos, explicados en 42 segundos.</p></div>
-<div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo-web.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline controls preload="metadata" aria-label="Vídeo animado: cómo trabajo, desde tu primer mensaje hasta ver resultados"></video></div>
+<div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo-web.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-label="Vídeo animado: cómo trabajo, desde tu primer mensaje hasta ver resultados"></video><button type="button" class="vplay" id="vplay" aria-label="Reproducir o pausar el vídeo"><span></span></button></div>
 <div class="qgrid"><a class="qc" href="#servicios"><img src="img/plan-redes.jpg?v=2" alt="" loading="lazy" style="object-position:50% 22%"><span class="qtx"><span class="qtop"><i>01</i><small>Servicios</small></span><h3>Qué hago y cuánto cuesta</h3><p>Estrategia, redes, vídeo, diseño, email, publicidad y eventos, con precios claros.</p><span class="qgo"><b>Ver servicios</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><a class="qc" href="#planes"><img src="img/escritorio.jpg?v=2" alt="" loading="lazy" style="object-position:50% 40%"><span class="qtx"><span class="qtop"><i>02</i><small>Planes</small></span><h3>Planes mensuales sin permanencia</h3><p>Desde 149 € al mes, packs de pago único y oferta de Navidad.</p><span class="qgo"><b>Ver planes</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><a class="qc" href="#como-trabajo"><img src="img/estrategia.jpg?v=2" alt="" loading="lazy" style="object-position:38% 25%"><span class="qtx"><span class="qtop"><i>03</i><small>Cómo trabajo</small></span><h3>De la llamada al informe</h3><p>Los cuatro pasos para empezar y las dudas más frecuentes.</p><span class="qgo"><b>Ver el proceso</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><a class="qc" href="#sobre-mi"><img src="img/retrato.jpg" alt="" loading="lazy" style="object-position:50% 12%"><span class="qtx"><span class="qtop"><i>04</i><small>Sobre mí</small></span><h3>Quién está detrás</h3><p>Trato directo, sin intermediarios, en Guadalajara, Madrid y online.</p><span class="qgo"><b>Conóceme</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a></div></div></div></section>
 <section class="nextp" data-page="inicio"><div class="wrap"><div class="ctx"><h3>¿Quieres ver qué puedo hacer por tu negocio?</h3><p>Estrategia, redes, vídeo, diseño y más, con precios claros.</p><a class="ctab" href="#servicios">Descubre mis servicios <b>→</b></a></div></div></section>
 <section id="servicios" data-page="servicios"><div class="wrap split rv">
@@ -1257,9 +1257,11 @@ function go(i){cur=i;S.forEach((x,k)=>x.classList.toggle('on',k===i));D.forEach(
 R.forEach((r,i)=>{r.addEventListener('mouseenter',()=>{hold=true;go(i)});r.addEventListener('mouseleave',()=>hold=false)});
 pv.addEventListener('click',()=>{location.hash=S[cur].dataset.h.slice(1)});pv.addEventListener('mouseenter',()=>hold=true);pv.addEventListener('mouseleave',()=>hold=false);
 setInterval(()=>{if(!hold&&!pv.closest('[data-page]').classList.contains('off'))go((cur+1)%S.length)},3800);go(0)})();</script>
-<script>(function(){const v=document.getElementById('proc');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let stop=false,auto=false;
-v.addEventListener('pause',()=>{if(!auto)stop=true});v.addEventListener('play',()=>stop=false);
-new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!stop)v.play().catch(()=>{})}else if(!v.paused){auto=true;v.pause();setTimeout(()=>auto=false,100)}},{threshold:.4}).observe(v)})();</script>
+<script>(function(){const v=document.getElementById('proc'),b=document.getElementById('vplay');if(!v||!b)return;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let stop=calm;v.muted=true;
+const paint=()=>b.classList.toggle('paused',v.paused);['play','playing','pause'].forEach(t=>v.addEventListener(t,paint));paint();
+b.addEventListener('click',()=>{if(v.paused){stop=false;v.play().catch(()=>{})}else{stop=true;v.pause()}});
+new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!stop)v.play().catch(()=>{})}else if(!v.paused)v.pause()},{threshold:.4}).observe(v)})();</script>
 <style>
 .vsplit{grid-template-columns:clamp(360px,31vw,620px) minmax(0,1fr)!important;gap:clamp(56px,7vw,128px)!important}
 .vbox{align-self:start!important;max-width:none!important}
@@ -1317,6 +1319,12 @@ section .plan .big small{font-size:var(--f-sm)!important}
 /* tics centrados con su texto */
 #proceso #tdet li{display:flex!important;align-items:center;gap:12px;padding-left:0!important;line-height:1.35}
 #proceso #tdet li::before{content:"✓";position:static!important;flex:none;width:1.3em!important;height:1.3em!important;font-size:.85em!important;line-height:1;margin:0;display:grid;place-items:center;border-radius:50%}
+/* vídeo sin controles encima: tocar para pausar o seguir */
+.vbox{position:relative}
+.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:inherit}
+.vplay span{display:none;width:76px;height:76px;border-radius:50%;background:rgba(53,17,45,.85);position:relative}
+.vplay span::after{content:"";position:absolute;left:30px;top:22px;border-left:24px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.vplay.paused span{display:block}
 </style>
 </body>
 </html>
