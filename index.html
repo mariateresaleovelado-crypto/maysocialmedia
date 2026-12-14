@@ -259,7 +259,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px 14px 20px}.gal img{box-shadow:4px 4px 0 var(--pink)}.gal figure:nth-child(even) img{box-shadow:4px 4px 0 var(--acc)}.gal figcaption{font-size:15.5px}.gal figcaption small{font-size:12.5px}.galx summary{font-size:19px;padding:16px}}
 </style>
 <section id="en-tu-negocio"><div class="wrap">
-<div class="rv"><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p></div>
+<div class="shead rv"><div><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p></div><img class="sph" src="img/edicion-video.jpg" alt="María Teresa editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy"></div>
 <details class="galx rv"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
 <figure><img src="img/grabando.jpg" alt="María Teresa grabando a una chica con un estabilizador" width="1200" height="1600" loading="lazy"><figcaption>Marcas y creadores<small>Reels grabados en la calle</small></figcaption></figure>
 <figure><img src="img/fruteria.jpg" alt="María Teresa grabando a la dueña de una frutería" width="1200" height="1600" loading="lazy"><figcaption>Comercio de barrio<small>El trato de siempre, contado en vídeo</small></figcaption></figure>
@@ -408,7 +408,7 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('.opts button')
 
 /* catálogo */
 const ic={Estrategia:'<circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="5"/>','Gestión de redes':'<rect x="7" y="2" width="12" height="22" rx="3"/><path d="M10 8h6M10 12h6"/>','Vídeo y reels':'<rect x="2" y="6" width="15" height="14" rx="3"/><path d="M17 11l7-4v12l-7-4z"/>','Diseño gráfico':'<path d="M4 22l3-8L18 3l5 5-11 11z"/>','Email y newsletter':'<rect x="2" y="5" width="22" height="16" rx="3"/><path d="m3 7 10 7 10-7"/>','Publicidad y presencia local':'<path d="M3 11v5h4l9 5V5L7 11z"/><path d="M20 9c2 1.5 2 6.5 0 8"/>','Eventos y acciones':'<rect x="3" y="5" width="20" height="18" rx="3"/><path d="M3 10h20M8 2v5M18 2v5"/>'};
-const TIMG={'Estrategia':'tab-estrategia.jpg','Vídeo y reels':'edicion-video.jpg','Eventos y acciones':'tab-eventos.jpg'};
+const TIMG={'Estrategia':'tab-estrategia.jpg','Eventos y acciones':'tab-eventos.jpg'};
 const all={};
 PLANS.forEach(p=>all[p.id]={n:'Plan '+p.name,p:p.price,m:1,u:'/mes'});
 PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price});
