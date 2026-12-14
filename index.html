@@ -452,7 +452,7 @@ function nudge(t,sub,mode){if(!p.hidden&&mode==='chat')return;ndMode=mode;ndt.te
 nd.addEventListener('click',e=>{if(e.target.id==='nudgex'){nd.hidden=true;return}nd.hidden=true;if(ndMode==='wa'){window.open(WA,'_blank','noopener')}else open()});
 setTimeout(()=>{if(!started)nudge('¡Hola! 👋 ¿Te echo una mano?','Pregúntame lo que quieras sobre tu negocio','chat')},120000);
 function armIdle(){clearTimeout(idleT);idleShown=false;idleT=setTimeout(()=>{if(busy||idleShown)return;idleShown=true;
- add('assistant','¿Sigues por ahí? 😊 Si te ha surgido cualquier duda, escríbele a María Teresa por WhatsApp al 636 09 56 22 y lo veis con calma. ¡Le encantará conocer tu negocio!');
+ add('assistant','¿Sigues por ahí? 😊 Si te ha surgido cualquier duda, escribe a May por WhatsApp al 636 09 56 22 y lo veis con calma. ¡Le encantará conocer tu negocio!');
  if(p.hidden)nudge('¿Te quedó alguna duda? 💬','Escríbeme por WhatsApp y lo hablamos','wa')},60000)}
 f.onsubmit=e=>{e.preventDefault();send(i.value)};
 document.getElementById('chs').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
