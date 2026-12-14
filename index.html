@@ -219,7 +219,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <div class="main"><div class="kick">Servicios y precios</div><h2>Todo el marketing de tu negocio, <em>en un solo sitio</em></h2><p class="lead">Elige un área, abre cada servicio para ver qué incluye y añade lo que te interese a tu presupuesto.</p>
 <div class="tabs grow"><div class="tl" role="tablist" id="tl"></div><div class="tpw"><div class="tp" role="tabpanel" id="tp"></div><div class="tfoot" id="tfoot"></div></div></div></div>
 <div class="aside"><img src="img/diseno.jpg" alt="May diseñando en una tableta" width="1200" height="1600" loading="lazy">
-<div class="acard"><small>Así de fácil</small><ol class="mini"><li><b>1</b>Elige un área</li><li><b>2</b>Añade lo que te interese</li><li><b>3</b>Te mando el presupuesto</li></ol><a class="btn" href="#contacto">Ver mi presupuesto →</a></div></div>
+<div class="acard acall"><span class="acic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><small>Así de fácil</small><b class="actt">Tu presupuesto en 3 pasos</b><ul class="acl"><li>Elige un área</li><li>Añade lo que te interese</li><li>Te mando el presupuesto</li></ul><a class="btn" href="#contacto">Ver mi presupuesto →</a></div></div>
 </div></section>
 
 <style>
@@ -270,7 +270,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <div class="main"><div class="kick">Planes mensuales</div><h2>Constancia cada mes, <em>sin permanencia</em></h2><p class="lead">Elige un plan y olvídate de pensar qué publicar. Puedes cambiarlo o dejarlo cuando quieras.</p>
 <div class="pgrid grow" id="plans"></div></div>
 <div class="aside"><img src="img/escritorio.jpg" alt="May trabajando en su escritorio" width="1200" height="1600" loading="lazy">
-<div class="acard"><small>¿No sabes cuál elegir?</small><p>Responde el test de 30 segundos y te digo por dónde empezaría.</p><a class="btn gh" href="#test">Hacer el test →</a></div></div>
+<div class="acard acall"><span class="acic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><path d="M12 17h.01"/></svg></span><small>¿No sabes cuál elegir?</small><b class="actt">Descubre tu plan en 30 segundos</b><ul class="acl"><li>Solo 3 preguntas</li><li>Te digo por dónde empezaría</li></ul><a class="btn" href="#test">Hacer el test →</a></div></div>
 </div>
 <button class="cmpb" id="cmpb" aria-expanded="false">Comparar planes punto por punto ↓</button>
 <div class="cmp scroll" id="cmp"></div>
@@ -971,7 +971,7 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .ofb:hover{transform:translate(-2px,-2px)}
 .ofx img{position:relative;z-index:1;width:118px!important;height:auto!important;object-fit:contain!important;background:#fff;padding:6px;border-radius:8px;border:1.5px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)}
 @media(max-width:560px){.ofx{grid-template-columns:minmax(0,1fr) 90px}.ofx img{width:90px!important}.ofbig{font-size:52px}}
-#proceso .acall{position:relative;background:linear-gradient(150deg,#fff 30%,var(--pink))!important;box-shadow:6px 6px 0 var(--acc);gap:10px!important;overflow:hidden}
+.acall{position:relative;border-color:var(--ink)!important;background:linear-gradient(150deg,#fff 30%,var(--pink))!important;box-shadow:6px 6px 0 var(--acc);gap:10px!important;overflow:hidden}
 .acall::after{content:"";position:absolute;right:-50px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(197,23,93,.18),transparent 70%)}
 .acic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 0 0 6px rgba(197,23,93,.15);animation:ring 2.4s ease-in-out infinite}
 .acic svg{width:22px;height:22px}
