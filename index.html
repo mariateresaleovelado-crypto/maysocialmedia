@@ -47,7 +47,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;height:66px}
 <nav><div class="wrap">
 <a class="logo" href="#inicio" aria-label="May Social Media, inicio"><img src="msm.png" alt="" height="36"><span class="sm">May<br>Social Media</span></a>
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
-<div class="links" id="links"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#servicios" data-nav="servicios">Servicios</a><a href="#planes" data-nav="planes">Planes</a><a href="#como-trabajo" data-nav="como-trabajo">Cómo trabajo</a><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a><a href="#catalogo" data-open>Catálogo</a><a class="ncart" href="#carrito" data-nav="carrito" aria-label="Ver el carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a><a class="btn" style="min-height:42px;padding:0 18px" href="#contacto" data-nav="contacto">Hablemos</a></div>
+<div class="links" id="links"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#servicios" data-nav="servicios">Servicios</a><a href="#planes" data-nav="planes">Planes</a><a href="#como-trabajo" data-nav="como-trabajo">Cómo trabajo</a><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a><a href="#catalogo" data-open>Catálogo</a><a class="btn" style="min-height:42px;padding:0 18px" href="#contacto" data-nav="contacto">Hablemos</a></div><a class="ncart" href="#carrito" data-nav="carrito" aria-label="Ver el carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a><span class="ctoast" id="ctoast">Añadido al carrito ✓</span>
 </div><div class="prog" id="prog"></div></nav>
 
 <style>
@@ -555,7 +555,7 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
 function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div></div><a class="btn" href="#carrito">Ver el carrito →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>¿Lo tienes claro? Pulsa <span class="tfp">+</span> para añadir</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
-function renderCart(){const L=document.getElementById('clist');if(!L)return;const n=picked.length;document.getElementById('ccount').textContent=n;document.querySelector('.ncart').classList.toggle('has',n>0);
+function renderCart(){const L=document.getElementById('clist');if(!L)return;const n=picked.length;const cc=document.getElementById('ccount');if(+cc.textContent!==n){const up=n>+cc.textContent;cc.textContent=n;const nc=document.querySelector('.ncart');nc.classList.remove('bump');void nc.offsetWidth;nc.classList.add('bump');if(up&&window.__cartReady){const t=document.getElementById('ctoast');t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}}window.__cartReady=true;document.querySelector('.ncart').classList.toggle('has',n>0);
  if(!n){L.innerHTML='<div class="cempty"><b>Tu carrito está vacío</b><p>Añade servicios, packs o un plan con el botón + y aparecerán aquí.</p><a class="btn" href="#servicios">Ver servicios</a> <a class="btn gh" href="#planes">Ver planes</a></div>';document.getElementById('ctot').innerHTML='<p class="cnote">Aún no hay nada en el carrito.</p>';document.getElementById('cform').hidden=true;return}
  document.getElementById('cform').hidden=false;
  L.innerHTML=picked.map(i=>`<div class="citem"><div><b>${all[i].n}</b><small>${all[i].m?'Cuota mensual':'Pago único'}</small></div><span class="cpr">${eur(all[i].p)}${all[i].m?'<small>/mes</small>':''}</span><button type="button" class="crm" data-rm="${i}" aria-label="Quitar ${all[i].n}">✕</button></div>`).join('');
@@ -1166,6 +1166,15 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cbox{position:static}}
 body[data-page="carrito"] .bar{display:none!important}
 section:has(+ .nextp){padding-bottom:56px}
+#bar{display:none!important}
+nav .wrap{position:relative}
+.ncart{margin-left:18px;flex:none}
+@media(max-width:1000px){.ncart{margin-left:auto;margin-right:10px;width:44px!important;height:44px!important;border:1.5px solid var(--ink)!important;border-radius:50%!important;display:inline-grid!important;place-items:center;padding:0!important}.ncart::before{content:none!important}.ncart span{position:absolute!important;top:-5px;right:-6px}.burger{margin-left:0!important;order:3}.ncart{order:2}.ctoast{order:4}}
+.ncart.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.ctoast{position:absolute;right:0;top:calc(100% + 8px);background:var(--ink);color:#fff;font:600 14px Figtree;padding:10px 16px;border-radius:10px;box-shadow:4px 4px 0 var(--acc);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s;z-index:30}
+.ctoast.on{animation:toast 2.2s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translateY(-6px)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0,done=false;
