@@ -522,7 +522,7 @@ $('#tp').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)retur
 
 $('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">El más elegido</span>':''}<h3 style="font-size:30px">${p.name}</h3><p class="mu" style="margin:0">${p.for}</p><div class="big">${p.price}€<small> /mes</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${add(p.id)}</div>`).join('');
 const rows=[["Redes sociales gestionadas","1","2","3"],["Publicaciones al mes","8","12","16"],["Reels editados","—","4","6"],["Stories semanales",0,1,1],["Calendario de contenidos",1,1,1],["Community management","Comentarios",1,1],["Informe de métricas","Sencillo","Con propuestas","Con reunión"],["Newsletter mensual",0,0,1],["Gestión de anuncios en Meta",0,0,1],["Plan de marketing trimestral",0,0,1]];
-$('#cmp').innerHTML=`<table><thead><tr><th></th>${PLANS.map(p=>`<th>${p.name}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">—</td>':`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+$('#cmp').innerHTML=`<table class="ctab"><thead><tr><th class="c0">Qué incluye</th>${PLANS.map((p,i)=>`<th class="${i==1?'hl':''}">${i==1?'<i class="cbadge">Más elegido</i>':''}<span class="cn">${p.name}</span><span class="cp">${p.price} €<small>/mes</small></span></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="c0">${r[0]}</td>${r.slice(1).map((v,i)=>{const c=i==1?' hl':'';return v===1?`<td class="y${c}"><span class="ck">✓</span></td>`:v===0?`<td class="n${c}"><span class="no"></span></td>`:`<td class="t${c}">${v}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 $('#cmpb').addEventListener('click',e=>{const o=$('#cmp').classList.toggle('op');e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Ocultar comparativa ↑':'Comparar planes punto por punto ↓'});
 $('#packs').innerHTML=PACKS.map(p=>`<div class="pack"><div class="row1"><h3 style="margin:0;font-size:26px">${p.name}</h3><span class="big">${p.price}€</span></div><p>${p.text}</p>${add(p.id)}</div>`).join('');
 
@@ -1026,6 +1026,23 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .rcard b{grid-column:3;grid-row:1/4;align-self:center}
 @media(max-width:1000px){.rsplit{grid-template-columns:minmax(0,1fr)}.rhead{position:static}.rhead .btn{display:none}}
 @media(max-width:800px){.rcard>div{grid-template-columns:44px minmax(0,1fr) 40px!important;column-gap:14px!important}.rtag{font-size:11px}}
+.ctab{padding:0!important;display:table!important;width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--acc);font-size:15px}
+#cmp{padding:2px 12px 14px 2px}.ctab thead{display:table-header-group!important}.ctab tbody{display:table-row-group!important}
+.ctab th,.ctab td{padding:14px 16px;text-align:center;border-bottom:1px solid #f4dbe6;vertical-align:middle}
+.ctab tbody tr:last-child td{border-bottom:0}
+.ctab thead th{background:#fff;border-bottom:1.5px solid var(--ink);padding:20px 16px 16px;position:relative}
+.ctab .c0{text-align:left;font-weight:500;color:var(--ink);min-width:150px}
+.ctab thead .c0{font:600 12px Figtree;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.cn{display:block;font:600 20px Fraunces,serif;color:var(--ink)}
+.cp{display:block;font:600 15px Figtree;color:var(--acc);margin-top:2px}.cp small{font-weight:500;opacity:.8}
+.ctab .hl{background:#fdeaf2}
+.ctab thead th.hl{background:var(--ink)}.ctab thead th.hl .cn{color:#fff}.ctab thead th.hl .cp{color:#f5a8c8}
+.cbadge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font:700 10px Figtree;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:0 0 8px 8px;white-space:nowrap}
+.ctab tbody tr:hover td{background:#fff5f9}.ctab tbody tr:hover td.hl{background:#fbdcea}
+.ck{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;font-weight:700}
+.no{display:inline-block;width:14px;height:2px;border-radius:2px;background:#e3c3d2}
+.ctab td.t{font-weight:600;color:var(--ink)}
+@media(max-width:700px){.ctab{font-size:13px}.ctab th,.ctab td{padding:11px 8px}.ctab .c0{min-width:118px;position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 0 #f4dbe6}.cn{font-size:15px}.cp{font-size:12px}.ck{width:22px;height:22px;font-size:12px}.cbadge{font-size:9px}}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0,done=false;
