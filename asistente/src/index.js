@@ -70,14 +70,24 @@ export default {
     const peticion = JSON.stringify({
       systemInstruction: { parts: [{ text: SISTEMA }] },
       contents,
-      generationConfig: { temperature: 0.6, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } }
+      generationConfig: { temperature: 0.6, maxOutputTokens: 700 }
     });
+    const base = JSON.parse(peticion);
+    const cuerpo = (modelo, rapido) => {
+      if (!rapido) return peticion;
+      const b = structuredClone(base);
+      b.generationConfig.thinkingConfig = /2\.5/.test(modelo) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };
+      return JSON.stringify(b);
+    };
     const pedir = async (modelo) => {
+      try { return await pedir1(modelo, true); } catch (e) { return await pedir1(modelo, false); }
+    };
+    const pedir1 = async (modelo, rapido) => {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-        body: peticion,
-        signal: AbortSignal.timeout(15000)
+        body: cuerpo(modelo, rapido),
+        signal: AbortSignal.timeout(rapido ? 12000 : 15000)
       });
       const data = await r.json().catch(() => ({}));
       const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
