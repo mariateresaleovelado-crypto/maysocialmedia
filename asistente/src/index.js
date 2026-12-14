@@ -74,8 +74,9 @@ export default {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-          body: peticion
-        });
+          body: peticion,
+          signal: AbortSignal.timeout(9000)
+        }).catch(e => ({ ok: false, status: 'timeout', json: async () => ({ error: { message: 'timeout ' + modelo } }) }));
         const data = await r.json().catch(() => ({}));
         if (r.ok) {
           const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();

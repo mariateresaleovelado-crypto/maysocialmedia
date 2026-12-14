@@ -294,7 +294,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <section class="nextp" data-page="planes"><div class="wrap"><div class="nx"><a class="nxt" href="#como-trabajo"><small>Siguiente</small><span>Cómo es trabajar conmigo</span></a><div class="nxb"><div class="nxr"><small>O ve a</small><a class="nxl" href="#servicios">Ver servicios sueltos</a><a class="nxl" href="#sobre-mi">Sobre mí</a><a class="nxl" href="#contacto">Pedir presupuesto</a></div><a class="nxgo" href="#como-trabajo">Cómo trabajo <b>→</b></a></div></div></div></section>
 <section id="proceso" data-page="como-trabajo"><div class="wrap split">
 <div class="main"><div class="kick">Cómo trabajo</div><h2>De la primera llamada <em>al primer informe</em></h2><p class="lead">Pulsa cada paso para ver qué pasa en él.</p>
-<div class="tline" id="tline"><i class="fill" id="tfill"></i></div>
+<div class="tline" id="tline"><i class="fill" id="tfill"></i><span class="tmore">y seguimos creciendo</span></div>
 <div class="tdet grow" id="tdet" aria-live="polite"></div></div>
 <div class="aside"><img src="img/estrategia.jpg" alt="María Teresa explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy">
 <div class="acard"><small>Primer paso</small><p>La llamada es gratis y sin compromiso.</p><a class="btn" href="https://wa.me/34636095622">Reservar llamada</a></div></div>
@@ -764,6 +764,14 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 .nxgo b{display:inline-block;transition:transform .2s}
 .nxgo:hover b{transform:translateX(6px)}
 @media(max-width:700px){.nx{padding:24px}.nxb{gap:16px}.nxgo{width:100%;justify-content:center}}
+.tline::after{content:"";position:absolute;right:-4px;top:13px;border:7px solid transparent;border-left:12px solid var(--pink)}
+.tmore{position:absolute!important;right:6px;top:36px;font:italic 400 18px Fraunces,serif!important;color:#f5a8c8;white-space:nowrap}
+.tmore:before{content:"↗ ";font-style:normal}
+.tdr{background:var(--pink)!important;gap:18px!important;position:relative;border-left:1.5px solid var(--ink)}
+.tbig{color:var(--acc)!important;-webkit-text-stroke:0!important;font-style:italic;text-shadow:5px 5px 0 #35102c}
+.tbar{gap:8px}.tbar i{width:14px!important;height:14px!important;border-radius:50%!important;border:1.5px solid #35102c;background:transparent!important}.tbar i.on{background:#35102c!important}
+.tdr small{background:#fff;border:1.5px solid #35102c;border-radius:6px;padding:8px 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--acc)}
+@media(max-width:700px){.tmore{display:none}}
 </style>
 <script>
 (function(){
