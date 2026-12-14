@@ -536,7 +536,7 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
-function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);f.innerHTML=n?`<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div><a class="btn" href="#contacto">Pedir presupuesto →</a>`:`<div><small>Tu presupuesto</small><b>Añade servicios con el botón +</b></div><a class="btn gh" href="#contacto">Hablemos →</a>`}
+function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);f.innerHTML=n?`<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div><a class="btn" href="#contacto">Pedir presupuesto →</a>`:`<div><small>Tu presupuesto</small><b>Añade servicios a tu carrito si lo tienes claro, y si no…</b></div><a class="btn gh" href="#contacto">Hablemos →</a>`}
 function render(){updFoot();
   $$('.it[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));$$('.add').forEach(b=>{const on=picked.includes(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.closest('.res'))b.textContent=on?'Añadido ✓':b.closest('.plan')?'Quiero este plan':'Añadir'});
   const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
