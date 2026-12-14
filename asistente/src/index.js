@@ -38,7 +38,7 @@ function cors(origin) {
   const ok = origin && ORIGENES.some(r => r.test(origin));
   return {
     'Access-Control-Allow-Origin': ok ? origin : 'https://maysocialmedia.es',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin'
   };
@@ -53,6 +53,25 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const h = cors(origin);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+    const url = new URL(request.url);
+    const PLAZAS = 5;
+    const usadas = async () => (env.PEDIDOS ? parseInt(await env.PEDIDOS.get('oferta-navidad') || '0', 10) : 0);
+    if (url.pathname === '/oferta' && request.method === 'GET') {
+      const u = await usadas();
+      return json({ plazas: PLAZAS, quedan: Math.max(0, PLAZAS - u) }, 200, { ...h, 'Cache-Control': 'no-store' });
+    }
+    if (url.pathname === '/pedido' && request.method === 'POST') {
+      if (!origin || !ORIGENES.some(r => r.test(origin))) return json({ error: 'Origen no permitido' }, 403, h);
+      let b = {}; try { b = await request.json(); } catch {}
+      const u = await usadas();
+      const aplica = !!b.mensual && u < PLAZAS;
+      const id = Date.now().toString(36);
+      if (env.PEDIDOS) {
+        await env.PEDIDOS.put('pedido:' + id, JSON.stringify({ ...b, oferta: aplica, fecha: new Date().toISOString() }).slice(0, 4000));
+        if (aplica) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
+      }
+      return json({ ok: true, oferta: aplica, quedan: Math.max(0, PLAZAS - u - (aplica ? 1 : 0)), id }, 200, h);
+    }
     if (request.method === 'GET') return json({ ok: true, servicio: 'asistente May Social Media' }, 200, h);
     if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405, h);
     if (!origin || !ORIGENES.some(r => r.test(origin))) return json({ error: 'Origen no permitido' }, 403, h);
