@@ -72,24 +72,22 @@ export default {
       contents,
       generationConfig: { temperature: 0.6, maxOutputTokens: 2000 }
     });
+    const pedir = async (modelo) => {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        body: peticion,
+        signal: AbortSignal.timeout(15000)
+      });
+      const data = await r.json().catch(() => ({}));
+      const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      if (!r.ok || !texto) { console.log('Fallo con', modelo, data?.error?.message || r.status); throw new Error(modelo); }
+      return texto;
+    };
     try {
-      let ultimo = '';
-      for (const modelo of modelos) {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-          body: peticion,
-          signal: AbortSignal.timeout(9000)
-        }).catch(e => ({ ok: false, status: 'timeout', json: async () => ({ error: { message: 'timeout ' + modelo } }) }));
-        const data = await r.json().catch(() => ({}));
-        if (r.ok) {
-          const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-          if (texto) return json({ reply: texto }, 200, h);
-        }
-        ultimo = data?.error?.message || String(r.status);
-        console.log('Fallo con', modelo, ultimo);
-      }
-      return json({ error: 'El asistente no está disponible ahora mismo', detalle: ultimo }, 502, h);
+      // Pregunta a varios modelos a la vez y se queda con la primera respuesta buena
+      const texto = await Promise.any(modelos.slice(0, 3).map(pedir)).catch(() => pedir(modelos[3] || modelos[0]));
+      return json({ reply: texto }, 200, h);
     } catch (e) {
       return json({ error: 'El asistente no está disponible ahora mismo' }, 502, h);
     }
