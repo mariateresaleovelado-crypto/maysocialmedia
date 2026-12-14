@@ -1314,6 +1314,9 @@ section .plan .big small{font-size:var(--f-sm)!important}
 .hero .btn{font-size:var(--f-btn)!important}
 .hero h1{font-size:clamp(44px,4.2vw,104px)!important;line-height:1.06!important}
 @media(min-width:1700px){.hero .sim{zoom:1.3}}
+/* tics centrados con su texto */
+#proceso #tdet li{display:flex!important;align-items:center;gap:12px;padding-left:0!important;line-height:1.35}
+#proceso #tdet li::before{content:"✓";position:static!important;flex:none;width:1.3em!important;height:1.3em!important;font-size:.85em!important;line-height:1;margin:0;display:grid;place-items:center;border-radius:50%}
 </style>
 </body>
 </html>
