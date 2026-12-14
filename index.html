@@ -53,7 +53,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;height:66px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:end}
 .hero h1{font-size:clamp(46px,7vw,92px);margin-bottom:24px}
 .hero h1 em{color:var(--acc)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 56px}
+.me{display:flex;align-items:center;gap:14px;margin-top:26px}.me img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--acc)}.me span{font-size:15px;color:var(--soft);line-height:1.35}.me b{display:block;color:var(--ink);font-weight:600}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 56px}
 .sim{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;box-shadow:10px 10px 0 var(--ink);padding:22px;margin-bottom:56px}
 .simtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .simtop b{font:600 15px Figtree}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3bb273;margin-right:8px;animation:pl 1.6s infinite}
@@ -76,7 +77,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <div class="kick">Marketing y redes sociales</div>
 <h1>Haz que tu negocio <em>se vea</em> y se elija</h1>
 <p class="lead">Estrategia, contenido, vídeo, diseño, email, anuncios y eventos. Yo pienso el plan, lo creo y lo publico; tú ves cómo crece.</p>
-<div class="cta"><a class="btn" href="#test">Descubre tu plan →</a><a class="btn gh" href="#catalogo" data-open>Ver el catálogo</a></div>
+<div class="me"><img src="img/retrato-portatil.jpg" alt="" width="1200" height="1600"><span><b>Soy María Teresa</b>Te atiendo yo, sin intermediarios</span></div><div class="cta"><a class="btn" href="#test">Descubre tu plan →</a><a class="btn gh" href="#catalogo" data-open>Ver el catálogo</a></div>
 </div>
 <div class="sim" id="simulador">
 <div class="simtop"><b><span class="dot"></span>Simulador de crecimiento</b>
@@ -210,6 +211,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 .pack .row1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.pack .big{font-size:40px;margin:0}
 .pack p{margin:0 0 6px;flex:1}.pack .add{align-self:flex-start}
 .offer{margin-top:28px;border:1.5px dashed var(--acc);border-radius:10px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:18px}
+.offer img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1.5px solid var(--ink);flex:none}.offer span{flex:1 1 220px}
 .offer b{font-family:Fraunces,serif;font-weight:600;font-size:22px;color:var(--acc)}
 .note{font-size:14px;color:var(--soft);margin-top:16px}
 @media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.plan{border-right:0;border-bottom:1.5px solid var(--ink)}.packs{grid-template-columns:minmax(0,1fr)}}
@@ -221,7 +223,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <div class="cmp scroll" id="cmp"></div>
 <h3 style="margin-top:56px;font-size:34px">Packs de pago único</h3>
 <div class="packs" id="packs"></div>
-<div class="offer"><span><b>Oferta de lanzamiento</b><br>20 % de descuento el primer mes para los 5 primeros negocios.</span><a class="btn" href="#contacto">La quiero</a></div>
+<div class="offer"><img src="img/carpeta.jpg" alt="María Teresa con una carpeta de propuestas" width="1200" height="1600" loading="lazy"><span><b>Oferta de lanzamiento</b><br>20 % de descuento el primer mes para los 5 primeros negocios.</span><a class="btn" href="#contacto">La quiero</a></div>
 <p class="note">Precios de lanzamiento, IVA no incluido. La inversión en anuncios la pagas directamente a la plataforma.</p>
 </div></section>
 
@@ -322,12 +324,12 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input:not([type=range]),textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
 .sel{background:var(--pk2);border-radius:6px;padding:14px 16px;font-size:15px}.sel ul{margin:6px 0 0;padding-left:18px}
-#contacto .cph{display:block;width:120px;height:120px;object-fit:cover;object-position:50% 22%;border-radius:50%;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--pink);margin-bottom:22px}#out{display:none;background:var(--pk2);border-radius:6px;padding:16px;font-size:15px}#out .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#contacto .cph{display:block;width:120px;height:120px;object-fit:cover;object-position:50% 20%;border-radius:50%;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--pink);margin-bottom:22px}#out{display:none;background:var(--pk2);border-radius:6px;padding:16px;font-size:15px}#out .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 @media(max-width:860px){#contacto .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="contacto"><div class="wrap">
 <div>
-<img class="cph" src="img/retrato-portatil.jpg" alt="María Teresa trabajando con su portátil" width="1200" height="1600" loading="lazy"><div class="kick">Contacto</div><h2>Cuéntame <em>tu proyecto</em></h2>
+<img class="cph" src="img/mesa.jpg" alt="María Teresa sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"><div class="kick">Contacto</div><h2>Cuéntame <em>tu proyecto</em></h2>
 <p class="lead">Te respondo en menos de 24 horas. La primera llamada es gratis y sin compromiso.</p>
 <div class="ways"><div><small>Email</small><b>hola@maysocialmedia.es</b></div><div><small>WhatsApp y teléfono</small><b><a href="https://wa.me/34636095622" style="text-decoration:none">636 09 56 22</a></b></div><div><small>Instagram</small><b>@maysocialmedia</b></div></div>
 <p class="note">Email e Instagram son provisionales hasta crear las cuentas.</p><a class="btn" style="margin-top:12px" href="https://wa.me/34636095622">Escríbeme por WhatsApp</a>
