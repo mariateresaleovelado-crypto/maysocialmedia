@@ -536,7 +536,7 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
-function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);f.innerHTML=n?`<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div><a class="btn" href="#contacto">Pedir presupuesto →</a>`:`<div><small>Tu presupuesto</small><b>Añade servicios a tu carrito si lo tienes claro, y si no…</b></div><a class="btn gh" href="#contacto">Hablemos →</a>`}
+function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);f.innerHTML=n?`<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div><a class="btn" href="#contacto">Pedir presupuesto →</a>`:`<div><small>Tu presupuesto</small><b>Añade servicios a tu carrito si lo tienes claro, y si no… <a class="tfl" href="#contacto">hablemos →</a></b></div>`}
 function render(){updFoot();
   $$('.it[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));$$('.add').forEach(b=>{const on=picked.includes(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.closest('.res'))b.textContent=on?'Añadido ✓':b.closest('.plan')?'Quiero este plan':'Añadir'});
   const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
@@ -810,6 +810,28 @@ body[data-page="servicios"] .bar{display:none!important}
 .nudge .nx2{position:absolute;top:6px;right:8px;border:0;background:none;font-size:14px;cursor:pointer;color:var(--ink);opacity:.6}
 .chh small{display:none}.chwa{margin-left:auto;display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;border:1.5px solid rgba(251,233,241,.6);color:#fbe9f1!important;transition:background .2s,color .2s}.chwa svg{width:18px;height:18px}.chwa:hover{background:#f5a8c8;color:#35102c!important;border-color:#f5a8c8}
 .chwa+#chatx{margin-left:8px}
+.tfl{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
+.tfl:hover{color:var(--ink)}
+#proceso{background:var(--pk2)!important;color:var(--ink)!important}
+#proceso .lead{color:var(--soft)!important}
+#proceso .kick{color:var(--acc)!important}
+.tline::before{background:color-mix(in srgb,var(--ink) 25%,transparent)!important}
+.tline .fill{background:var(--acc)!important}
+.tline::after{border-left-color:var(--acc)!important}
+.tline button b{background:#fff!important;border-color:var(--ink)!important;color:var(--ink)}
+.tline button[aria-pressed=true] b{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.tmore{color:var(--acc)!important}
+#proceso .tdet{background:#fff;border:1.5px solid var(--ink)!important;box-shadow:8px 8px 0 var(--acc)}
+#proceso .tdet li:before{background:var(--acc)!important;color:#fff!important}
+.tchip{background:var(--pink)!important;color:var(--ink)!important}
+.tnext{border-color:var(--ink)!important;color:var(--ink)!important}.tnext:hover{background:var(--ink)!important;color:#fff!important}
+.tdr{background:var(--pink)!important;border-left:1.5px solid var(--ink)!important}
+.tbig{-webkit-text-stroke:1.5px var(--acc)!important}
+.tbar i{border-color:var(--acc)!important}.tbar i.on{background:var(--acc)!important}
+.tdr small{color:var(--ink)!important}
+#proceso .aside>img{border-color:var(--ink)!important;box-shadow:8px 8px 0 var(--acc)!important}
+#proceso .acard{background:#fff!important;border-color:var(--ink)!important}
+#proceso .acard .btn{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 </style>
 <script>
 (function(){
