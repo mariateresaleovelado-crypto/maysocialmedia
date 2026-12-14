@@ -284,10 +284,14 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 .gal figcaption{margin-top:12px;font:400 18px Fraunces,serif;line-height:1.15}.gal figcaption small{display:block;font:500 13.5px Figtree;color:var(--soft);margin-top:4px;line-height:1.35}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px 14px 20px}.gal img{box-shadow:4px 4px 0 var(--pink)}.gal figure:nth-child(even) img{box-shadow:4px 4px 0 var(--acc)}.gal figcaption{font-size:15.5px}.gal figcaption small{font-size:12.5px}.galx summary{font-size:19px;padding:16px}}
 </style>
-<section id="en-tu-negocio"><div class="wrap split rv">
+<section id="en-tu-negocio"><div class="wrap"><div class="split rv">
 <div class="main"><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p>
-<div class="sess grow"><div><b>01</b><h4>Voy a tu local</h4><p>Preparamos juntos qué contar y a quién.</p></div><div><b>02</b><h4>Grabo cómo trabajas</h4><p>Tu equipo, tu producto y tus clientes, sin poses.</p></div><div><b>03</b><h4>Edito y publico</h4><p>Reels y fotos listos para tus redes.</p></div></div>
-<details class="galx"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
+<div class="sess grow"><div><b>01</b><h4>Voy a tu local</h4><p>Preparamos juntos qué contar y a quién.</p></div><div><b>02</b><h4>Grabo cómo trabajas</h4><p>Tu equipo, tu producto y tus clientes, sin poses.</p></div><div><b>03</b><h4>Edito y publico</h4><p>Reels y fotos listos para tus redes.</p></div></div><div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Dónde grabo:</b> en Guadalajara y Madrid voy a tu negocio. Fuera, trabajamos online.</span></div>
+</div>
+<div class="aside"><img src="img/edicion-video.jpg" alt="María Teresa editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy">
+</div>
+</div>
+<details class="galx rv"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
 <figure><img src="img/grabando.jpg" alt="María Teresa grabando a una chica con un estabilizador" width="1200" height="1600" loading="lazy"><figcaption>Marcas y creadores<small>Reels grabados en la calle</small></figcaption></figure>
 <figure><img src="img/fruteria.jpg" alt="María Teresa grabando a la dueña de una frutería" width="1200" height="1600" loading="lazy"><figcaption>Comercio de barrio<small>El trato de siempre, contado en vídeo</small></figcaption></figure>
 <figure><img src="img/gimnasio.jpg" alt="María Teresa grabando a un entrenador en un gimnasio" width="1200" height="1600" loading="lazy"><figcaption>Gimnasios y entrenadores<small>Ejercicios y consejos en formato reel</small></figcaption></figure>
@@ -295,9 +299,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <figure><img src="img/farmacia.jpg" alt="María Teresa enseñando un vídeo a una farmacéutica" width="1200" height="1600" loading="lazy"><figcaption>Salud y belleza<small>Consejo experto en vídeos cortos</small></figcaption></figure>
 <figure><img src="img/cafeteria.jpg" alt="María Teresa preparando contenido en una cafetería" width="1200" height="1600" loading="lazy"><figcaption>Hostelería<small>Producto que entra por los ojos</small></figcaption></figure>
 <figure><img src="img/maria-teresa.jpg" alt="María Teresa en una tienda de antigüedades" width="1200" height="1600" loading="lazy"><figcaption>Tiendas con historia<small>Piezas únicas con escaparate digital</small></figcaption></figure>
-</div></details></div>
-<div class="aside"><img src="img/edicion-video.jpg" alt="María Teresa editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy">
-<div class="acard"><small>Dónde grabo</small><p>En Guadalajara y Madrid voy a tu negocio. Fuera, trabajamos online.</p></div></div>
+</div></details>
 </div></section>
 
 <style>
@@ -627,7 +629,14 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 .sess b{font-family:Fraunces,serif;font-size:34px;color:var(--acc);line-height:1}
 .sess h4{margin:0;font-size:19px}
 .sess p{margin:0;font-size:15px;line-height:1.5;opacity:.8}
-#en-tu-negocio .galx{margin-top:0}
+#en-tu-negocio .galx{margin-top:28px}
+#en-tu-negocio .sess{margin-bottom:0}
+#en-tu-negocio .split{grid-template-columns:minmax(0,1fr) 352px}@media(min-width:1001px) and (max-width:1250px){#en-tu-negocio .split{grid-template-columns:minmax(0,1fr) 440px}}@media(max-width:1000px){#en-tu-negocio .split{grid-template-columns:minmax(0,1fr)}}
+.where{display:flex;gap:10px;align-items:center;margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--pink);font-size:15px}
+.where svg{width:22px;height:22px;color:var(--acc);flex:none}
+#en-tu-negocio .gal{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1300px){#en-tu-negocio .gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){#en-tu-negocio .gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sobre-mi .vals{margin-top:24px}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,3.5vw,72px);align-items:stretch}
