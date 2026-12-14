@@ -315,7 +315,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <section id="sobre-mi"><div class="wrap split rev rv">
 <div class="aside"><img src="img/retrato.jpg" alt="María Teresa, de May Social Media" width="1200" height="1600" loading="lazy"><div class="acard quote"><p>“Trabajo con pocos negocios a la vez para dedicar a cada uno el tiempo que necesita.”</p><small>María Teresa · May Social Media</small></div></div>
 <div class="main"><div class="kick">Sobre mí</div><h2>Hola, soy <em>María Teresa</em></h2><p class="lead">Soy Técnico Superior en Marketing y Publicidad y he llevado las redes sociales y el marketing de varias marcas. Con May Social Media trabajo con pocos negocios a la vez para dedicar a cada uno el tiempo que necesita.</p>
-<div class="grow svc"><small>Lo que hago por tu negocio</small><div class="chips"><span>Estrategia</span><span>Gestión de redes</span><span>Vídeo y reels</span><span>Diseño gráfico</span><span>Email y newsletter</span><span>Publicidad</span><span>Eventos</span></div></div><div class="vals">
+<div class="grow svc"><div class="svcc"><div class="svch"><small>Lo que hago por tu negocio</small><span>Toca uno para ver qué incluye →</span></div><div class="svt"><button type="button" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Estrategia</span></button><button type="button" data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span>Gestión de redes</span></button><button type="button" data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></svg><span>Vídeo y reels</span></button><button type="button" data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg><span>Diseño gráfico</span></button><button type="button" data-t="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email y newsletter</span></button><button type="button" data-t="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span>Publicidad</span></button><button type="button" data-t="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Eventos</span></button></div></div></div><div class="vals">
 <div><b>Trato directo</b><p>Hablas siempre conmigo, sin intermediarios.</p></div>
 <div><b>Todo en uno</b><p>Estrategia, contenido, vídeo, diseño, email y anuncios.</p></div>
 <div><b>Datos claros</b><p>Cada mes sabes qué ha funcionado y por qué.</p></div>
@@ -645,6 +645,18 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 .sess>div{justify-content:space-between}
 .sess>div>b{font-size:52px}
 .acard.quote p{font-family:Fraunces,serif;font-size:19px;font-style:italic;line-height:1.4}
+.svc{justify-content:center}
+.svcc{border:1.5px solid var(--ink);border-radius:12px;background:linear-gradient(135deg,var(--pink),#fff7fb 70%);padding:22px 24px;box-shadow:6px 6px 0 var(--acc)}
+.svch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.svch span{font-size:13px;opacity:.65}
+.svt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.svt button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.svt svg{width:30px;height:30px;color:var(--acc);transition:color .2s}
+.svt button:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink);background:var(--ink);color:#fff}
+.svt button:hover svg{color:#f5a8c8}
+@media(max-width:1300px){.svt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script>document.querySelectorAll('.svt button').forEach(b=>b.addEventListener('click',()=>{try{tab(+b.dataset.t)}catch(e){}document.getElementById('servicios').scrollIntoView({behavior:'smooth'})}))</script>
 </body>
 </html>
