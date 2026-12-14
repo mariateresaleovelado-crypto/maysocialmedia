@@ -361,6 +361,52 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 <footer><div class="wrap"><a href="#inicio" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing y redes sociales<br>Guadalajara, Madrid y online</span></div></footer>
 <div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#contacto">Pedir presupuesto</a></div>
 
+
+<style>
+.chatb{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 6px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--acc);transition:bottom .35s,transform .15s}
+.chatb img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%}.chatb:hover{transform:translate(-2px,-2px)}
+#bar.show~.chatb{bottom:86px}
+.chatp{position:fixed;right:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 90px));display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
+.chatp[hidden],.chatb[hidden],.chs[hidden]{display:none!important}
+.chh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ink);color:#fbe9f1}.chh img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--pink)}
+.chh b{display:block;font:400 18px Fraunces,serif}.chh small{color:#d9b8ca;font-size:12.5px}.chh button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1.5px solid #fbe9f1;background:transparent;color:#fbe9f1;font-size:16px;cursor:pointer}
+.chl{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a{background:var(--pk2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}.msg.u{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.msg a{color:var(--acc);font-weight:600}.msg.typing{color:var(--soft)}
+.chs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.chs button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font:500 13.5px Figtree;cursor:pointer}
+.chf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chf input{flex:1;font:16px Figtree;padding:11px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.chf button{min-width:48px;border-radius:8px;border:0;background:var(--acc);color:#fff;font:600 15px Figtree;cursor:pointer;padding:0 14px}
+@media(max-width:520px){.chatb span{display:none}.chatb{padding:6px}.chatp{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 80px)}}
+</style>
+<button class="chatb" id="chatb" type="button" hidden aria-label="Abrir el asistente"><img src="img/retrato-portatil.jpg" alt=""><span>Pregúntame</span></button>
+<div class="chatp" id="chatp" role="dialog" aria-label="Asistente de May Social Media" hidden>
+<div class="chh"><img src="img/retrato-portatil.jpg" alt=""><div><b>Pregúntale a mi asistente</b><small>Servicios, precios y cómo trabajo</small></div><button type="button" id="chatx" aria-label="Cerrar">✕</button></div>
+<div class="chl" id="chl" aria-live="polite"></div>
+<div class="chs" id="chs"><button type="button">¿Qué plan me recomiendas?</button><button type="button">¿Cuánto cuesta un reel?</button><button type="button">¿Hay permanencia?</button></div>
+<form class="chf" id="chf"><input id="chi" autocomplete="off" placeholder="Escribe tu pregunta" maxlength="600" aria-label="Tu pregunta"><button type="submit">Enviar</button></form>
+</div>
+<script>{
+const ASISTENTE_URL="";
+if(ASISTENTE_URL){
+const b=document.getElementById('chatb'),p=document.getElementById('chatp'),l=document.getElementById('chl'),f=document.getElementById('chf'),i=document.getElementById('chi');
+b.hidden=false;const hist=[];
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=t=>esc(t).replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/636 ?09 ?56 ?22/g,'<a href="https://wa.me/34636095622" target="_blank" rel="noopener">636 09 56 22</a>');
+function add(role,text,cls){const d=document.createElement('div');d.className='msg '+(role=='user'?'u':'a')+(cls?' '+cls:'');d.innerHTML=fmt(text);l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
+let started=false;
+function open(){p.hidden=false;b.hidden=true;if(!started){started=true;add('assistant','Hola, soy el asistente de May Social Media. Pregúntame lo que quieras sobre servicios, precios o cómo trabaja María Teresa.')}setTimeout(()=>i.focus(),50)}
+function close(){p.hidden=true;b.hidden=false}
+b.onclick=open;document.getElementById('chatx').onclick=close;
+let busy=false;
+async function send(t){t=t.trim();if(!t||busy)return;busy=true;document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','Escribiendo…','typing');
+ try{const r=await fetch(ASISTENTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const d=await r.json();const rep=d.reply||'Ahora mismo no puedo responder. Escríbeme por WhatsApp al 636 09 56 22.';w.classList.remove('typing');w.innerHTML=fmt(rep);hist.push({role:'assistant',text:rep})}
+ catch(e){w.classList.remove('typing');w.innerHTML=fmt('Ahora mismo no puedo responder. Escríbeme por WhatsApp al 636 09 56 22.')}
+ busy=false;l.scrollTop=l.scrollHeight}
+f.onsubmit=e=>{e.preventDefault();send(i.value)};
+document.getElementById('chs').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!p.hidden)close()});
+}}</script>
 <script src="data.js"></script>
 <script>{
 const EMAIL="hola@maysocialmedia.es";
