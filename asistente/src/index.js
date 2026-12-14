@@ -70,7 +70,7 @@ export default {
     const peticion = JSON.stringify({
       systemInstruction: { parts: [{ text: SISTEMA }] },
       contents,
-      generationConfig: { temperature: 0.6, maxOutputTokens: 2000 }
+      generationConfig: { temperature: 0.6, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } }
     });
     const pedir = async (modelo) => {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
