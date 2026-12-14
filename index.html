@@ -995,6 +995,22 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .rcard:hover h3{color:#fff}.rcard:hover p{color:#fde3ee;opacity:1}.rcard:hover .ric{background:var(--acc);color:#fff}.rcard:hover b{color:#f5a8c8}
 @media(max-width:1100px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.rcard>div{padding:18px!important;display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;row-gap:4px}.ric{width:44px;height:44px;margin:0;grid-row:1/5}.ric svg{width:22px;height:22px}.rcard h3{font-size:19px!important}.rcard p{font-size:14px!important;grid-column:2}.rcard b{grid-column:2;padding-top:4px}.rnum{font-size:34px;top:10px;right:14px}.rcard small{grid-column:2}}
+/* resumen: índice editorial */
+.rgrid{display:block!important;margin-top:36px;border-top:1.5px solid var(--ink)}
+.rcard{display:block!important;border:0!important;border-bottom:1.5px solid var(--ink)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;overflow:visible!important}
+.rcard>div{display:grid!important;grid-template-columns:90px minmax(0,.9fr) minmax(0,1.1fr) 56px;align-items:center;gap:28px!important;padding:26px 8px!important;transition:padding .3s}
+.rcard .ric,.rcard small{display:none!important}
+.rnum{position:static!important;font:italic 500 54px/1 Fraunces,serif!important;color:var(--acc)!important;-webkit-text-stroke:0!important;opacity:1!important}
+.rcard h3{margin:0;font-size:clamp(24px,2.2vw,34px)!important;color:var(--ink)!important}
+.rcard p{margin:0;font-size:16px!important;color:var(--soft)!important;opacity:1!important}
+.rcard b{font-size:0!important;margin:0!important;padding:0!important;justify-self:end;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .3s,transform .3s}
+.rcard b::after{content:"→";font-size:22px;color:var(--ink);transition:color .3s}
+.rcard:hover{background:var(--pink)!important}
+.rcard:hover>div{padding-left:24px!important;padding-right:24px!important}
+.rcard:hover b{background:var(--acc);border-color:var(--acc);transform:rotate(-45deg)}
+.rcard:hover b::after{color:#fff}
+.rcard:hover h3{color:var(--ink)!important}.rcard:hover p{color:var(--soft)!important}
+@media(max-width:800px){.rcard>div{grid-template-columns:48px minmax(0,1fr) 40px!important;gap:6px 14px!important;padding:18px 2px!important}.rnum{font-size:34px!important;grid-row:1/3}.rcard h3{font-size:21px!important;grid-column:2}.rcard p{grid-column:2;font-size:14px!important}.rcard b{grid-column:3;grid-row:1/3;width:40px;height:40px}.rcard b::after{font-size:18px}}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0,done=false;
