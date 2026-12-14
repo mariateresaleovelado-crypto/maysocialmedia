@@ -443,7 +443,7 @@ function open(){p.hidden=false;b.hidden=true;nd.hidden=true;if(!started){started
 function close(){p.hidden=true;b.hidden=false;if(hist.length&&!waN){clearTimeout(idleT);idleT=setTimeout(()=>{idleShown=true;waN=true;nudge('¿Te quedó alguna duda? 💬','Escríbeme por WhatsApp y lo hablamos','wa')},30000)}}
 b.onclick=open;document.getElementById('chatx').onclick=close;
 let busy=false;
-async function send(t){t=t.trim();if(!t||busy)return;busy=true;document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','Escribiendo…','typing');
+async function send(t){t=t.trim();if(!t||busy)return;busy=true;document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','','typing');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
  try{const r=await fetch(ASISTENTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const d=await r.json();const rep=d.reply||'Ahora mismo no puedo responder. Escríbeme por WhatsApp al 636 09 56 22.';w.classList.remove('typing');w.innerHTML=fmt(rep);hist.push({role:'assistant',text:rep})}
  catch(e){w.classList.remove('typing');w.innerHTML=fmt(/maysocialmedia\.es$/.test(location.hostname)?'Ahora mismo no puedo responder. Escribe a May por WhatsApp al 636 09 56 22.':'En esta vista previa no puedo conectarme. Pruébame en maysocialmedia.es o escribe a May por WhatsApp al 636 09 56 22.')}
  busy=false;l.scrollTop=l.scrollHeight;armIdle()}
@@ -1043,6 +1043,8 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .no{display:inline-block;width:14px;height:2px;border-radius:2px;background:#e3c3d2}
 .cmpt td.t{font-weight:600;color:var(--ink)}
 @media(max-width:700px){.cmpt{font-size:13px}.cmpt th,.cmpt td{padding:11px 8px}.cmpt .c0{min-width:118px;position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 0 #f4dbe6}.cn{font-size:15px}.cp{font-size:12px}.ck{width:22px;height:22px;font-size:12px}.cbadge{font-size:9px}}
+.dots{display:inline-flex;gap:5px;padding:4px 2px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--acc);opacity:.35;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0,done=false;
