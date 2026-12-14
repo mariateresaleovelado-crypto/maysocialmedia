@@ -61,22 +61,29 @@ export default {
       .map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text.slice(0, 1200) }] }));
     if (!contents.length || contents[contents.length - 1].role !== 'user') return json({ error: 'Falta la pregunta' }, 400, h);
 
-    const modelo = env.GEMINI_MODEL || 'gemini-flash-latest';
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`;
+    const modelos = [env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'].filter((m, k, a) => m && a.indexOf(m) === k);
+    const peticion = JSON.stringify({
+      systemInstruction: { parts: [{ text: SISTEMA }] },
+      contents,
+      generationConfig: { temperature: 0.6, maxOutputTokens: 2000 }
+    });
     try {
-      const r = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SISTEMA }] },
-          contents,
-          generationConfig: { temperature: 0.6, maxOutputTokens: 500 }
-        })
-      });
-      const data = await r.json();
-      if (!r.ok) return json({ error: 'El asistente no está disponible ahora mismo', detalle: data?.error?.message || r.status }, 502, h);
-      const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-      return json({ reply: texto || 'Ahora mismo no puedo responder. Escríbeme por WhatsApp al 636 09 56 22.' }, 200, h);
+      let ultimo = '';
+      for (const modelo of modelos) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+          body: peticion
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok) {
+          const texto = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+          if (texto) return json({ reply: texto }, 200, h);
+        }
+        ultimo = data?.error?.message || String(r.status);
+        console.log('Fallo con', modelo, ultimo);
+      }
+      return json({ error: 'El asistente no está disponible ahora mismo', detalle: ultimo }, 502, h);
     } catch (e) {
       return json({ error: 'El asistente no está disponible ahora mismo' }, 502, h);
     }
