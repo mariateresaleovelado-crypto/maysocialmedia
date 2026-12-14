@@ -216,7 +216,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <section class="nextp" data-page="inicio"><div class="wrap"><div class="cta"><h3>¿Quieres ver qué puedo hacer por tu negocio?</h3><p>Estrategia, redes, vídeo, diseño y más, con precios claros.</p><a class="ctab" href="#servicios">Descubre mis servicios <b>→</b></a></div></div></section>
 <section id="servicios" data-page="servicios"><div class="wrap split rv">
 <div class="main"><div class="kick">Servicios y precios</div><h2>Todo el marketing de tu negocio, <em>en un solo sitio</em></h2><p class="lead">Elige un área, abre cada servicio para ver qué incluye y añade lo que te interese a tu presupuesto.</p>
-<div class="tabs grow"><div class="tl" role="tablist" id="tl"></div><div class="tp" role="tabpanel" id="tp"></div></div></div>
+<div class="tabs grow"><div class="tl" role="tablist" id="tl"></div><div class="tpw"><div class="tp" role="tabpanel" id="tp"></div><div class="tfoot" id="tfoot"></div></div></div></div>
 <div class="aside"><img src="img/diseno.jpg" alt="María Teresa diseñando en una tableta" width="1200" height="1600" loading="lazy">
 <div class="acard"><small>Así de fácil</small><ol class="mini"><li><b>1</b>Elige un área</li><li><b>2</b>Añade lo que te interese</li><li><b>3</b>Te mando el presupuesto</li></ol><a class="btn" href="#contacto">Ver mi presupuesto →</a></div></div>
 </div></section>
@@ -503,6 +503,7 @@ PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price});
 CATS.forEach((c,ci)=>c.items.forEach((it,ii)=>all[`s${ci}-${ii}`]={n:it[0],p:it[1],m:it[2]=='/mes',u:it[2]}));
 const add=id=>`<button type="button" class="add" data-id="${id}" aria-pressed="false"></button>`;
 $('#tl').innerHTML=CATS.map((c,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[c.name]}</svg>${c.name}</button>`).join('');
+$('#tl').insertAdjacentHTML('beforeend','<div class="tlx"><small>¿No sabes por dónde empezar?</small><p>Responde 3 preguntas y te digo qué plan encaja.</p><a href="#test">Hacer el test →</a></div>');
 function tab(i){$$('#tl button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));const c=CATS[i];
   $('#tp').classList.toggle('wimg',!!TIMG[c.name]);$('#tp').innerHTML=(TIMG[c.name]?`<img class="tbn" src="img/${TIMG[c.name]}" alt="María Teresa: ${c.name}" width="1200" height="1600">`:'')+`<div class="tpc"><p>${c.text} <span style="opacity:.7">Toca un servicio para ver qué incluye.</span></p>`+c.items.map((it,ii)=>`<div class="it" data-id="s${i}-${ii}"><button class="x" type="button" aria-expanded="false"><span class="nm">${it[0]}</span><span class="pr">${it[1]} €<small>${it[2]}</small></span><span class="chev" aria-hidden="true"></span></button><div class="ib"><div><p>${it[3]}</p>${add(`s${i}-${ii}`)}</div></div></div>`).join('')+'</div>';render()}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i)});
@@ -525,7 +526,8 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
-function render(){
+function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);f.innerHTML=n?`<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div><a class="btn" href="#contacto">Pedir presupuesto →</a>`:`<div><small>Tu presupuesto</small><b>Añade servicios con el botón +</b></div><a class="btn gh" href="#contacto">Hablemos →</a>`}
+function render(){updFoot();
   $$('.it[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));$$('.add').forEach(b=>{const on=picked.includes(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.closest('.res'))b.textContent=on?'Añadido ✓':b.closest('.plan')?'Quiero este plan':'Añadir'});
   const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
   const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));
@@ -779,6 +781,15 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 .ctab{margin-top:16px;display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:18px 34px;border-radius:10px;box-shadow:6px 6px 0 var(--acc);transition:transform .2s,box-shadow .2s}
 .ctab:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
 .ctab b{display:inline-block;transition:transform .2s}.ctab:hover b{transform:translateX(6px)}
+body[data-page="servicios"] .bar{display:none!important}
+.tpw{display:flex;flex-direction:column;min-width:0}
+.tfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 32px;background:var(--pink);border-top:1.5px solid var(--ink)}
+.tfoot small,.tlx small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.tfoot b{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.tlx{margin-top:auto;padding:20px;background:var(--pink);border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:6px}
+.tlx p{margin:0;font-size:14px;line-height:1.45}
+.tlx a{font-weight:700;font-size:15px;color:var(--ink)}
+@media(max-width:860px){.tlx{display:none}.tfoot{padding:14px 12px}}
 </style>
 <script>
 (function(){
@@ -793,7 +804,7 @@ let cur=null;
 function show(h,smooth){const[pg,el]=resolve(h);
  if(pg!==cur){blocks.forEach(b=>b.classList.toggle('off',b.dataset.page!==pg));cur=pg;
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===pg?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  document.title=TITLES[pg];window.scrollTo(0,0);
+  document.title=TITLES[pg];document.body.dataset.page=pg;window.scrollTo(0,0);
   document.querySelectorAll('[data-page="'+pg+'"] .rv').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.2)e.classList.add('in')});
   smooth=false}
  const top=el&&!el.matches('[data-page]:first-of-type')?el:null;
