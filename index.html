@@ -172,7 +172,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <style>
 .fit{display:flex;gap:clamp(28px,3.5vw,64px);align-items:flex-start}
 .fit>.ftxt{flex:1;min-width:0}
-.fit>.fimg{flex:none;width:340px}
+.fit>.fimg{flex:none;width:clamp(240px,17vw,320px)}
 .fit.rev>.fimg{order:-1}
 .fimg img{display:block;width:100%;height:auto;border:1.5px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--pink)}
 .fit.acc>.fimg img{box-shadow:8px 8px 0 var(--acc)}
@@ -292,7 +292,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 </div></section>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}#sobre-mi .lead{max-width:none}
+.about{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:start}#sobre-mi .lead{max-width:none}
 .ph{position:relative;max-width:420px;width:100%}
 .ph .main{display:block;width:100%;height:auto;border:1.5px solid var(--ink);border-radius:10px;box-shadow:10px 10px 0 var(--acc);background:var(--pink)}
 .ph figure{position:absolute;right:-28px;bottom:0;width:46%;margin:0;transform:rotate(3deg)}
@@ -566,12 +566,7 @@ addEventListener('scroll',()=>{const d=document.documentElement;$('#prog').style
 
 quiz();tab(0);step(0);render();
 /* fotos sin recortar: la columna de la foto se ajusta a la altura del contenido */
-function fitAll(){document.querySelectorAll('.fit').forEach(row=>{const t=row.querySelector('.ftxt'),b=row.querySelector('.fimg'),im=b&&b.querySelector('img');if(!t||!im)return;
-  if(innerWidth<=860){b.style.width='';return}
-  const r=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:.75,max=row.clientWidth*.42,min=row.classList.contains('rev')?260:280;
-  for(let k=0;k<3;k++){const w=Math.max(min,Math.min(max,t.offsetHeight*r));b.style.width=w+'px'}})}
-const fro=new ResizeObserver(()=>requestAnimationFrame(fitAll));document.querySelectorAll('.fit .ftxt').forEach(t=>fro.observe(t));
-addEventListener('resize',fitAll);document.querySelectorAll('.fit img').forEach(i=>i.complete?0:i.addEventListener('load',fitAll));fitAll();
+
 Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 }</script>
 </body>
