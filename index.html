@@ -179,9 +179,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 #proceso .fimg img{border-color:#fbe9f1}
 @media(max-width:860px){.fit{flex-direction:column}.fit>.fimg{width:100%!important;max-width:440px;align-self:center}.fit.rev>.fimg{order:0}}
 </style>
-<section id="test"><div class="wrap">
-<div class="rv"><div class="kick">Test de 30 segundos</div><h2>¿Qué plan necesita <em>tu negocio</em>?</h2><p class="lead">Responde tres preguntas y te digo por dónde empezaría yo.</p><img class="sph" src="img/plan-redes.jpg" alt="María Teresa planificando un calendario de redes sociales" width="1200" height="1600" loading="lazy"></div>
-<div class="quiz rv"><div class="qbar"><i id="qb"></i></div><div class="qin" id="quiz"></div></div>
+<section id="test"><div class="wrap"><div class="tleft"><div class="rv"><div class="kick">Test de 30 segundos</div><h2>¿Qué plan necesita <em>tu negocio</em>?</h2><p class="lead">Responde tres preguntas y te digo por dónde empezaría yo.</p></div><div class="quiz rv"><div class="qbar"><i id="qb"></i></div><div class="qin" id="quiz"></div></div></div><img class="sph tph" src="img/plan-redes.jpg" alt="María Teresa planificando un calendario de redes sociales" width="1200" height="1600" loading="lazy">
 </div></section>
 
 <style>
@@ -573,8 +571,11 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 <style>
 .shead,.phead{align-items:start}
 .sph{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
-@media(min-width:861px){#test .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,4vw,80px);align-items:start}}
-#test .sph{margin-top:28px;max-width:440px!important;width:100%}
+@media(min-width:861px){#test .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,4vw,80px);align-items:stretch}
+#test .tleft{display:flex;flex-direction:column}#test .tleft .quiz{flex:1;margin-top:28px;display:flex;flex-direction:column}
+#test .tleft .qin{flex:1;display:flex;flex-direction:column;justify-content:center}
+#test .tph{margin-top:0!important;width:380px!important;max-width:none!important;align-self:start}}@media(min-width:861px) and (max-width:1100px){#test .tph{width:clamp(300px,34vw,430px)!important}}
+@media(max-width:860px){#test .tph{margin-top:28px;max-width:400px!important;width:100%}#test .tleft .quiz{margin-top:24px}}
 @media(min-width:821px){.shead .sph,.phead .sph{max-width:420px!important;width:100%;justify-self:end}.shead,.phead{grid-template-columns:minmax(0,1fr) minmax(0,420px)}}
 .pwrap{align-items:start}
 </style>
