@@ -208,18 +208,22 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 </style>
 <style>
 .st-head{max-width:760px;margin:0 auto;text-align:center}
-.vbox{max-width:560px;margin:34px auto 56px;border:1.5px solid var(--ink);border-radius:18px;box-shadow:10px 10px 0 var(--acc);overflow:hidden;background:#fff9fb}
+.vsplit{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:stretch;margin:34px 0 56px}
+.vsplit .rgrid{margin:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:1fr;gap:0!important}
+.vsplit .rcard{min-height:0!important;padding:0!important;display:grid;align-content:center}.vsplit .rcard>div{padding-top:8px!important;padding-bottom:8px!important;min-height:0!important;row-gap:4px!important}.vsplit .rcard h3,.vsplit .rcard p{margin-top:0!important;margin-bottom:4px!important}.vsplit .rtag{margin-top:2px!important}
+@media(max-width:900px){.vsplit{grid-template-columns:minmax(0,1fr)}}
+.vbox{align-self:center;width:100%;max-width:560px;margin:0 auto;border:1.5px solid var(--ink);border-radius:18px;box-shadow:10px 10px 0 var(--acc);overflow:hidden;background:#fff9fb}
 .vbox video{display:block;width:100%;height:auto;aspect-ratio:4/5}
 </style>
 <section id="resumen" data-page="inicio"><div class="wrap">
 <div class="st-head"><div class="kick">Así trabajo contigo</div><h2>De tu primer mensaje <em>a ver resultados</em></h2><p class="lead">Siete pasos, explicados en 46 segundos.</p></div>
-<div class="vbox"><video id="proc" src="video/como-trabajo.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline controls preload="metadata" aria-label="Vídeo animado: cómo trabajo, desde tu primer mensaje hasta ver resultados"></video></div>
+<div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline controls preload="metadata" aria-label="Vídeo animado: cómo trabajo, desde tu primer mensaje hasta ver resultados"></video></div>
 <div class="rgrid">
 <a class="rcard" href="#servicios"><div><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="rnum">01</span><small>Servicios</small><h3>Qué hago y cuánto cuesta</h3><p>Estrategia, redes, vídeo, diseño, email, publicidad y eventos, con precios claros.</p><i class="rtag">7 áreas</i><b>Ver servicios →</b></div></a>
 <a class="rcard" href="#planes"><div><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="rnum">02</span><small>Planes</small><h3>Planes mensuales sin permanencia</h3><p>Desde 149 € al mes, packs de pago único y oferta de Navidad.</p><i class="rtag">Desde 149 €/mes</i><b>Ver planes →</b></div></a>
 <a class="rcard" href="#como-trabajo"><div><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/></svg></span><span class="rnum">03</span><small>Cómo trabajo</small><h3>De la llamada al informe</h3><p>Los cuatro pasos para empezar y las dudas más frecuentes.</p><i class="rtag">4 pasos</i><b>Ver el proceso →</b></div></a>
 <a class="rcard" href="#sobre-mi"><div><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="rnum">04</span><small>Sobre mí</small><h3>Quién está detrás</h3><p>Trato directo, sin intermediarios, en Guadalajara, Madrid y online.</p><i class="rtag">Trato directo</i><b>Conóceme →</b></div></a>
-</div></div></div></section>
+</div></div></div></div></section>
 <section class="nextp" data-page="inicio"><div class="wrap"><div class="ctx"><h3>¿Quieres ver qué puedo hacer por tu negocio?</h3><p>Estrategia, redes, vídeo, diseño y más, con precios claros.</p><a class="ctab" href="#servicios">Descubre mis servicios <b>→</b></a></div></div></section>
 <section id="servicios" data-page="servicios"><div class="wrap split rv">
 <div class="main"><div class="kick">Servicios y precios</div><h2>Todo el marketing de tu negocio, <em>en un solo sitio</em></h2><p class="lead">Elige un área, abre cada servicio para ver qué incluye y añade lo que te interese a tu presupuesto.</p>
