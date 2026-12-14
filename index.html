@@ -681,9 +681,9 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 .split2>.main{display:flex;flex-direction:column}
 .crow{display:flex;gap:28px;align-items:flex-start}
 .crow .cph{margin:0!important;flex:none}
-@media(max-width:1000px){.split,.split.rev,.split2{grid-template-columns:minmax(0,1fr)}.split>.aside{max-width:440px;width:100%}.split.rev>.aside{order:2}.pkrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.split,.split.rev,.split2{grid-template-columns:minmax(0,1fr)}.split>.aside{max-width:440px;width:100%}.split.rev>.aside{order:0;max-width:320px}#sobre-mi .acard.quote{display:none}.pkrow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.sess{grid-template-columns:minmax(0,1fr)}.crow{flex-direction:column}#contacto .cph{width:140px;height:187px}}
-.split.rev{grid-template-columns:clamp(280px,19vw,360px) minmax(0,1fr)}
+@media(min-width:1001px){.split.rev{grid-template-columns:clamp(280px,19vw,360px) minmax(0,1fr)}}
 .svc{display:flex;flex-direction:column;justify-content:center;gap:12px;margin-top:24px}
 .svc small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -702,7 +702,7 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 .svt button:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink);background:var(--ink);color:#fff}
 .svt button:hover svg{color:#f5a8c8}
 @media(max-width:1300px){.svt{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:560px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))}.svt button:last-child{grid-column:1/-1}}
 </style>
 <script>document.querySelectorAll('.svt button').forEach(b=>b.addEventListener('click',()=>{try{tab(+b.dataset.t)}catch(e){}location.hash='servicios'}))</script>
 <style>
