@@ -85,7 +85,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <div class="simtop"><b><span class="dot"></span>Simulador de crecimiento</b>
 <div class="seg" id="metric"><button aria-pressed="true" data-m="f">Seguidores</button><button aria-pressed="false" data-m="r">Alcance</button><button aria-pressed="false" data-m="e">Interacciones</button></div></div>
 <div class="seg" id="plansel" style="width:100%"><button aria-pressed="false" data-p="0">Esencial</button><button aria-pressed="true" data-p="1">Crecimiento</button><button aria-pressed="false" data-p="2"><span class="lg">Marketing </span>360</button></div>
-<div class="kpis"><div><small>Hoy</small><b id="k0"></b></div><div><small>En 12 meses</small><b id="k1"></b><i id="k2"></i></div><div><small>Sin plan</small><b id="k3"></b></div></div>
+<div class="kpis"><div><small>Hoy</small><b id="k0"></b></div><div><small>En 12 meses con plan</small><b id="k1"></b><i id="k2"></i></div><div><small>En 12 meses sin plan</small><b id="k3"></b></div></div>
 <svg id="chart" role="img" aria-label="Gráfica de crecimiento simulado a 12 meses"></svg>
 <label class="ctl"><span>Tus seguidores hoy</span><input type="range" id="base" min="100" max="20000" step="100" value="1200"><b id="bv"></b></label>
 <p class="disc">Simulación orientativa basada en crecimientos habituales de cuentas bien gestionadas. Cada negocio es distinto: no es una garantía de resultados.</p>
@@ -519,7 +519,7 @@ const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, 
 $('#tline').insertAdjacentHTML('beforeend',S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><b>${i+1}</b><span>${s[0]}</span></button>`).join(''));
 const SX=[["30 minutos",["Conozco tu negocio","Repaso rápido de tus redes","Sin compromiso"]],["En 48 horas",["Objetivos claros","Acciones concretas","Precio cerrado"]],["Primera semana",["Estrategia","Calendario del mes","Tú apruebas antes de publicar"]],["Cada mes",["Informe de resultados","Ajustes del plan","Nuevas ideas"]]];
 function step(i){$$('#tline button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<=i));$('#tfill').style.width=(i/3*100)+'%';
-$('#tdet').innerHTML=`<div class="tdh"><span class="tnum">Paso ${i+1} de 4</span><span class="tchip">${SX[i][0]}</span></div><h3>${S[i][0]}</h3><p>${S[i][1]}</p><ul>${SX[i][1].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="tnext">${i<3?'Siguiente paso →':'Volver al inicio ↺'}</button>`;
+$('#tdet').innerHTML=`<div class="tdl"><div class="tdh"><span class="tnum">Paso ${i+1} de 4</span><span class="tchip">${SX[i][0]}</span></div><h3>${S[i][0]}</h3><p>${S[i][1]}</p><ul>${SX[i][1].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="tnext">${i<3?'Siguiente paso →':'Volver al inicio ↺'}</button></div><div class="tdr"><span class="tbig">0${i+1}</span><div class="tbar">${[0,1,2,3].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><small>${['Nos conocemos','Te propongo','Empezamos','Crecemos'][i]}</small></div>`;
 $('#tdet .tnext').onclick=()=>step(i<3?i+1:0)}
 $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)});
 
@@ -732,6 +732,18 @@ Object.values(TIMG).forEach(f=>{const i=new Image();i.src='img/'+f});
 #test .opts em{position:absolute;right:18px;bottom:16px;font-style:normal;font-size:20px;opacity:0;transition:opacity .2s,transform .2s}
 #test .opts button:hover em{opacity:1;transform:translateX(4px)}
 @media(max-width:700px){#test .opts{grid-template-columns:minmax(0,1fr)}#test .opts button{min-height:0;flex-direction:row;align-items:center}}
+#proceso .tdet{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(200px,30%);gap:28px;padding:0!important;overflow:hidden;border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.tdl{display:flex;flex-direction:column;gap:14px;padding:30px 32px}
+#proceso .tdet ul{flex-direction:column;gap:10px;margin:4px 0 0}
+#proceso .tdet li{border:0;padding:0 0 0 34px;position:relative;font-size:16px}
+#proceso .tdet li:before{content:"✓";position:absolute;left:0;top:-2px;width:24px;height:24px;border-radius:50%;background:#fbe9f1;color:#35102c;display:grid;place-items:center;font-size:13px;font-weight:700}
+.tdr{background:linear-gradient(160deg,#fbe9f1,#f5a8c8);color:#35102c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:28px;text-align:center}
+.tbig{font-family:Fraunces,serif;font-size:clamp(90px,8vw,150px);line-height:.9;font-weight:600;color:transparent;-webkit-text-stroke:2px #35102c;animation:tpop .45s ease}
+@keyframes tpop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.tbar{display:flex;gap:6px}.tbar i{width:28px;height:6px;border-radius:3px;background:rgba(53,16,44,.2);transition:background .3s}.tbar i.on{background:#35102c}
+.tdr small{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.tdl .tnext{margin-top:auto}
+@media(max-width:700px){#proceso .tdet{grid-template-columns:minmax(0,1fr)}.tdr{order:-1;flex-direction:row;padding:18px}.tbig{font-size:64px}}
 </style>
 <script>
 (function(){
