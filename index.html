@@ -138,7 +138,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Catálogo de May Social Media" hidden>
 <div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
 <div class="book">
-<div class="pages" id="pages" tabindex="0" aria-label="Páginas del catálogo"></div>
+<div class="flipw" id="flipw" hidden><div id="flip"></div></div><div class="pages" id="pages" tabindex="0" aria-label="Páginas del catálogo"></div>
 <div class="nav2"><button class="ar" id="prev" aria-label="Página anterior">←</button><div class="cnt" id="cnt" aria-live="polite"></div><button class="ar" id="next" aria-label="Página siguiente">→</button></div>
 <div class="thumbs" id="thumbs"></div>
 </div></div>
@@ -564,8 +564,9 @@ pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img src="cat/p-${i
 $('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img src="cat/p-${i+1}.jpg?v=51" alt="" decoding="async"></button>`).join('');
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
-function go(i){i=Math.max(0,Math.min(CP.length-per(),i));pages.scrollTo({left:pgs[i].offsetLeft-pages.offsetLeft-4})}
-function upd(){
+let pf=null;
+function go(i){if(pf){pf.flip(Math.max(0,Math.min(CP.length-1,i)),'top');return}i=Math.max(0,Math.min(CP.length-per(),i));pages.scrollTo({left:pgs[i].offsetLeft-pages.offsetLeft-4})}
+function upd(){if(pf){const c=pf.getCurrentPageIndex(),port=pf.getOrientation()==='portrait';let a=c,b=c;if(!port&&c>0){a=c%2?c:c-1;b=Math.min(CP.length-1,a+1)}cur=a;$('#cnt').innerHTML=`${a!==b?`${a+1}–${b+1}`:a+1} <span style="opacity:.6">/ ${CP.length}</span><small>${CP[a]}</small>`;$('#prev').disabled=c==0;$('#next').disabled=b>=CP.length-1;$$('#thumbs button').forEach((t,i)=>t.setAttribute('aria-current',i>=a&&i<=b));return}
   const x=pages.scrollLeft+4;let best=0,d=1e9;pgs.forEach((p,i)=>{const dd=Math.abs(p.offsetLeft-pages.offsetLeft-x);if(dd<d){d=dd;best=i}});cur=best;const n=per(),last=Math.min(CP.length,cur+n);
   pgs.forEach((p,i)=>p.classList.toggle('off',i<cur||i>=last));
   $('#cnt').innerHTML=`${n>1&&last>cur+1?`${cur+1}–${last}`:cur+1} <span style="opacity:.6">/ ${CP.length}</span><small>${CP[cur]}</small>`;
@@ -573,18 +574,25 @@ function upd(){
   $$('#thumbs button').forEach((b,i)=>b.setAttribute('aria-current',i>=cur&&i<last));
 }
 let st;pages.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(upd,60)},{passive:true});
-$('#prev').addEventListener('click',()=>go(cur-per()));$('#next').addEventListener('click',()=>go(cur+per()));
+$('#prev').addEventListener('click',()=>pf?pf.flipPrev('top'):go(cur-per()));$('#next').addEventListener('click',()=>pf?pf.flipNext('top'):go(cur+per()));
 $('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 pages.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(cur+per())}if(e.key=='ArrowLeft'){e.preventDefault();go(cur-per())}});
 pages.addEventListener('click',e=>{const p=e.target.closest('.pg');if(p&&p.classList.contains('off'))go(+p.dataset.i)});
 const cro=new ResizeObserver(upd);cro.observe(pages);
 const vw=$('#viewer');let lastF;
-function openV(){lastF=document.activeElement;vw.hidden=false;document.body.style.overflow='hidden';pages.scrollLeft=0;upd();pages.focus()}
+function initFlip(){if(pf)return;const fw=$('#flipw');
+ const start=()=>{try{fw.hidden=false;pages.style.display='none';
+  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=51" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
+  pf=new St.PageFlip($('#flip'),{width:560,height:793,size:'stretch',minWidth:240,maxWidth:1100,minHeight:340,maxHeight:1560,showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
+  pf.loadFromHTML(fpgs);pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);setTimeout(upd,300)}catch(e){pf=null;fw.hidden=true;pages.style.display=''}};
+ if(window.St&&St.PageFlip)return start();
+ const sc=document.createElement('script');sc.src='vendor/page-flip.browser.js';sc.onload=start;document.head.appendChild(sc)}
+function openV(){lastF=document.activeElement;vw.hidden=false;document.body.style.overflow='hidden';if(!pf){pages.scrollLeft=0;initFlip()}upd();(pf?vw:pages).focus()}
 function closeV(){vw.hidden=true;document.body.style.overflow='';lastF&&lastF.focus()}
 $$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openV()}));
 $('#vclose').addEventListener('click',closeV);
 $('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo May Social Media',text:'Mira el catálogo de May Social Media, marketing y redes sociales para negocios',url:'https://maysocialmedia.es/cat/catalogo-may-social-media.pdf'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
-document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')closeV();if(e.key=='ArrowRight'&&document.activeElement!==pages)go(cur+per());if(e.key=='ArrowLeft'&&document.activeElement!==pages)go(cur-per())});
+document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')closeV();if(pf){if(e.key=='ArrowRight')pf.flipNext('top');if(e.key=='ArrowLeft')pf.flipPrev('top');return}if(e.key=='ArrowRight'&&document.activeElement!==pages)go(cur+per());if(e.key=='ArrowLeft'&&document.activeElement!==pages)go(cur-per())});
 (async()=>{let dlx=null;try{dlx=window.claude&&await window.claude.use('downloads')}catch(e){}
   if(!dlx)return;
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
@@ -943,6 +951,13 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .tpromo .tic{background:#fff;color:var(--acc);font:700 20px Fraunces,serif}
 .tpromo .tth b{color:#fff}.tpromo .tth small{color:#fde3ee}
 .tpromo{box-shadow:5px 5px 0 var(--ink)!important}
+.flipw{width:100%;max-width:min(100%,calc((100vh - 230px) * 1.42));margin:6px auto 22px}
+.flipw[hidden]{display:none}
+#flip{margin:0 auto}
+.fpg{background:#fff}.fpg img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+#flip,#flip .stf__block,#flip .stf__wrapper{background:transparent!important}
+@media(max-width:560px){.vt{font-size:15px!important}.vt img{height:22px!important}.vb{min-height:38px!important;padding:0 10px!important;font-size:13px!important}.vact{gap:6px}}
+#flip .stf__item{box-shadow:0 10px 30px rgba(0,0,0,.35)}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0;
