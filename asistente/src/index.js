@@ -14,8 +14,8 @@ Datos clave:
 - Sin permanencia: los planes se cancelan avisando con 15 días. Para ver resultados en redes recomienda un mínimo de 3 meses.
 - Nada se publica sin la aprobación del cliente.
 - La inversión en anuncios la paga el cliente directamente a Meta o Google; la gestión sí la hace ella.
-- Oferta de lanzamiento: 20 % de descuento el primer mes para los 5 primeros negocios.
-- Precios de lanzamiento, IVA no incluido.
+- Oferta de Navidad: 20 % de descuento el primer mes para los 5 primeros negocios que se animen a impulsar su marca esta Navidad.
+- Precios sin IVA. No digas que la agencia es nueva ni que está empezando.
 - Contacto: WhatsApp y teléfono 636 09 56 22 (https://wa.me/34636095622).
 
 Catálogo y precios:
