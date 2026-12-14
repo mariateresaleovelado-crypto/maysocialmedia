@@ -247,23 +247,28 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 
 <style>
 #en-tu-negocio{padding:96px 0}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;margin-top:40px}
-.gal figure{margin:0;display:flex;flex-direction:column}.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5!important;object-fit:cover;border:1.5px solid var(--ink);border-radius:10px;box-shadow:7px 7px 0 var(--pink)}
-.gal figure.tall{grid-row:span 2}.gal figure.tall img{aspect-ratio:auto!important;flex:1;min-height:0;height:100%;box-shadow:7px 7px 0 var(--acc)}
-.gal figcaption{margin-top:12px;font:400 19px Fraunces,serif;line-height:1.15}.gal figcaption small{display:block;font:500 13.5px Figtree;color:var(--soft);margin-top:4px;line-height:1.35}
-@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.gal img{box-shadow:5px 5px 0 var(--pink)}.gal figure.tall img{box-shadow:5px 5px 0 var(--acc)}.gal figcaption{font-size:16px}.gal figcaption small{font-size:12.5px}}
+.galx{margin-top:34px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card)}
+.galx summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;min-height:60px;font:400 22px Fraunces,serif}
+.galx summary::-webkit-details-marker{display:none}.galx summary small{font:500 14px Figtree;color:var(--soft)}
+.galx summary::after{content:"+";margin-left:auto;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:400 22px Figtree;transition:transform .25s}
+.galx[open] summary::after{transform:rotate(45deg);background:var(--ink);color:var(--bg)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;padding:6px 22px 26px}
+.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1.5px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--pink)}
+.gal figure:nth-child(even) img{box-shadow:6px 6px 0 var(--acc)}
+.gal figcaption{margin-top:12px;font:400 18px Fraunces,serif;line-height:1.15}.gal figcaption small{display:block;font:500 13.5px Figtree;color:var(--soft);margin-top:4px;line-height:1.35}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px 14px 20px}.gal img{box-shadow:4px 4px 0 var(--pink)}.gal figure:nth-child(even) img{box-shadow:4px 4px 0 var(--acc)}.gal figcaption{font-size:15.5px}.gal figcaption small{font-size:12.5px}.galx summary{font-size:19px;padding:16px}}
 </style>
 <section id="en-tu-negocio"><div class="wrap">
 <div class="rv"><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p></div>
-<div class="gal rv">
-<figure class="tall"><img src="img/grabando.jpg" alt="María Teresa grabando a una chica con un estabilizador" width="1200" height="1600" loading="lazy" style="aspect-ratio:3/4"><figcaption>Marcas y creadores<small>Reels grabados en la calle</small></figcaption></figure>
-<figure><img src="img/fruteria.jpg" alt="María Teresa grabando a la dueña de una frutería" width="1200" height="1600" loading="lazy" style="aspect-ratio:4/5"><figcaption>Comercio de barrio<small>El trato de siempre, contado en vídeo</small></figcaption></figure>
-<figure><img src="img/gimnasio.jpg" alt="María Teresa grabando a un entrenador en un gimnasio" width="1200" height="1600" loading="lazy" style="aspect-ratio:3/4"><figcaption>Gimnasios y entrenadores<small>Ejercicios y consejos en formato reel</small></figcaption></figure>
-<figure><img src="img/lavadero.jpg" alt="María Teresa en un lavadero de coches" width="1200" height="1600" loading="lazy" style="aspect-ratio:4/5"><figcaption>Servicios<small>El antes y el después que engancha</small></figcaption></figure>
-<figure><img src="img/farmacia.jpg" alt="María Teresa enseñando un vídeo a una farmacéutica" width="1200" height="1600" loading="lazy" style="aspect-ratio:4/5"><figcaption>Salud y belleza<small>Consejo experto en vídeos cortos</small></figcaption></figure>
-<figure><img src="img/cafeteria.jpg" alt="María Teresa preparando contenido en una cafetería" width="1200" height="1600" loading="lazy" style="aspect-ratio:4/5"><figcaption>Hostelería<small>Producto que entra por los ojos</small></figcaption></figure>
-<figure><img src="img/maria-teresa.jpg" alt="María Teresa en una tienda de antigüedades" width="1200" height="1600" loading="lazy" style="aspect-ratio:3/4"><figcaption>Tiendas con historia<small>Piezas únicas con escaparate digital</small></figcaption></figure>
-</div>
+<details class="galx rv"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
+<figure><img src="img/grabando.jpg" alt="María Teresa grabando a una chica con un estabilizador" width="1200" height="1600" loading="lazy"><figcaption>Marcas y creadores<small>Reels grabados en la calle</small></figcaption></figure>
+<figure><img src="img/fruteria.jpg" alt="María Teresa grabando a la dueña de una frutería" width="1200" height="1600" loading="lazy"><figcaption>Comercio de barrio<small>El trato de siempre, contado en vídeo</small></figcaption></figure>
+<figure><img src="img/gimnasio.jpg" alt="María Teresa grabando a un entrenador en un gimnasio" width="1200" height="1600" loading="lazy"><figcaption>Gimnasios y entrenadores<small>Ejercicios y consejos en formato reel</small></figcaption></figure>
+<figure><img src="img/lavadero.jpg" alt="María Teresa en un lavadero de coches" width="1200" height="1600" loading="lazy"><figcaption>Servicios<small>El antes y el después que engancha</small></figcaption></figure>
+<figure><img src="img/farmacia.jpg" alt="María Teresa enseñando un vídeo a una farmacéutica" width="1200" height="1600" loading="lazy"><figcaption>Salud y belleza<small>Consejo experto en vídeos cortos</small></figcaption></figure>
+<figure><img src="img/cafeteria.jpg" alt="María Teresa preparando contenido en una cafetería" width="1200" height="1600" loading="lazy"><figcaption>Hostelería<small>Producto que entra por los ojos</small></figcaption></figure>
+<figure><img src="img/maria-teresa.jpg" alt="María Teresa en una tienda de antigüedades" width="1200" height="1600" loading="lazy"><figcaption>Tiendas con historia<small>Piezas únicas con escaparate digital</small></figcaption></figure>
+</div></details></div>
 </div></section>
 
 <style>
@@ -451,8 +456,8 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 /* catálogo */
 const CP=["Portada","Sobre mí","Servicios","Planes","Packs y oferta","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img src="cat/p-${i+1}.jpg?v=50" alt="Catálogo, página ${i+1}: ${t}" loading="${i<2?'eager':'lazy'}"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img src="cat/p-${i+1}.jpg?v=50" alt="" loading="lazy"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img src="cat/p-${i+1}.jpg?v=51" alt="Catálogo, página ${i+1}: ${t}" loading="${i<2?'eager':'lazy'}"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img src="cat/p-${i+1}.jpg?v=51" alt="" loading="lazy"></button>`).join('');
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
 function go(i){i=Math.max(0,Math.min(CP.length-per(),i));pages.scrollTo({left:pgs[i].offsetLeft-pages.offsetLeft-4})}
@@ -480,7 +485,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')c
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=50`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
+      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=51`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}
