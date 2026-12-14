@@ -47,7 +47,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;height:66px}
 <nav><div class="wrap">
 <a class="logo" href="#inicio" aria-label="May Social Media, inicio"><img src="msm.png" alt="" height="36"><span class="sm">May<br>Social Media</span></a>
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
-<div class="links" id="links"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#servicios" data-nav="servicios">Servicios</a><a href="#planes" data-nav="planes">Planes</a><a href="#como-trabajo" data-nav="como-trabajo">Cómo trabajo</a><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a><a href="#catalogo" data-open>Catálogo</a><a class="btn" style="min-height:42px;padding:0 18px" href="#contacto" data-nav="contacto">Hablemos</a></div>
+<div class="links" id="links"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#servicios" data-nav="servicios">Servicios</a><a href="#planes" data-nav="planes">Planes</a><a href="#como-trabajo" data-nav="como-trabajo">Cómo trabajo</a><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a><a href="#catalogo" data-open>Catálogo</a><a class="ncart" href="#carrito" data-nav="carrito" aria-label="Ver el carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a><a class="btn" style="min-height:42px;padding:0 18px" href="#contacto" data-nav="contacto">Hablemos</a></div>
 </div><div class="prog" id="prog"></div></nav>
 
 <style>
@@ -383,6 +383,17 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:860px){#contacto .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="nextp" data-page="sobre-mi"><div class="wrap"><div class="ctx"><h3>¿Hablamos de tu negocio?</h3><p>La primera llamada es gratis y sin compromiso.</p><a class="ctab" href="#contacto">Cuéntame tu proyecto <b>→</b></a></div></div></section>
+<section id="carrito" data-page="carrito"><div class="wrap">
+<div class="kick">Tu pedido</div><h2>Tu <em>carrito</em></h2>
+<div class="cgrid"><div class="clist" id="clist"></div>
+<aside class="cbox" id="cbox"><h3>Resumen</h3><div id="ctot"></div>
+<form id="cform" class="cform"><label>Tu nombre<input id="cn" required autocomplete="name"></label><label>Tu negocio<input id="cb" placeholder="Ej.: peluquería en Guadalajara"></label><label>Email o teléfono<input id="cc" required></label>
+<label>¿Cómo prefieres pagar?<select id="cpay"><option>Tarjeta (te envío el enlace de pago)</option><option>Bizum</option><option>Transferencia</option></select></label>
+<button class="btn" type="submit">Confirmar pedido →</button><p class="cnote">Precios sin IVA. Al confirmar te escribo para cerrar el pago y arrancar.</p></form>
+<div class="cok" id="cok" hidden><span class="cokic">✓</span><h3>¡Pedido recibido!</h3><p>Gracias por confiar en May Social Media. Me pondré en contacto contigo en breve para el pago y para arrancar.</p><a class="btn" id="cwa" href="#" target="_blank" rel="noopener">Enviarme también el pedido por WhatsApp</a></div>
+</aside></div>
+<p class="cmed">¿No lo tienes claro? <a href="#contacto">Pide un presupuesto a medida →</a></p>
+</div></section>
 <section id="contacto" data-page="contacto"><div class="wrap split2">
 <div class="main"><div class="crow"><img class="cph" src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"><div><div class="kick">Contacto</div><h2>Cuéntame <em>tu proyecto</em></h2>
 <p class="lead">Te respondo en menos de 24 horas. La primera llamada es gratis y sin compromiso.</p></div></div>
@@ -408,7 +419,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .bar.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}.bar span{flex:1;font-size:15px}.bar .btn{background:var(--acc);border-color:var(--acc);color:#fff;min-height:44px;white-space:nowrap}
 </style>
 <footer><div class="wrap"><a href="#inicio" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing y redes sociales<br>Guadalajara, Madrid y online</span><a class="rec" href="https://wa.me/?text=Te%20recomiendo%20May%20Social%20Media%20para%20el%20marketing%20y%20las%20redes%20de%20tu%20negocio%3A%20https%3A%2F%2Fmaysocialmedia.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg>Recomienda May Social Media</a><small class="recs">¿Conoces un negocio al que le vendría bien? Compártelo por WhatsApp</small></div></footer>
-<div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#contacto">Pedir presupuesto</a></div>
+<div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#carrito">Ver el carrito →</a></div>
 
 
 <style>
@@ -543,8 +554,19 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
-function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div></div><a class="btn" href="#contacto">Pedir presupuesto →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>¿Lo tienes claro? Pulsa <span class="tfp">+</span> para añadir</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
-function render(){updFoot();
+function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div></div><a class="btn" href="#carrito">Ver el carrito →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>¿Lo tienes claro? Pulsa <span class="tfp">+</span> para añadir</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
+function renderCart(){const L=document.getElementById('clist');if(!L)return;const n=picked.length;document.getElementById('ccount').textContent=n;document.querySelector('.ncart').classList.toggle('has',n>0);
+ if(!n){L.innerHTML='<div class="cempty"><b>Tu carrito está vacío</b><p>Añade servicios, packs o un plan con el botón + y aparecerán aquí.</p><a class="btn" href="#servicios">Ver servicios</a> <a class="btn gh" href="#planes">Ver planes</a></div>';document.getElementById('ctot').innerHTML='<p class="cnote">Aún no hay nada en el carrito.</p>';document.getElementById('cform').hidden=true;return}
+ document.getElementById('cform').hidden=false;
+ L.innerHTML=picked.map(i=>`<div class="citem"><div><b>${all[i].n}</b><small>${all[i].m?'Cuota mensual':'Pago único'}</small></div><span class="cpr">${eur(all[i].p)}${all[i].m?'<small>/mes</small>':''}</span><button type="button" class="crm" data-rm="${i}" aria-label="Quitar ${all[i].n}">✕</button></div>`).join('');
+ const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
+ document.getElementById('ctot').innerHTML=(mon?`<div class="crow2"><span>Cada mes</span><b>${eur(mon)}</b></div>`:'')+(one?`<div class="crow2"><span>Pago único</span><b>${eur(one)}</b></div>`:'')+(mon?`<div class="cxmas">🎄 Si eres de los 5 primeros, -20 % el primer mes</div>`:'');
+}
+document.addEventListener('click',e=>{const r=e.target.closest('.crm');if(!r)return;picked=picked.filter(i=>i!==r.dataset.rm);render()});
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
+ const m=`Hola May, quiero hacer este pedido:\n\n${picked.map(i=>'- '+all[i].n+' ('+eur(all[i].p)+(all[i].m?'/mes':'')+')').join('\n')}\n\n${mon?'Cada mes: '+eur(mon)+'\n':''}${one?'Pago único: '+eur(one)+'\n':''}Forma de pago: ${document.getElementById('cpay').value}\n\nNombre: ${document.getElementById('cn').value}${document.getElementById('cb').value?'\nNegocio: '+document.getElementById('cb').value:''}\nContacto: ${document.getElementById('cc').value}`;
+ const url='https://wa.me/34636095622?text='+encodeURIComponent(m);document.getElementById('cwa').href=url;document.getElementById('cform').hidden=true;document.getElementById('cok').hidden=false;window.open(url,'_blank','noopener')});
+function render(){updFoot();try{renderCart()}catch(e){}
   $$('.it[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));$$('.add').forEach(b=>{const on=picked.includes(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.closest('.res'))b.textContent=on?'Añadido ✓':b.closest('.plan')?'Quiero este plan':'Añadir'});
   const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
   const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));
@@ -1116,6 +1138,34 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .rsplit .rcard.act::before{transform:scaleX(1)}
 .rsplit .rcard.act b{background:var(--acc);border-color:var(--acc);transform:translateX(6px)}.rsplit .rcard.act b::after{background:#fff}
 @media(max-width:1000px){.pv{display:none}}
+.ncart{position:relative;display:inline-grid!important;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink)}
+.ncart svg{width:21px;height:21px}.ncart::after{display:none!important}
+.ncart span{position:absolute;top:-5px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:#fff;font:700 11px/20px Figtree;text-align:center;border:2px solid var(--bg);display:none}
+.ncart.has span{display:block}.ncart[aria-current]{background:var(--ink)!important;color:#fff!important}
+@media(max-width:1000px){.ncart{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;justify-content:flex-start;display:flex!important;gap:10px;padding:14px 0!important}.ncart::before{content:"Carrito";order:2;font-size:18px}.ncart span{position:static;order:3}}
+#carrito{background:var(--bg)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:32px}
+.clist{display:grid;gap:12px}
+.citem{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px}
+.citem>div{flex:1}.citem b{display:block;font:600 18px Fraunces,serif}.citem small{font-size:13px;color:var(--soft)}
+.cpr{font:600 20px Fraunces,serif;color:var(--acc);white-space:nowrap}.cpr small{font-size:12px;color:var(--soft)}
+.crm{border:1.5px solid var(--line);background:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--ink)}.crm:hover{background:var(--ink);color:#fff}
+.cempty{background:#fff;border:1.5px dashed var(--acc);border-radius:14px;padding:30px;text-align:center}.cempty b{font:600 24px Fraunces,serif}.cempty p{color:var(--soft)}
+.cbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:24px;box-shadow:8px 8px 0 var(--acc);position:sticky;top:100px}
+.cbox h3{margin:0 0 12px;font-size:26px}
+.crow2{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid #f4dbe6}.crow2 b{font:600 24px Fraunces,serif}
+.cxmas{margin-top:12px;background:var(--pink);border-radius:10px;padding:10px 12px;font-size:14px}
+.cform{display:grid;gap:10px;margin-top:16px;border:0!important;padding:0!important;box-shadow:none!important;background:none!important}.cform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.cform input,.cform select{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.cform .btn{justify-content:center;margin-top:6px}
+.cnote{font-size:13px;color:var(--soft);margin:4px 0 0}
+.cok{text-align:center;padding:10px 0}.cok[hidden],.cform[hidden]{display:none!important}
+.cokic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;font-weight:700;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.cok h3{margin:12px 0 6px}.cok p{color:var(--soft)}
+.cmed{margin-top:28px;font-size:16px}.cmed a{color:var(--acc);font-weight:700}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cbox{position:static}}
+body[data-page="carrito"] .bar{display:none!important}
+section:has(+ .nextp){padding-bottom:56px}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0,done=false;
@@ -1124,8 +1174,8 @@ setTimeout(()=>{tick();setInterval(tick,innerWidth<=1000?2200:3200)},600)})();
 </script>
 <script>
 (function(){
-const PAGES=['inicio','servicios','planes','como-trabajo','sobre-mi','contacto'];
-const TITLES={inicio:'May Social Media · Marketing y redes sociales',servicios:'Servicios y precios · May Social Media',planes:'Planes · May Social Media','como-trabajo':'Cómo trabajo · May Social Media','sobre-mi':'Sobre mí · May Social Media',contacto:'Contacto · May Social Media'};
+const PAGES=['inicio','servicios','planes','como-trabajo','sobre-mi','carrito','contacto'];
+const TITLES={inicio:'May Social Media · Marketing y redes sociales',servicios:'Servicios y precios · May Social Media',planes:'Planes · May Social Media','como-trabajo':'Cómo trabajo · May Social Media','sobre-mi':'Sobre mí · May Social Media',contacto:'Contacto · May Social Media',carrito:'Tu carrito · May Social Media'};
 const blocks=[...document.querySelectorAll('[data-page]')];
 const links=document.getElementById('links'),burger=document.getElementById('burger');
 function resolve(h){h=(h||'').replace(/^#/,'');if(!h||h==='/')return['inicio',null];
