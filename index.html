@@ -77,11 +77,12 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <header class="hero" id="inicio" data-page="inicio"><div class="wrap">
 <div>
 <div class="kick">Marketing y redes sociales</div>
-<h1>Haz que tu negocio <em>se vea</em> y se elija</h1>
+<h1><span class="w">Haz</span> <span class="w">que</span> <span class="w">tu</span> <span class="w">negocio</span> <em class="ul w">se vea<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 4, 180 10 S 270 18, 296 8"/></svg></em> <span class="w">y</span> <span class="w">se</span> <span class="w elija">elija<i aria-hidden="true">✦</i></span></h1>
 <p class="lead">Estrategia, contenido, vídeo, diseño, email, anuncios y eventos. Yo pienso el plan, lo creo y lo publico; tú ves cómo crece.</p>
-<div class="me"><img src="img/avatar.jpg" alt="" width="400" height="400"><span><b>Soy María Teresa</b>Te atiendo yo, sin intermediarios</span></div><div class="cta"><a class="btn" href="#test">Descubre tu plan →</a><a class="btn gh" href="#catalogo" data-open>Ver el catálogo</a></div>
+<div class="me"><img src="img/avatar.jpg" alt="" width="400" height="400"><span><b>Soy María Teresa</b>Te atiendo yo, sin intermediarios</span></div><div class="cta"><a class="btn" href="#test">Descubre tu plan →</a><a class="btn gh" href="#catalogo" data-open>Ver el catálogo</a><a class="stk" href="#planes" aria-label="Oferta de lanzamiento: 20 % de descuento el primer mes"><svg viewBox="0 0 120 120"><defs><path id="stkc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#stkc" textLength="286" lengthAdjust="spacing">OFERTA DE LANZAMIENTO · 5 PRIMEROS NEGOCIOS ·</textPath></text></svg><b>-20%<small>1.er mes</small></b></a></div>
+<ul class="trust"><li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Llamada gratis</b>30 minutos, sin compromiso</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Propuesta en 48 h</b>Con precio cerrado</span></li><li><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg><span><b>Sin permanencia</b>Te quedas porque funciona</span></li></ul>
 </div>
-<div class="sim" id="simulador">
+<div class="simw"><div class="sim" id="simulador">
 <div class="simtop"><b><span class="dot"></span>Simulador de crecimiento</b>
 <div class="seg" id="metric"><button aria-pressed="true" data-m="f">Seguidores</button><button aria-pressed="false" data-m="r">Alcance</button><button aria-pressed="false" data-m="e">Interacciones</button></div></div>
 <div class="seg" id="plansel" style="width:100%"><button aria-pressed="false" data-p="0">Esencial</button><button aria-pressed="true" data-p="1">Crecimiento</button><button aria-pressed="false" data-p="2"><span class="lg">Marketing </span>360</button></div>
@@ -90,7 +91,8 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 <label class="ctl"><span>Tus seguidores hoy</span><input type="range" id="base" min="100" max="20000" step="100" value="1200"><b id="bv"></b></label>
 <p class="disc">Simulación orientativa basada en crecimientos habituales de cuentas bien gestionadas. Cada negocio es distinto: no es una garantía de resultados.</p>
 </div>
-</div></header>
+<figure class="pola" aria-hidden="true"><img src="img/retrato-portatil.jpg" alt="" width="1200" height="1600"><figcaption>¡Hola! Soy May 👋</figcaption></figure>
+</div></div></header>
 
 
 <style>
@@ -832,6 +834,41 @@ body[data-page="servicios"] .bar{display:none!important}
 #proceso .aside>img{border-color:var(--ink)!important;box-shadow:8px 8px 0 var(--acc)!important}
 #proceso .acard{background:#fff!important;border-color:var(--ink)!important}
 #proceso .acard .btn{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(197,23,93,.22),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(18px);animation:wup .6s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .w:nth-child(1){animation-delay:.05s}.hero h1 .w:nth-child(2){animation-delay:.1s}.hero h1 .w:nth-child(3){animation-delay:.15s}.hero h1 .w:nth-child(4){animation-delay:.2s}.hero h1 .w:nth-child(5){animation-delay:.3s}.hero h1 .w:nth-child(6){animation-delay:.4s}.hero h1 .w:nth-child(7){animation-delay:.45s}.hero h1 .w:nth-child(8){animation-delay:.5s}
+@keyframes wup{to{opacity:1;transform:none}}
+.hero h1 .ul{position:relative;white-space:nowrap}
+.hero h1 .ul svg{position:absolute;left:-2%;bottom:-.08em;width:104%;height:.28em;overflow:visible}
+.hero h1 .ul path{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;animation:draw .9s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1 .elija{position:relative}
+.hero h1 .elija i{position:absolute;right:-.55em;top:-.1em;font-size:.38em;font-style:normal;color:var(--acc);animation:twk 2.4s 1.4s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(20deg)}}
+.trust{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.trust li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.65);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--soft);line-height:1.3}
+.trust svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trust b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.simw{position:relative}
+.pola{position:absolute;margin:0;left:-205px;bottom:-24px;width:176px;background:#fff;padding:10px 10px 0;border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--acc);transform:rotate(-6deg);z-index:3;transition:transform .3s}
+.pola:hover{transform:rotate(-2deg) scale(1.04)}
+.pola img{display:block;width:100%;height:auto;border-radius:3px}
+.pola figcaption{white-space:nowrap;font:italic 600 17px Fraunces,serif;color:var(--ink);text-align:center;padding:10px 0 12px}
+.hero .cta{align-items:center}
+.stk{position:relative;flex:none;margin-left:10px;width:112px;height:112px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:#fff;text-decoration:none;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);z-index:3;transform:rotate(10deg)}
+.stk svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.stk text{fill:#fff;font:700 8.6px Figtree,sans-serif}
+.stk b{font:700 30px Fraunces,serif;line-height:.9;text-align:center}
+.stk small{display:block;font:600 11px Figtree,sans-serif;letter-spacing:.04em;margin-top:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:1700px){.hero .me{display:none}.hero .sim{margin-left:40px}}
+@media(max-width:1699px){.pola{display:none}}
+.me img{border-radius:6px!important;width:96px!important;height:auto!important;aspect-ratio:auto!important;background:#fff;padding:6px 6px 0;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--acc)!important}
+
+@media (prefers-reduced-motion:reduce){.hero h1 .w{animation:none;opacity:1;transform:none}.hero h1 .ul path{animation:none;stroke-dashoffset:0}.stk svg,.hero h1 .elija i{animation:none}}
 </style>
 <script>
 (function(){
