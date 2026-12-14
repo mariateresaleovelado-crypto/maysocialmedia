@@ -275,7 +275,7 @@ td.y{color:var(--acc);font-weight:700}td.n{color:var(--line)}
 <button class="cmpb" id="cmpb" aria-expanded="false">Comparar planes punto por punto ↓</button>
 <div class="cmp scroll" id="cmp"></div>
 <h3 style="margin-top:56px;font-size:34px">Packs de pago único</h3>
-<div class="pkrow"><div class="packs" id="packs"></div><div class="offer"><img src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"><span><b>Oferta de Navidad 🎄</b><br>20 % de descuento el primer mes para los 5 primeros negocios que se animen a impulsar su marca.</span><a class="btn" href="#contacto">La quiero</a></div></div>
+<div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx"><div class="ofl"><span class="ofp">Oferta de Navidad 🎄</span><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>Para los 5 primeros negocios que se animen a impulsar su marca.</p><span class="ofd" aria-label="5 plazas"><i></i><i></i><i></i><i></i><i></i><em>5 plazas</em></span><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">La quiero →</a></div><img src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"></div></div>
 
 <p class="note">Precios sin IVA. La inversión en anuncios la pagas directamente a la plataforma.</p>
 </div></section>
@@ -958,6 +958,19 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 #flip,#flip .stf__block,#flip .stf__wrapper{background:transparent!important}
 @media(max-width:560px){.vt{font-size:15px!important}.vt img{height:22px!important}.vb{min-height:38px!important;padding:0 10px!important;font-size:13px!important}.vact{gap:6px}}
 #flip .stf__item{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ofx{position:relative;overflow:hidden;border:1.5px solid var(--ink)!important;border-radius:14px!important;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.25),transparent 45%),linear-gradient(140deg,#e0336f,var(--acc) 55%,#8e0f45)!important;color:#fff;display:grid!important;grid-template-columns:minmax(0,1fr) 118px;gap:16px;align-items:end;padding:22px 22px 22px 24px!important;box-shadow:8px 8px 0 var(--ink);flex-direction:unset!important}
+.ofx::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);right:-70px;top:-90px}
+.ofx::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);right:-20px;top:-40px}
+.ofl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:relative;z-index:1}
+.ofp{background:#fff;color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+.ofbig{font:700 64px/0.9 Fraunces,serif;margin-top:6px}.ofbig small{font-size:.5em;vertical-align:top}
+.ofs{font:italic 500 18px Fraunces,serif;opacity:.95}
+.ofx p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:#fde3ee}
+.ofd{display:flex;align-items:center;gap:5px;margin-top:4px}.ofd i{width:10px;height:10px;border-radius:50%;background:#fff}.ofd em{font-style:normal;font-size:12px;margin-left:6px;opacity:.9}
+.ofb{margin-top:8px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:10px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
+.ofb:hover{transform:translate(-2px,-2px)}
+.ofx img{position:relative;z-index:1;width:118px!important;height:auto!important;object-fit:contain!important;background:#fff;padding:6px;border-radius:8px;border:1.5px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:560px){.ofx{grid-template-columns:minmax(0,1fr) 90px}.ofx img{width:90px!important}.ofbig{font-size:52px}}
 </style>
 <script>
 (function(){const ts=[...document.querySelectorAll('.toasts .toast')];if(!ts.length)return;let k=0;
