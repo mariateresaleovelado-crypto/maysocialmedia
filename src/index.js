@@ -8,6 +8,7 @@
 //   manteniendo compatibilidad con las rutas anteriores (/oferta, /pedido y POST /).
 // La clave GEMINI_API_KEY se guarda como secreto en Cloudflare, nunca en este código.
 import catalog from '../shared/catalog.json' with { type: 'json' };
+import { renderExtraSeoPage, SEO_PAGE_PATHS } from './seo-pages.js';
 
 const SITE_URL = 'https://maysocialmedia.es';
 
@@ -316,8 +317,22 @@ export default {
     // Quitar barra final redundante en rutas limpias (ej. /servicios/ -> /servicios)
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
       const clean = url.pathname.slice(0, -1);
-      if (PAGE_SEO[clean]) {
+      if (PAGE_SEO[clean] || SEO_PAGE_PATHS.includes(clean)) {
         return Response.redirect(`${url.origin}${clean}${url.search}`, 301);
+      }
+    }
+
+    // Páginas SEO independientes (Guadalajara, Madrid y Guías)
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const extraHtml = renderExtraSeoPage(url.pathname);
+      if (extraHtml) {
+        return new Response(request.method === 'HEAD' ? null : extraHtml, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=300'
+          }
+        });
       }
     }
 
