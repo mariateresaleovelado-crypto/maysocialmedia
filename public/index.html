@@ -912,14 +912,63 @@ section .plan .big small{font-size:var(--f-sm)!important}
   .cmpt .ck{width:20px;height:20px;font-size:11px}
   .cmpt .no{width:10px}
 }
-@media(max-width:360px){
-  .cmpt th,.cmpt td{padding:8px 2px!important;font-size:10.5px!important}
-  .cmpt td.t{font-size:10px!important}
-  .cmpt .c0{padding-left:6px!important;padding-right:3px!important}
-  .cmpt .cn{font-size:10.5px!important}
-  .cmpt .cp{font-size:9.5px!important}
-  .cmpt .cp small{font-size:8px!important}
-  .cmpt .cbadge{font-size:7px!important;padding:2px 4px!important}
+@media(max-width:370px){
+  #cmp{padding:2px 4px 10px 0}
+  .cmpt col.col-feat{width:27%}
+  .cmpt col.col-p{width:24.33%}
+  section .cmpt th,section .cmpt td{padding:8px 2px!important;font-size:10px!important}
+  section .cmpt td.t{font-size:9.2px!important}
+  section .cmpt .c0{padding-left:6px!important;padding-right:3px!important;font-size:9.5px!important}
+  section .cmpt .cn{font-size:9px!important;letter-spacing:-.02em}
+  section .cmpt .cp{font-size:9px!important}
+  section .cmpt .cp small{font-size:8px!important}
+  section .cmpt .cbadge{font-size:6.8px!important;padding:2px 3px!important}
+}
+
+/* Ajuste responsive para todos los móviles (320px a 820px) sin deformaciones ni solapes */
+img{max-width:100%}
+.burger,.ncart{flex:none}
+.tfb .btn{white-space:nowrap}
+@media(max-width:820px){
+  .tbn{max-width:420px;margin:0 auto 16px;aspect-ratio:auto!important;width:100%;height:auto!important}
+}
+@media(max-width:640px){
+  .qc{aspect-ratio:3/4;min-height:0!important;max-width:440px;width:100%;margin:0 auto}
+  .qc img{width:100%;height:100%;object-fit:cover}
+}
+@media(max-width:600px){
+  section .tl button{font-size:13px!important;padding:9px 8px!important;gap:6px!important;line-height:1.2!important;overflow-wrap:break-word}
+  section .tl button svg{width:18px;height:18px}
+}
+@media(max-width:560px){
+  .tline{gap:4px}
+  .tline button{padding-right:0;align-items:center;text-align:center}
+  .tline button b{margin-bottom:10px}
+  section .tline button span{font-size:12.5px!important;line-height:1.2!important;overflow-wrap:break-word}
+  .tline::before,.tline .fill{left:12.5%;right:12.5%;max-width:75%}
+  .ofx{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+  .ofx .ofp{white-space:nowrap}
+  .ofx img{width:120px!important;justify-self:start}
+}
+@media(max-width:400px){
+  nav .wrap{gap:10px;padding:0 14px}
+  .logo{gap:7px}
+  .logo img{height:30px}
+  .sm{font-size:8px;letter-spacing:.16em}
+  .ncart{margin-right:4px;width:40px!important;height:40px!important}
+  .burger{width:40px;height:40px}
+  .nudge{right:12px;max-width:calc(100vw - 24px)}
+}
+@media(max-width:380px){
+  .sim{padding:14px 12px}
+  #metric button{font-size:11.5px;padding:0 6px}
+  #plansel button{font-size:12px;padding:0 6px}
+  .kpis{gap:5px}
+  .kpis div{padding:8px 6px}
+  .kpis small{font-size:10.5px;line-height:1.2}
+  .kpis b{font-size:17px}
+  section .tl button{font-size:11.5px!important;padding:8px 6px!important;gap:5px!important}
+  section .tline button span{font-size:10.5px!important}
 }
 </style>
 </head>
@@ -1135,7 +1184,7 @@ function draw(){
   const x=i=>pl+(w-pl-8)*i/12,y=v=>h-pb-(h-pb-10)*v/mx;
   const line=s=>s.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
   let g='';for(let k=0;k<=3;k++){const v=mx*k/3;g+=`<line x1="${pl}" x2="${w-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${v>=1000?Math.round(v/1000)+'k':Math.round(v)}</text>`}
-  [0,3,6,9,12].forEach(i=>g+=`<text x="${x(i)}" y="${h-6}" text-anchor="${i==12?'end':i?'middle':'start'}" font-size="11" fill="var(--soft)">${i?'mes '+i:'hoy'}</text>`);
+  (w<290?[0,6,12]:[0,3,6,9,12]).forEach(i=>g+=`<text x="${x(i)}" y="${h-6}" text-anchor="${i==12?'end':i?'middle':'start'}" font-size="11" fill="var(--soft)">${i?'mes '+i:'hoy'}</text>`);
   chart.setAttribute('viewBox',`0 0 ${w} ${h}`);
   chart.innerHTML=g+`<path d="${line(A)}L${x(12)},${h-pb}L${x(0)},${h-pb}Z" fill="var(--acc)" opacity=".12"/><path d="${line(B)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/><path id="la" d="${line(A)}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><circle cx="${x(12)}" cy="${y(A[12])}" r="6" fill="var(--acc)" stroke="var(--card)" stroke-width="3"/><text x="${x(12)-14}" y="${y(A[12])-2}" text-anchor="end" font-size="12" font-weight="700" fill="var(--acc)" stroke="var(--card)" stroke-width="4" paint-order="stroke">Con plan</text><text x="${x(12)-10}" y="${y(B[12])-8}" text-anchor="end" font-size="12" fill="var(--soft)" stroke="var(--card)" stroke-width="4" paint-order="stroke">Sin plan</text>`;
   const la=$('#la'),L=la.getTotalLength();la.style.strokeDasharray=L;la.style.strokeDashoffset=L;la.getBoundingClientRect();la.style.transition='stroke-dashoffset .9s ease';la.style.strokeDashoffset=0;
