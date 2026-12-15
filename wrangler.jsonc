@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "may-asistente",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/data.js",
+      "/oferta",
+      "/pedido"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PEDIDOS",
+      "id": "977b0e15e0f1423cac3bb4ec1fad6d34"
+    }
+  ]
+}

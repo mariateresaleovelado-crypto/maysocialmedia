@@ -447,7 +447,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 <form class="chf" id="chf"><input id="chi" autocomplete="off" placeholder="Escribe tu pregunta" maxlength="600" aria-label="Tu pregunta"><button type="submit">Enviar</button></form>
 </div>
 <script>{
-const ASISTENTE_URL="https://may-asistente.mariateresaleovelado.workers.dev/";
+const ASISTENTE_URL="/api/chat";
 if(ASISTENTE_URL){
 const b=document.getElementById('chatb'),p=document.getElementById('chatp'),l=document.getElementById('chl'),f=document.getElementById('chf'),i=document.getElementById('chi');
 b.hidden=false;const hist=[];
@@ -461,7 +461,7 @@ b.onclick=open;document.getElementById('chatx').onclick=close;
 let busy=false;
 async function send(t){t=t.trim();if(!t||busy)return;busy=true;document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','','typing');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
  try{const r=await fetch(ASISTENTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const d=await r.json();const rep=d.reply||'Perdona, eso no te lo puedo contestar 🙈 Soy el asistente de May Social Media y solo puedo ayudarte con marketing, redes sociales y los servicios de May. ¿Te cuento algo sobre eso? Y si prefieres hablar con ella, escribe a May por WhatsApp al 636 09 56 22.';w.classList.remove('typing');w.innerHTML=fmt(rep);hist.push({role:'assistant',text:rep})}
- catch(e){w.classList.remove('typing');w.innerHTML=fmt(/maysocialmedia\.es$/.test(location.hostname)?'Perdona, eso no te lo puedo contestar 🙈 Soy el asistente de May Social Media y solo puedo ayudarte con marketing, redes sociales y los servicios de May. ¿Te cuento algo sobre eso? Y si prefieres hablar con ella, escribe a May por WhatsApp al 636 09 56 22.':'En esta vista previa no puedo conectarme. Pruébame en maysocialmedia.es o escribe a May por WhatsApp al 636 09 56 22.')}
+ catch(e){w.classList.remove('typing');w.innerHTML=fmt('Perdona, ahora mismo no puedo conectarme 🙈 Si prefieres, escribe a May por WhatsApp al 636 09 56 22 y te responde encantada.')}
  busy=false;l.scrollTop=l.scrollHeight;armIdle()}
 
 const WA="https://wa.me/34636095622?text=Hola%20Mar%C3%ADa%20Teresa%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo";const nd=document.getElementById('nudge'),ndt=document.getElementById('nudget'),nds=document.getElementById('nudges');let ndMode='chat',idleT=null,idleShown=false,waN=false;
@@ -554,7 +554,7 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
 function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length,t=picked.reduce((a,id)=>a+(all[id]?+all[id].p||0:0),0);const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${t.toLocaleString('es-ES')} €</b></div></div><a class="btn" href="#carrito">Ver el carrito →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>¿Lo tienes claro? Pulsa <span class="tfp">+</span> para añadir</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
-const API='https://may-asistente.mariateresaleovelado.workers.dev';window.OFERTA={plazas:5,quedan:null};
+const API='/api';window.OFERTA={plazas:5,quedan:null};
 fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;paintOferta();try{renderCart()}catch(e){}}).catch(()=>{});
 function paintOferta(){const q=window.OFERTA.quedan;document.querySelectorAll('.plz').forEach(el=>el.textContent=q===null?'5 plazas':q>0?`Quedan ${q} plaza${q>1?'s':''}`:'Plazas agotadas');document.querySelectorAll('.ofd').forEach(d=>{const i=[...d.querySelectorAll('i')];i.forEach((x,k)=>x.style.opacity=q===null||k<q?1:.25)})}
 const ICT={p:'<path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/>',k:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/>',s:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
