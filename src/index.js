@@ -1,10 +1,223 @@
 // Worker unificado de May Social Media:
+// - Redirige www.maysocialmedia.es -> https://maysocialmedia.es (301)
+// - Sirve rutas limpias indexables (/, /servicios, /planes, /como-trabajo, /sobre-mi, /contacto, /carrito)
+//   con metadatos SEO propios y datos estructurados JSON-LD generados desde shared/catalog.json
 // - Sirve la web estática desde public/ (Cloudflare Workers Static Assets)
 // - Expone /data.js generado desde shared/catalog.json (fuente única de verdad)
 // - Atiende el asistente IA (/api/chat), la oferta (/api/oferta) y pedidos (/api/pedido)
 //   manteniendo compatibilidad con las rutas anteriores (/oferta, /pedido y POST /).
 // La clave GEMINI_API_KEY se guarda como secreto en Cloudflare, nunca en este código.
 import catalog from '../shared/catalog.json' with { type: 'json' };
+
+const SITE_URL = 'https://maysocialmedia.es';
+
+const PAGE_SEO = {
+  '/': {
+    page: 'inicio',
+    name: 'Inicio',
+    title: 'May Social Media · Marketing y gestión de redes sociales en Guadalajara, Madrid y online',
+    description: 'May Social Media (May Social): marketing y gestión de redes sociales para negocios. Estrategia, contenido, vídeo y reels, diseño, newsletter y anuncios. Guadalajara, Madrid y online.',
+    robots: 'index, follow, max-image-preview:large'
+  },
+  '/servicios': {
+    page: 'servicios',
+    name: 'Servicios',
+    title: 'Servicios de marketing y redes sociales con precios · May Social Media',
+    description: 'Estrategia, gestión de redes sociales, edición y grabación de reels, diseño gráfico, email marketing, publicidad en Meta y eventos con precios claros. Guadalajara, Madrid y online.',
+    robots: 'index, follow, max-image-preview:large'
+  },
+  '/planes': {
+    page: 'planes',
+    name: 'Planes',
+    title: 'Planes de gestión de redes sociales sin permanencia · May Social Media',
+    description: 'Planes mensuales de redes sociales y marketing desde 149 €/mes sin permanencia, packs de arranque y lanzamiento, y comparativa completa.',
+    robots: 'index, follow, max-image-preview:large'
+  },
+  '/como-trabajo': {
+    page: 'como-trabajo',
+    name: 'Cómo trabajo',
+    title: 'Cómo trabajo y preguntas frecuentes · May Social Media',
+    description: 'Así trabajamos juntos en 4 pasos: llamada gratis de 30 minutos, propuesta cerrada en 48 h, calendario aprobado por ti e informes mensuales.',
+    robots: 'index, follow, max-image-preview:large'
+  },
+  '/sobre-mi': {
+    page: 'sobre-mi',
+    name: 'Sobre mí',
+    title: 'Sobre May · Marketing y Publicidad · May Social Media',
+    description: 'Conoce a May, Técnico Superior en Marketing y Publicidad detrás de May Social Media. Trato directo sin intermediarios en Guadalajara, Madrid y online.',
+    robots: 'index, follow, max-image-preview:large'
+  },
+  '/contacto': {
+    page: 'contacto',
+    name: 'Contacto',
+    title: 'Contacto y llamada gratis de 30 minutos · May Social Media',
+    description: 'Cuéntame tu negocio por WhatsApp, email o formulario. Primera llamada de 30 minutos gratis y sin compromiso, propuesta en 48 horas.',
+    robots: 'index, follow, max-image-preview:large'
+  },
+  '/carrito': {
+    page: 'carrito',
+    name: 'Carrito',
+    title: 'Tu presupuesto · May Social Media',
+    description: 'Revisa los planes y servicios seleccionados en tu presupuesto de May Social Media.',
+    robots: 'noindex, follow'
+  }
+};
+
+const FAQS = [
+  ['¿Hay permanencia?', 'No. Los planes son mensuales y puedes cancelarlos avisando con 15 días. Para ver resultados en redes recomiendo un mínimo de 3 meses.'],
+  ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarme tu material y yo lo edito, o puedo ir a grabar a tu negocio con el servicio de grabación en Guadalajara y Madrid.'],
+  ['¿La publicidad está incluida?', 'La gestión de las campañas sí, en el plan Marketing 360 o como servicio aparte. El dinero que inviertes en anuncios lo pagas tú directamente a Meta o Google.'],
+  ['¿Tengo que aprobar lo que se publica?', 'Sí. Te envío el calendario y el contenido antes de publicarlo y no sale nada sin tu visto bueno.'],
+  ['¿Puedo combinar un plan con servicios sueltos?', 'Claro. Añade a tu presupuesto lo que quieras y te hago un precio conjunto.'],
+  ['¿Trabajas solo en Guadalajara?', 'No. Grabo en Guadalajara y Madrid, pero la estrategia, la gestión y la edición las hago online para negocios de toda España.'],
+  ['¿Puedo contratar solo una parte?', 'Sí. Puedes contratar solo la edición de vídeo, solo los posts, solo la grabación o la gestión completa.'],
+  ['¿Cuánto cuesta?', 'Tienes los precios arriba, y el precio final depende de tu negocio y de lo que necesites. Escríbeme y te preparo una propuesta sin compromiso.'],
+  ['¿En cuánto tiempo se notan los resultados?', 'Depende del punto de partida, pero con constancia suele verse movimiento en las primeras semanas. Cada mes revisamos las métricas juntos.'],
+  ['¿Qué necesito para empezar?', 'Solo la llamada gratis de 30 minutos. Después te pido acceso a tus redes y lo que tengas de tu marca (logo, fotos, colores). Si aún no tienes nada, lo preparamos juntas.']
+];
+
+function buildOfferCatalog({ plans, packs, cats }) {
+  return {
+    '@type': 'OfferCatalog',
+    name: 'Servicios y planes de May Social Media',
+    itemListElement: [
+      {
+        '@type': 'OfferCatalog',
+        name: 'Planes mensuales sin permanencia',
+        itemListElement: plans.map(p => ({
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          price: String(p.price),
+          itemOffered: { '@type': 'Service', name: `Plan ${p.name}`, description: `${p.for} ${p.items.join('; ')}.` }
+        }))
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Packs de pago único',
+        itemListElement: packs.map(p => ({
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          price: String(p.price),
+          itemOffered: { '@type': 'Service', name: p.name, description: p.text }
+        }))
+      },
+      ...cats.map(c => ({
+        '@type': 'OfferCatalog',
+        name: c.name,
+        itemListElement: c.items.map(([name, price, , desc]) => ({
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          price: String(price),
+          itemOffered: { '@type': 'Service', name, description: desc }
+        }))
+      }))
+    ]
+  };
+}
+
+const OFFER_CATALOG = buildOfferCatalog(catalog);
+
+function buildJsonLd(pathname, seo) {
+  const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+  const graph = [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'May Social Media',
+      alternateName: ['May Social', 'maysocialmedia.es'],
+      inLanguage: 'es-ES',
+      publisher: { '@id': `${SITE_URL}/#business` }
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#business`,
+      name: 'May Social Media',
+      alternateName: 'May Social',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/cat/p-1.jpg`,
+      description: 'Agencia de marketing y gestión de redes sociales para negocios. Estrategia, contenido, vídeo y reels, diseño gráfico, email marketing, publicidad en Meta y eventos en Guadalajara, Madrid y online.',
+      telephone: '+34636095622',
+      email: 'hola@maysocialmedia.es',
+      priceRange: '€€',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Guadalajara',
+        addressRegion: 'Castilla-La Mancha',
+        addressCountry: 'ES'
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Guadalajara' },
+        { '@type': 'City', name: 'Madrid' },
+        { '@type': 'Country', name: 'España' }
+      ],
+      founder: {
+        '@type': 'Person',
+        name: 'May',
+        jobTitle: 'Técnico Superior en Marketing y Publicidad'
+      },
+      sameAs: ['https://www.instagram.com/maysocialmedia/'],
+      hasOfferCatalog: OFFER_CATALOG
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'es-ES',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#business` }
+    }
+  ];
+
+  if (pathname !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: seo.name, item: canonical }
+      ]
+    });
+  }
+
+  if (pathname === '/' || pathname === '/como-trabajo') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a }
+      }))
+    });
+  }
+
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+function escAttr(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderSeoHtml(html, pathname, seo) {
+  const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+  const t = escAttr(seo.title);
+  const d = escAttr(seo.description);
+  const jsonLd = `<script type="application/ld+json">${buildJsonLd(pathname, seo)}</script>`;
+  return html
+    .replace('<html lang="es">', `<html lang="es" data-active-page="${seo.page}">`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${d}">`)
+    .replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${seo.robots}">`)
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${canonical}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${t}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${d}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canonical}">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${t}">`)
+    .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${d}">`)
+    .replace('<!-- SEO_JSONLD -->', jsonLd);
+}
 
 function buildCatalogText({ plans, packs, cats }) {
   const planesTxt = plans
@@ -70,7 +283,7 @@ function origenPermitido(origin, url) {
 function cors(origin, url) {
   const ok = origenPermitido(origin, url);
   return {
-    'Access-Control-Allow-Origin': ok ? origin : 'https://maysocialmedia.es',
+    'Access-Control-Allow-Origin': ok ? origin : SITE_URL,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin'
@@ -87,11 +300,42 @@ function json(data, status, headers) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Redirección canónica 301 de www.maysocialmedia.es -> maysocialmedia.es
+    if (url.hostname === 'www.maysocialmedia.es') {
+      return Response.redirect(`${SITE_URL}${url.pathname}${url.search}`, 301);
+    }
+
     const origin = request.headers.get('Origin') || '';
     const h = cors(origin, url);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: h });
+    }
+
+    // Quitar barra final redundante en rutas limpias (ej. /servicios/ -> /servicios)
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      const clean = url.pathname.slice(0, -1);
+      if (PAGE_SEO[clean]) {
+        return Response.redirect(`${url.origin}${clean}${url.search}`, 301);
+      }
+    }
+
+    // Rutas limpias HTML con SEO por página + JSON-LD inyectado en el borde
+    if ((request.method === 'GET' || request.method === 'HEAD') && PAGE_SEO[url.pathname]) {
+      if (env.ASSETS) {
+        const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { method: 'GET' }));
+        if (assetRes.ok) {
+          const html = renderSeoHtml(await assetRes.text(), url.pathname, PAGE_SEO[url.pathname]);
+          return new Response(request.method === 'HEAD' ? null : html, {
+            status: 200,
+            headers: {
+              'Content-Type': 'text/html; charset=utf-8',
+              'Cache-Control': 'public, max-age=300'
+            }
+          });
+        }
+      }
     }
 
     if (url.pathname === '/data.js' && (request.method === 'GET' || request.method === 'HEAD')) {

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /carrito
 
 Sitemap: https://maysocialmedia.es/sitemap.xml
