@@ -1173,7 +1173,7 @@ const add=id=>`<button type="button" class="add" data-id="${id}" aria-pressed="f
 $('#tl').innerHTML=CATS.map((c,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[c.name]}</svg>${c.name}</button>`).join('');
 $('#tl').insertAdjacentHTML('beforeend','<div class="tlx"><small>¿No sabes por dónde empezar?</small><p>Responde 3 preguntas y te digo qué plan encaja.</p><a href="#test">Hacer el test →</a></div>');
 function tab(i){$$('#tl button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));const c=CATS[i];
-  $('#tp').classList.toggle('wimg',!!TIMG[c.name]);$('#tp').innerHTML=(TIMG[c.name]?`<img class="tbn" src="img/${TIMG[c.name]}?v=2" alt="May: ${c.name}" width="1200" height="1600">`:'')+`<div class="tpc"><p>${c.text} <span style="opacity:.7">Pulsa + para añadirlo al carrito o toca el nombre para ver qué incluye.</span></p>`+c.items.map((it,ii)=>`<div class="it" data-id="s${i}-${ii}"><button class="x" type="button" aria-expanded="false"><span class="nm">${it[0]}</span><span class="pr">${it[1]} €<small>${it[2]}</small></span><span class="chev" aria-hidden="true"></span></button><div class="ib"><div><p>${it[3]}</p>${add(`s${i}-${ii}`)}</div></div></div>`).join('')+'</div>';render()}
+  $('#tp').classList.toggle('wimg',!!TIMG[c.name]);$('#tp').innerHTML=(TIMG[c.name]?`<img class="tbn" src="img/${TIMG[c.name]}?v=3" alt="May: ${c.name}" width="768" height="1024" decoding="async">`:'')+`<div class="tpc"><p>${c.text} <span style="opacity:.7">Pulsa + para añadirlo al carrito o toca el nombre para ver qué incluye.</span></p>`+c.items.map((it,ii)=>`<div class="it" data-id="s${i}-${ii}"><button class="x" type="button" aria-expanded="false"><span class="nm">${it[0]}</span><span class="pr">${it[1]} €<small>${it[2]}</small></span><span class="chev" aria-hidden="true"></span></button><div class="ib"><div><p>${it[3]}</p>${add(`s${i}-${ii}`)}</div></div></div>`).join('')+'</div>';render()}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i)});
 $('#tp').addEventListener('click',e=>{const ch=e.target.closest('.chev');if(ch){e.preventDefault();e.stopPropagation();const ad=ch.closest('.it').querySelector('.add');if(ad)ad.click();return}const b=e.target.closest('.x');if(!b)return;const it=b.closest('.it'),o=it.classList.toggle('op');b.setAttribute('aria-expanded',o)});
 
@@ -1297,7 +1297,7 @@ addEventListener('scroll',()=>{const d=document.documentElement;$('#prog').style
 quiz();tab(0);step(0);render();
 /* fotos sin recortar: la columna de la foto se ajusta a la altura del contenido */
 
-const warm=()=>{const urls=[...Object.values(TIMG).map(f=>'img/'+f+'?v=2'),'img/diseno.jpg?v=2','img/edicion-video.jpg?v=2','img/carpeta.jpg','img/mesa.jpg'];urls.forEach(u=>{const i=new Image();i.decoding='async';i.src=u})};
+const warm=()=>{const urls=[...Object.values(TIMG).map(f=>'img/'+f+'?v=3'),'img/diseno.jpg?v=2','img/edicion-video.jpg?v=2','img/carpeta.jpg','img/mesa.jpg'];urls.forEach(u=>{const i=new Image();i.decoding='async';i.src=u})};
 if(document.readyState==='complete')setTimeout(warm,200);else addEventListener('load',()=>setTimeout(warm,200),{once:true});
 }</script>
 <script>document.querySelectorAll('.svt button').forEach(b=>b.addEventListener('click',()=>{try{tab(+b.dataset.t)}catch(e){}location.hash='servicios'}))</script>
