@@ -3,6 +3,16 @@
   "name": "may-asistente",
   "main": "src/index.js",
   "compatibility_date": "2026-12-15",
+  "routes": [
+    {
+      "pattern": "maysocialmedia.es",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.maysocialmedia.es",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
