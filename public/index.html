@@ -1510,6 +1510,9 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .quiz-grid{grid-template-columns:minmax(0,1fr) clamp(260px,28vw,440px)!important}
 .quiz-media{position:relative;min-height:360px}
 .quiz-media img{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 25%!important}
+#test .opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+#test .opts button{min-height:112px}
+#test .qin h3,.ed-body h3{font-variation-settings:"opsz" 32!important}
 
 /* Banners editoriales (.ed-ban en /planes y /como-trabajo) a ancho completo con foto sin huecos */
 .ed-ban{grid-template-columns:clamp(260px,28vw,440px) minmax(0,1fr)}
@@ -1533,6 +1536,10 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   .ed-ban .ed-media{min-height:0!important;width:100%;height:auto!important}
   .ed-ban .ed-media img{position:static!important;width:100%!important;height:auto!important;max-height:460px;aspect-ratio:3/4!important;object-position:50% 30%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
   #en-tu-negocio .ed-media img{object-position:50% 25%!important}
+}
+@media(max-width:700px){
+  #test .opts{grid-template-columns:minmax(0,1fr)!important}
+  #test .opts button{min-height:0}
 }
 </style>
 </head>
