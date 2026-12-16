@@ -35,7 +35,7 @@
       "name": "Marketing 360",
       "price": 549,
       "per": "/mes",
-      "for": "Tu departamento de marketing completo: redes, email, anuncios y acciones.",
+      "for": "Tu marketing digital en marcha: redes, email, anuncios y acciones especiales.",
       "items": [
         "3 redes sociales",
         "16 publicaciones al mes, 6 de ellas reels",
@@ -43,6 +43,55 @@
         "Gestión de anuncios en Meta (inversión aparte)",
         "Plan de marketing trimestral y una acción especial al trimestre",
         "Reunión mensual de resultados"
+      ]
+    }
+  ],
+  "voicePlans": [
+    {
+      "id": "v-direccion",
+      "name": "Dirección de Marketing",
+      "price": 1190,
+      "per": "/mes",
+      "badge": "Dirección + Equipo",
+      "for": "Para pymes que quieren un departamento de marketing completo (redes, Google/SEO, anuncios y portavoz) dirigido por May.",
+      "items": [
+        "Todo lo del plan Marketing 360 (redes, reels, newsletter y Meta Ads)",
+        "Posicionamiento SEO mensual (Google Maps, web y 2 artículos SEO/mes)",
+        "Gestión de Google Ads además de Meta Ads (inversión aparte)",
+        "2 a 4 vídeos al mes dando la cara como portavoz de tu marca",
+        "Reunión quincenal de dirección y cuadro de mando de clientes captados"
+      ]
+    },
+    {
+      "id": "v-voice",
+      "name": "Método VOICE Completo",
+      "price": 1990,
+      "per": "/mes",
+      "top": true,
+      "badge": "El más rentable · Plazas limitadas",
+      "for": "Te cuesta poco más que 1 empleado, pero te llevas tu representante, todo nuestro equipo y el área de marketing y ventas funcionando.",
+      "items": [
+        "Dirección integral de marketing: redes, SEO en Google, email, Meta y Google Ads",
+        "Representante y portavoz: rostro en vídeos y asistencia a 1–2 eventos o ferias al mes",
+        "Área comercial activa: atención de leads (WhatsApp y llamadas), prospección, citas y reuniones de venta",
+        "CRM de seguimiento comercial para no perder ningún presupuesto ni contacto",
+        "Supervisión directa de May + opción de variable por ventas cerradas"
+      ]
+    },
+    {
+      "id": "v-dedicado",
+      "name": "Tu Representante May",
+      "price": 2990,
+      "from": true,
+      "per": "/mes",
+      "badge": "Departamento dedicado · A medida",
+      "for": "Para empresas con mayor volumen que necesitan una representante dedicada bajo el Método VOICE, dirigida por May y respaldada por todo el equipo.",
+      "items": [
+        "Especialista y representante asignada a tu empresa, formada en el Método VOICE",
+        "Dirección estratégica, supervisión semanal y continuidad garantizada por May",
+        "Equipo completo detrás: diseño, edición de vídeo, SEO, campañas y RR. PP.",
+        "Representación presencial en ferias, ponencias, eventos y visitas comerciales",
+        "Sin costes de Seguridad Social, bajas, formación ni rotación laboral"
       ]
     }
   ],
@@ -63,21 +112,23 @@
   "cats": [
     {
       "name": "Estrategia",
-      "text": "Antes de publicar, pensar.",
+      "text": "Antes de publicar o vender, pensar.",
       "items": [
         ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con qué funciona, qué no y qué cambiar."],
         ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos medibles."],
         ["Plan de marketing completo", 290, "", "Análisis del negocio y la competencia, DAFO, objetivos, canales y plan de acciones a 6 meses."],
-        ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."]
+        ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."],
+        ["Sesión estratégica de marketing y ventas (1:1)", 120, "", "90 minutos de consultoría directa con May + hoja de ruta accionable a 90 días."],
+        ["Formación práctica para tu equipo", 450, "", "Taller presencial u online (3–4 h) para que tu equipo venda mejor, atienda leads y cree contenido."]
       ]
     },
     {
       "name": "Gestión de redes",
-      "text": "Me encargo del día a día.",
+      "text": "Nos encargamos del día a día.",
       "items": [
         ["Gestión de una red social", 130, "/mes", "12 publicaciones al mes, programación y textos (copies) con hashtags."],
         ["Red social adicional", 70, "/mes", "Añade otra red a tu gestión o a tu plan."],
-        ["Community management", 60, "/mes", "Respondo comentarios y mensajes directos con el tono de tu marca."],
+        ["Community management", 60, "/mes", "Respondemos comentarios y mensajes directos con el tono de tu marca."],
         ["Informe de métricas", 40, "", "Resultados del mes explicados de forma clara y con propuestas."]
       ]
     },
@@ -87,7 +138,7 @@
       "items": [
         ["Edición de reel", 25, "", "Con tu material: cortes, subtítulos, música y portada."],
         ["Pack de 4 reels", 85, "", "Cuatro reels editados para el mes."],
-        ["Grabación y edición en tu negocio", 120, "", "Media jornada grabando en tu local (Guadalajara y Madrid; también me desplazo a toda España acordando presupuesto) y 4 reels editados."],
+        ["Grabación y edición en tu negocio", 120, "", "Media jornada grabando en tu local (Guadalajara y Madrid; también nos desplazamos a toda España acordando presupuesto) y 4 reels editados."],
         ["Edición de vídeo largo", 60, "", "Para YouTube o tu web, hasta 15 minutos."]
       ]
     },
@@ -106,18 +157,23 @@
       "name": "Email y newsletter",
       "text": "Un canal que es tuyo.",
       "items": [
-        ["Puesta en marcha de newsletter", 90, "", "Configuro Mailchimp o Brevo, plantilla y formulario de alta."],
+        ["Puesta en marcha de newsletter", 90, "", "Configuramos Mailchimp o Brevo, plantilla y formulario de alta."],
         ["Newsletter mensual", 50, "/envío", "Redacción, diseño y envío a tu lista."],
         ["Emails automáticos de bienvenida", 110, "", "Secuencia de 3 emails para nuevos suscriptores o clientes."]
       ]
     },
     {
-      "name": "Publicidad y presencia local",
-      "text": "Que te encuentren.",
+      "name": "Publicidad y SEO",
+      "text": "Que te encuentren en Google y en redes.",
       "items": [
         ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook: configuración, creatividades y seguimiento. La inversión en anuncios va aparte."],
         ["Ficha de Google optimizada", 50, "", "Perfil de empresa en Google completo, con fotos y categorías, para salir en el mapa."],
-        ["Textos para tu web", 25, "/página", "Textos claros y pensados para vender y posicionar."]
+        ["Textos para tu web", 25, "/página", "Textos claros y pensados para vender y posicionar en buscadores."],
+        ["Campaña de anuncios en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en búsqueda de Google (inversión publicitaria aparte)."],
+        ["Auditoría SEO y estructura web", 220, "", "Análisis de palabras clave, errores técnicos, arquitectura de tu web y plan para subir en Google."],
+        ["SEO local completo", 240, "/mes", "Optimización continua de Google Maps, estrategia de reseñas, directorios y posicionamiento por zona."],
+        ["Posicionamiento SEO mensual + blog", 390, "/mes", "2 a 4 artículos SEO al mes, optimización on-page, enlazado interno e informe de posiciones."],
+        ["Landing page orientada a ventas", 450, "", "Diseño y textos persuasivos de una página enfocada a captar contactos o vender un servicio."]
       ]
     },
     {
@@ -127,7 +183,40 @@
         ["Sorteo o concurso en redes", 60, "", "Bases, diseño, publicación y elección del ganador."],
         ["Comunicación de evento o inauguración", 150, "", "Plan antes, durante y después del evento."],
         ["Cobertura de evento en directo", 90, "", "Stories y contenido en el momento, hasta 3 horas."],
-        ["Colaboración con influencers locales", 80, "", "Busco perfiles afines, contacto y coordino la acción."]
+        ["Colaboración con influencers locales", 80, "", "Buscamos perfiles afines, contactamos y coordinamos la acción."]
+      ]
+    },
+    {
+      "name": "Imagen y portavoz",
+      "text": "Damos la cara por tu marca en vídeo.",
+      "items": [
+        ["Vídeo promocional como portavoz (1 reel)", 120, "", "Guion persuasivo, grabación dando la cara por tu empresa, edición profesional y uso orgánico en redes."],
+        ["Pack mensual rostro de marca (4 vídeos)", 390, "/mes", "Cuatro vídeos al mes presentando tus servicios, novedades u ofertas con nuestra imagen y guion."],
+        ["Vídeo corporativo o presentación web", 350, "", "Vídeo de 1 a 3 minutos presentando tu empresa o lanzamiento para tu web o dosier comercial."],
+        ["Cesión de imagen para anuncios (Paid Media)", 120, "", "Derechos de uso durante 3 meses si utilizas nuestros vídeos como portavoz en publicidad de pago."]
+      ]
+    },
+    {
+      "name": "Representación y RR. PP.",
+      "text": "Tu marca presente donde se hacen los negocios.",
+      "items": [
+        ["Representación en evento o networking", 240, "", "Asistimos en nombre de tu empresa (media jornada), presentamos tu marca, recogemos contactos e informamos."],
+        ["Representación en feria o congreso", 450, "", "Jornada completa en stand o agenda de reuniones, captación de clientes y seguimiento (desplazamientos aparte)."],
+        ["Ponencia, charla o presentación de marca", 390, "", "Preparación de guion/presentación y exposición ante público o clientes en charlas o inauguraciones."],
+        ["Organización de evento o inauguración", 590, "", "Concepto, coordinación de espacio y proveedores, invitaciones, protocolo y difusión completa."],
+        ["Relaciones públicas y alianzas locales", 290, "/mes", "Búsqueda y cierre de acuerdos con empresas complementarias, asociaciones, medios locales o patrocinios."]
+      ]
+    },
+    {
+      "name": "Comercial y ventas",
+      "text": "Convertimos el interés en clientes y facturación.",
+      "items": [
+        ["Atención de leads (WhatsApp, redes y web)", 320, "/mes", "Respuesta ágil en horario comercial, filtrado de interesados, envío de información y agenda de citas."],
+        ["Atención telefónica comercial", 550, "/mes", "Atendemos llamadas en nombre de tu negocio en la franja acordada, resolvemos dudas y cerramos citas."],
+        ["Prospección y concertación de citas (B2B)", 590, "/mes", "Creación de listado objetivo, contacto activo (teléfono, email, LinkedIn) y reuniones cualificadas."],
+        ["Visita o reunión comercial de cierre", 95, "", "Acudimos a reuniones presenciales u online con posibles clientes para presentar tu oferta y cerrar (pack 10 visitas: 650 €)."],
+        ["Seguimiento de presupuestos y CRM", 290, "/mes", "Llamadas y mensajes estructurados para reactivar presupuestos pendientes y controlar cada oportunidad."],
+        ["Dosier comercial y guion de ventas", 290, "", "Presentación comercial profesional de tu empresa + argumentario de objeciones listo para vender."]
       ]
     }
   ]

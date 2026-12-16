@@ -358,6 +358,7 @@ ${showProgress ? '<div class="rprog" id="rprog" aria-hidden="true"></div>' : ''}
     <a href="/">Inicio</a>
     <a href="/servicios">Servicios</a>
     <a href="/planes">Planes</a>
+    <a href="/metodo-voice">Método VOICE</a>
     <a href="/como-trabajo">Cómo trabajo</a>
     <a href="/sobre-mi">Sobre mí</a>
     <a href="/blog"${navCurrent === 'blog' ? ' aria-current="page"' : ''}>Blog</a>
@@ -371,6 +372,7 @@ ${showProgress ? '<div class="rprog" id="rprog" aria-hidden="true"></div>' : ''}
 <footer><div class="wrap fgrid">
   <a class="logo" href="/"><img src="/logo.png" alt="May Social Media" style="height:40px"></a>
   <div class="flinks" aria-label="Enlaces SEO y servicios en toda España">
+    <a href="/metodo-voice">Método VOICE</a>
     <a href="/gestion-redes-sociales-espana">Redes sociales (toda España)</a>
     <a href="/edicion-reels-empresas">Edición de reels</a>
     <a href="/blog">Blog</a>
