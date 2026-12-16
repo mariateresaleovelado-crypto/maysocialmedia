@@ -246,9 +246,12 @@ function buildCatalogIndex({ plans, packs, cats }) {
   const idx = {};
   plans.forEach(p => { idx[p.id] = { name: `Plan ${p.name}`, price: p.price, monthly: true }; });
   packs.forEach(p => { idx[p.id] = { name: p.name, price: p.price, monthly: false }; });
-  cats.forEach((c, ci) => c.items.forEach((it, ii) => {
-    idx[`s${ci}-${ii}`] = { name: it[0], price: it[1], monthly: it[2] === '/mes' };
-  }));
+  cats.forEach((c, ci) => {
+    if (c.consult) return;
+    c.items.forEach((it, ii) => {
+      idx[`s${ci}-${ii}`] = { name: it[0], price: it[1], monthly: it[2] === '/mes' };
+    });
+  });
   return idx;
 }
 
@@ -461,7 +464,7 @@ export default {
             status: 200,
             headers: {
               'Content-Type': 'text/html; charset=utf-8',
-              'Cache-Control': 'public, max-age=300'
+              'Cache-Control': 'public, max-age=60, must-revalidate'
             }
           });
         }
@@ -473,7 +476,7 @@ export default {
         status: 200,
         headers: {
           'Content-Type': 'application/javascript; charset=utf-8',
-          'Cache-Control': 'public, max-age=300'
+          'Cache-Control': 'public, max-age=60, must-revalidate'
         }
       });
     }

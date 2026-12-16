@@ -1332,27 +1332,29 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 .svt{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:1200px){.svt{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(max-width:780px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))!important}.svt button:last-child{grid-column:auto!important}}
+.sv-row.is-consult{cursor:default}
+.sv-add.sv-consult{text-decoration:none;background:var(--pink);color:#35102c;border-color:var(--ink)}
+.sv-add.sv-consult:hover{background:var(--acc);border-color:var(--acc);color:#fff}
 
 /* Preview en Portada (#voice-preview) */
 #voice-preview{background:var(--deep);color:#fbe9f1;border-block:1.5px solid var(--ink)}
-#voice-preview .wrap{max-width:1320px;margin:0 auto}
 #voice-preview .kick{color:#ff9fc2}
 #voice-preview h2{color:#fff}
 #voice-preview h2 em{color:#ff9fc2}
 #voice-preview .lead{color:#e6c6d8;max-width:68ch}
-.vp-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:end}
+.vp-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(20px,3vw,48px);align-items:end}
 .vp-roi-pill{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,159,194,.45);border-radius:18px;padding:22px 24px;box-shadow:6px 6px 0 var(--acc);display:flex;flex-direction:column;gap:8px}
 .vp-roi-pill small{color:#ff9fc2!important;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.vp-roi-pill b{font:600 clamp(21px,1.5vw,27px)/1.2 Fraunces,Georgia,serif;color:#fff}
-.vp-roi-pill p{margin:0;color:#e6c6d8!important;font-size:15px!important;line-height:1.45}
-.v-pills5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
-.v-letter{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s,background .2s}
+.vp-roi-pill b{font:600 clamp(20px,1.45vw,26px)/1.25 Figtree,system-ui,sans-serif;color:#fff}
+.vp-roi-pill p{margin:0;color:#e6c6d8!important;font-size:15px!important;line-height:1.48}
+.v-pills5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:26px}
+.v-letter{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s,background .2s}
 .v-letter:hover{transform:translateY(-4px);border-color:#ff9fc2;background:rgba(255,255,255,.11)}
-.v-letter .vl{font:italic 600 clamp(40px,3vw,56px)/.9 Fraunces,Georgia,serif;color:#ff9fc2}
+.v-letter .vl{font:italic 600 clamp(38px,2.8vw,52px)/.95 Fraunces,Georgia,serif;font-variation-settings:"opsz" 36;color:#ff9fc2}
 .v-letter .ven{font:700 11.5px/1.1 Figtree,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#f7c9da;margin-top:4px}
-.v-letter h3{margin:2px 0 2px!important;color:#fff!important;font-size:clamp(19px,1.2vw,23px)!important;line-height:1.15!important}
-.v-letter p{margin:0!important;color:#e6c6d8!important;font-size:14.5px!important;line-height:1.45!important}
-.vp-foot{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.v-letter h3{margin:2px 0!important;color:#fff!important;font-family:Figtree,system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(18px,1.15vw,21px)!important;line-height:1.25!important;letter-spacing:-.01em!important;font-variation-settings:normal!important}
+.v-letter p{margin:0!important;color:#e6c6d8!important;font-size:14.5px!important;line-height:1.48!important}
+.vp-foot{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
 .vp-foot span{color:#f7c9da;font-weight:600;font-size:16px}
 .vp-foot .btn{background:var(--pink);color:#35102c;border-color:var(--pink)}
 .vp-foot .btn.ghl{background:transparent!important;color:#fbe9f1!important;border-color:#fbe9f1!important;box-shadow:none!important}
@@ -1360,30 +1362,30 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 
 /* Página completa /metodo-voice */
 #metodo-voice{background:var(--bg)}
-#metodo-voice .wrap{max-width:1320px;margin:0 auto}
-.mv-hero{background:linear-gradient(135deg,var(--pink) 0%,var(--pk2) 55%,var(--card) 100%);border:1.5px solid var(--ink);border-radius:24px;padding:clamp(28px,4vw,56px);box-shadow:10px 10px 0 var(--acc);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:clamp(24px,4vw,52px);align-items:center}
-.mv-hero h1{font-size:clamp(38px,4.2vw,72px)!important;line-height:1.04!important;margin:0 0 16px!important}
+.mv-hero{background:linear-gradient(135deg,var(--pink) 0%,var(--pk2) 55%,var(--card) 100%);border:1.5px solid var(--ink);border-radius:24px;padding:clamp(26px,3.2vw,48px);box-shadow:10px 10px 0 var(--acc);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,360px);gap:clamp(24px,3.5vw,52px);align-items:center}
+.mv-hero h1{font-size:clamp(36px,3.8vw,68px)!important;line-height:1.05!important;margin:0 0 14px!important}
 .mv-hero h1 em{color:var(--acc)}
-.mv-hero .lead{max-width:56ch;margin-bottom:22px}
+.mv-hero .lead{max-width:60ch;margin-bottom:20px}
 .mv-hero-media{position:relative;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:var(--card)}
 .mv-hero-media img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%}
 .mv-hero-tag{position:absolute;left:12px;right:12px;bottom:12px;background:color-mix(in srgb,var(--deep) 92%,transparent);color:#fff;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,159,194,.4);backdrop-filter:blur(8px)}
 .mv-hero-tag b{display:block;font-size:14.5px;line-height:1.25}
 .mv-hero-tag small{display:block;color:#f7c9da;font-size:12.5px!important;margin-top:2px}
 
-.mv-block{margin-top:clamp(54px,5.5vw,84px)}
-.mv-letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
-.mv-lcard{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:22px 20px;box-shadow:6px 6px 0 var(--pink);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.mv-block{margin-top:clamp(34px,3.2vw,52px)}
+.mv-letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:22px}
+.mv-lcard{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--pink);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
 .mv-lcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
-.mv-lcard .vl{font:italic 600 clamp(44px,3.2vw,60px)/.9 Fraunces,Georgia,serif;color:var(--acc)}
+.mv-lcard .vl{font:italic 600 clamp(40px,2.8vw,54px)/.95 Fraunces,Georgia,serif;font-variation-settings:"opsz" 36;color:var(--acc)}
 .mv-lcard .ven{font:700 12px/1 Figtree,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.mv-lcard h3{margin:2px 0!important;font-size:clamp(20px,1.3vw,25px)!important}
-.mv-lcard p{margin:0!important;color:var(--soft);font-size:15px!important;line-height:1.48!important}
+.mv-lcard h3{margin:2px 0!important;font-family:Figtree,system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(19px,1.2vw,22px)!important;line-height:1.25!important;letter-spacing:-.01em!important;font-variation-settings:normal!important;color:var(--ink)!important}
+.mv-lcard p{margin:0!important;color:var(--soft);font-size:15px!important;line-height:1.5!important}
 
 /* Gran comparativa: 1 empleado vs Tu Departamento May */
-.roi-sec{background:var(--pk2);border:1.5px solid var(--ink);border-radius:24px;padding:clamp(26px,3.8vw,50px);box-shadow:8px 8px 0 var(--pink)}
-.roi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;align-items:stretch}
-.roi-col{border:1.5px solid var(--ink);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.roi-sec{background:var(--pk2);border:1.5px solid var(--ink);border-radius:24px;padding:clamp(24px,3.2vw,44px);box-shadow:8px 8px 0 var(--pink)}
+.roi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px;align-items:stretch}
+.roi-col{border:1.5px solid var(--ink);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.roi-col h3{margin:2px 0 0!important;font-family:Figtree,system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(21px,1.4vw,26px)!important;line-height:1.2!important;letter-spacing:-.01em!important;font-variation-settings:normal!important}
 .roi-col.old{background:var(--card);opacity:.96}
 .roi-col.win{background:var(--deep);color:#fbe9f1;box-shadow:8px 8px 0 var(--acc);border-color:var(--ink)}
 .roi-col.win h3,.roi-col.win .roi-price{color:#fff!important}
@@ -1391,28 +1393,28 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 .roi-badge{display:inline-flex;align-self:flex-start;padding:5px 12px;border-radius:99px;font:700 12px/1 Figtree,sans-serif!important;letter-spacing:.06em;text-transform:uppercase}
 .roi-col.old .roi-badge{background:var(--pk2);color:var(--soft);border:1px solid var(--line)}
 .roi-col.win .roi-badge{background:var(--acc);color:#fff}
-.roi-price{font:600 clamp(26px,2.1vw,36px)/1.1 Fraunces,Georgia,serif;color:var(--ink)}
+.roi-price{font:600 clamp(26px,2.1vw,36px)/1.1 Fraunces,Georgia,serif;font-variation-settings:"opsz" 36;color:var(--ink)}
 .roi-price small{display:block;font:500 14px/1.35 Figtree,sans-serif!important;color:var(--soft);margin-top:4px}
 .roi-col.win .roi-price small{color:#ff9fc2!important}
-.roi-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:11px}
-.roi-list li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px!important;line-height:1.42;padding-top:10px;border-top:1px dashed var(--line)}
+.roi-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.roi-list li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px!important;line-height:1.45;padding-top:10px;border-top:1px dashed var(--line)}
 .roi-col.win .roi-list li{border-top-color:rgba(255,255,255,.2)}
 .roi-list li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;margin-top:2px}
 .roi-col.old .roi-list li::before{content:"✕";background:var(--pk2);color:var(--soft)}
 .roi-col.win .roi-list li::before{content:"✓";background:var(--acc);color:#fff}
-.roi-punch{margin-top:24px;padding:18px 22px;border-radius:14px;background:var(--card);border:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-.roi-punch p{margin:0!important;font-weight:600;color:var(--ink);max-width:68ch}
+.roi-punch{margin-top:20px;padding:18px 22px;border-radius:14px;background:var(--card);border:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.roi-punch p{margin:0!important;font-weight:600;color:var(--ink);max-width:74ch}
 .roi-punch b{color:var(--acc)}
 
 /* Cómo funciona el equipo (3 pasos) */
-.team-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
-.tstep{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--pink);display:flex;flex-direction:column;gap:8px}
-.tstep b{font:italic 600 42px/1 Fraunces,Georgia,serif;color:var(--acc)}
-.tstep h3{margin:0!important;font-size:23px!important}
+.team-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.tstep{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:24px 26px;box-shadow:6px 6px 0 var(--pink);display:flex;flex-direction:column;gap:10px}
+.tstep b{font:italic 600 40px/1 Fraunces,Georgia,serif;font-variation-settings:"opsz" 36;color:var(--acc)}
+.tstep h3{margin:0!important;font-family:Figtree,system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(19px,1.25vw,23px)!important;line-height:1.25!important;letter-spacing:-.01em!important;font-variation-settings:normal!important;color:var(--ink)!important}
 .tstep p{margin:0!important;color:var(--soft);font-size:15.5px!important;line-height:1.5}
 
 /* Planes Departamento VOICE (usados en /metodo-voice y /planes) */
-.vpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px;align-items:stretch}
+.vpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px;align-items:stretch}
 .vplan{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--pink);position:relative;transition:transform .2s,box-shadow .2s}
 .vplan:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
 .vplan.top{background:var(--deep);color:#fbe9f1;box-shadow:8px 8px 0 var(--acc);outline:1.5px solid light-dark(transparent,#ff86b2)}
@@ -1420,9 +1422,9 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 .vplan.top .vfor,.vplan.top li{color:#e8c9d8!important}
 .vplan .vbadge{display:inline-flex;align-self:flex-start;padding:5px 12px;border-radius:99px;font:700 11.5px/1 Figtree,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;background:var(--pink);color:#35102c}
 .vplan.top .vbadge{background:var(--acc);color:#fff}
-.vplan h3{margin:4px 0 0!important;font-size:clamp(24px,1.7vw,30px)!important;line-height:1.12!important}
+.vplan h3{margin:4px 0 0!important;font-family:Figtree,system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(22px,1.45vw,27px)!important;line-height:1.2!important;letter-spacing:-.01em!important;font-variation-settings:normal!important}
 .vplan .vfor{margin:0!important;color:var(--soft);font-size:15px!important;line-height:1.45}
-.vplan .vbig{font:600 clamp(36px,2.5vw,50px)/1 Fraunces,Georgia,serif;margin:10px 0 4px;letter-spacing:-.02em;color:var(--ink)}
+.vplan .vbig{font:600 clamp(36px,2.5vw,50px)/1 Fraunces,Georgia,serif;font-variation-settings:"opsz" 36;margin:10px 0 4px;letter-spacing:-.02em;color:var(--ink)}
 .vplan .vbig em{font:600 14px/1 Figtree,sans-serif;font-style:normal;color:var(--acc);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
 .vplan.top .vbig em{color:#ff9fc2}
 .vplan .vbig small{font:500 15px Figtree,sans-serif;opacity:.8}
@@ -1437,7 +1439,7 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 .vplan.top .vsub{color:#f7c9da}
 .vplan .vsub:hover{text-decoration:underline}
 
-.planes-voice-wrap{margin-top:68px;padding-top:54px;border-top:2px solid var(--ink)}
+.planes-voice-wrap{margin-top:52px;padding-top:42px;border-top:2px solid var(--ink)}
 
 @media(max-width:1180px){
   .v-pills5,.mv-letters{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1867,7 +1869,7 @@ f.onsubmit=e=>{e.preventDefault();send(i.value)};
 document.getElementById('chs').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!p.hidden)close()});
 }}</script>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>{
 const EMAIL="hola@maysocialmedia.es";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1955,7 +1957,7 @@ const TIMG={
 const all={};
 PLANS.forEach(p=>all[p.id]={n:'Plan '+p.name,p:p.price,m:1,u:'/mes'});
 PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price});
-CATS.forEach((c,ci)=>c.items.forEach((it,ii)=>all[`s${ci}-${ii}`]={n:it[0],p:it[1],m:it[2]=='/mes',u:it[2]}));
+CATS.forEach((c,ci)=>{if(c.consult)return;c.items.forEach((it,ii)=>all[`s${ci}-${ii}`]={n:it[0],p:it[1],m:it[2]=='/mes',u:it[2]})});
 const add=id=>`<button type="button" class="add" data-id="${id}" aria-pressed="false"></button>`;
 const freqLabel=u=>u==='/mes'?'Mensual':u==='/envío'?'Por envío':u==='/página'?'Por página':'Pago único';
 $('#tl').innerHTML=CATS.map((c,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[c.name]||''}</svg><span>${c.name}</span><em class="sv-badge" data-cat="${i}" hidden>0</em></button>`).join('');
@@ -1964,7 +1966,14 @@ function tab(i,fromUser){
   i=((i%CATS.length)+CATS.length)%CATS.length;curCat=i;
   $$('#tl button').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-selected',on);if(on&&fromUser)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
   const c=CATS[i],num=String(i+1).padStart(2,'0'),tot=String(CATS.length).padStart(2,'0');
-  $('#tp').innerHTML=`<div class="sv-shell"><div class="sv-main"><div class="sv-binfo"><div class="sv-btop"><span class="sv-idx">${num} / ${tot} · ${c.items.length} servicios</span><div class="sv-arrows"><button type="button" class="sv-prev" aria-label="Área anterior">←</button><button type="button" class="sv-next" aria-label="Área siguiente">→</button></div></div><h3>${c.name}</h3><p>${c.text}</p></div><div class="sv-list">${c.items.map((it,ii)=>`<div class="sv-row" data-id="s${i}-${ii}"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir</button></div></div>`).join('')}</div></div>${TIMG[c.name]?`<div class="sv-bmedia"><img class="sv-photo" src="img/${TIMG[c.name]}?v=3" alt="May Social Media: ${c.name}" width="768" height="1024" decoding="async"></div>`:''}</div>`;
+  const rowsHtml=c.items.map((it,ii)=>{
+    if(c.consult){
+      const msg=encodeURIComponent(`Hola May, me interesa el servicio "${it[0]}" (${it[1]} €${it[2]||''}). ¿Me cuentas disponibilidad y cómo lo plantearíamos para mi negocio?`);
+      return `<div class="sv-row is-consult"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">Bajo consulta · ${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><a class="sv-add sv-consult" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Consultar →</a></div></div>`;
+    }
+    return `<div class="sv-row" data-id="s${i}-${ii}"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir</button></div></div>`;
+  }).join('');
+  $('#tp').innerHTML=`<div class="sv-shell"><div class="sv-main"><div class="sv-binfo"><div class="sv-btop"><span class="sv-idx">${num} / ${tot} · ${c.items.length} servicios</span><div class="sv-arrows"><button type="button" class="sv-prev" aria-label="Área anterior">←</button><button type="button" class="sv-next" aria-label="Área siguiente">→</button></div></div><h3>${c.name}</h3><p>${c.text}</p></div><div class="sv-list">${rowsHtml}</div></div>${TIMG[c.name]?`<div class="sv-bmedia"><img class="sv-photo" src="img/${TIMG[c.name]}?v=3" alt="May Social Media: ${c.name}" width="768" height="1024" decoding="async"></div>`:''}</div>`;
   if(fromUser&&window.mayTrack)window.mayTrack('select_service_tab',{category:c.name});
   render();
 }
@@ -1973,8 +1982,8 @@ $('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ta
 $('#tp').addEventListener('click',e=>{
   if(e.target.closest('.sv-prev')){tab(curCat-1,true);return}
   if(e.target.closest('.sv-next')){tab(curCat+1,true);return}
-  if(e.target.closest('.add'))return;
-  const row=e.target.closest('.sv-row');
+  if(e.target.closest('.add')||e.target.closest('a'))return;
+  const row=e.target.closest('.sv-row:not(.is-consult)');
   if(row){const ad=row.querySelector('.add');if(ad)ad.click()}
 });
 

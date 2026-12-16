@@ -188,7 +188,8 @@
     },
     {
       "name": "Imagen y portavoz",
-      "text": "Damos la cara por tu marca en vídeo.",
+      "text": "Damos la cara por tu marca en vídeo. Precios orientativos bajo consulta con May.",
+      "consult": true,
       "items": [
         ["Vídeo promocional como portavoz (1 reel)", 120, "", "Guion persuasivo, grabación dando la cara por tu empresa, edición profesional y uso orgánico en redes."],
         ["Pack mensual rostro de marca (4 vídeos)", 390, "/mes", "Cuatro vídeos al mes presentando tus servicios, novedades u ofertas con nuestra imagen y guion."],
@@ -198,7 +199,8 @@
     },
     {
       "name": "Representación y RR. PP.",
-      "text": "Tu marca presente donde se hacen los negocios.",
+      "text": "Tu marca presente donde se hacen los negocios. Se valora disponibilidad y desplazamiento con May.",
+      "consult": true,
       "items": [
         ["Representación en evento o networking", 240, "", "Asistimos en nombre de tu empresa (media jornada), presentamos tu marca, recogemos contactos e informamos."],
         ["Representación en feria o congreso", 450, "", "Jornada completa en stand o agenda de reuniones, captación de clientes y seguimiento (desplazamientos aparte)."],
@@ -209,7 +211,8 @@
     },
     {
       "name": "Comercial y ventas",
-      "text": "Convertimos el interés en clientes y facturación.",
+      "text": "Convertimos el interés en clientes y facturación. Servicio a medida bajo entrevista con May.",
+      "consult": true,
       "items": [
         ["Atención de leads (WhatsApp, redes y web)", 320, "/mes", "Respuesta ágil en horario comercial, filtrado de interesados, envío de información y agenda de citas."],
         ["Atención telefónica comercial", 550, "/mes", "Atendemos llamadas en nombre de tu negocio en la franja acordada, resolvemos dudas y cerramos citas."],
