@@ -1036,8 +1036,9 @@ img{max-width:100%}
 }
 
 /* Foto 1: Lista editorial compacta de 4 filas con chips junto al vídeo (cero espacio vacío) */
-#resumen .vsplit{align-items:center!important;gap:clamp(32px,4.5vw,72px)!important}
-#resumen .qgrid{display:flex!important;flex-direction:column!important;gap:14px!important}
+#resumen .wrap{max-width:1320px;margin:0 auto}
+#resumen .vsplit{grid-template-columns:clamp(380px,36vw,540px) minmax(0,1fr)!important;align-items:center!important;gap:clamp(36px,5.2vw,88px)!important}
+#resumen .qgrid{display:flex!important;flex-direction:column!important;gap:14px!important;max-width:680px;width:100%}
 #resumen .qc{display:grid!important;grid-template-columns:64px minmax(0,1fr) 48px!important;align-items:center!important;gap:18px 20px!important;min-height:0!important;aspect-ratio:auto!important;max-width:none!important;margin:0!important;padding:20px 24px!important;background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;border-radius:18px!important;box-shadow:5px 5px 0 var(--pink)!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s!important}
 #resumen .qnum{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--pk2);border:1.5px solid var(--line);font:italic 600 28px/1 Fraunces,Georgia,serif!important;color:var(--acc)!important;flex:none;transition:background .2s,color .2s,border-color .2s}
 #resumen .qbody{min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -1056,6 +1057,10 @@ img{max-width:100%}
   #resumen .qc:hover p{color:#ecd0de!important}
   #resumen .qc:hover .qchips span{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
   #resumen .qc:hover .qarr{background:var(--pink)!important;border-color:var(--pink)!important;color:#35102c!important;transform:translateX(4px)}
+}
+@media(max-width:1150px){
+  #resumen .vsplit{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  #resumen .qgrid{max-width:none}
 }
 @media(max-width:600px){
   #resumen .qc{grid-template-columns:50px minmax(0,1fr) 38px!important;gap:12px!important;padding:16px!important}
@@ -1243,7 +1248,7 @@ img{max-width:100%}
 </div></section>
 
 <section id="resumen" data-page="inicio"><div class="wrap">
-<div class="st-head"><div class="kick">Así trabajo contigo</div><h2>De tu primer mensaje <em>a ver resultados</em></h2><p class="lead">Siete pasos, explicados en 42 segundos.</p></div>
+<div class="st-head"><div class="kick">Así trabajo contigo</div><h2>De tu primer mensaje <em>a ver resultados</em></h2></div>
 <div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo-web.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback autoplay preload="auto" aria-label="Vídeo animado: cómo trabajo, desde tu primer mensaje hasta ver resultados"></video><button type="button" class="vplay" id="vplay" aria-label="Reproducir o pausar el vídeo"><span></span></button></div>
 <div class="qgrid">
   <a class="qc" href="#servicios"><span class="qnum">01</span><span class="qbody"><span class="qcat">Servicios</span><h3>Qué hago y cuánto cuesta</h3><p>Estrategia, redes, vídeo, diseño, email, publicidad y eventos, con precios claros.</p><span class="qchips"><span>7 áreas</span><span>27 servicios</span><span>Desde 15 €</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
