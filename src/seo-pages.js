@@ -88,6 +88,11 @@ section.alt{background:var(--pk2);border-block:1px solid var(--line)}
 .gcard:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--acc)}
 .gcard .meta{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
 .gcard .go{margin-top:auto;font-weight:700;color:var(--acc);padding-top:8px}
+.bfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.bfilter button{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.bfilter button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.bfilter button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:3px 3px 0 var(--acc)}
+.gcard[hidden]{display:none}
 footer{background:light-dark(#fff,#21101b);color:var(--ink);border-top:1.5px solid var(--line);padding:40px 0}
 .fgrid{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;justify-content:space-between}
 .flinks{display:flex;flex-wrap:wrap;gap:14px 20px;font-size:14.5px}
@@ -142,7 +147,7 @@ function renderLayout({ path, title, description, image = `${SITE_URL}/cat/p-1.j
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${canonical}">
-<meta property="og:type" content="${path.startsWith('/guias/') ? 'article' : 'website'}">
+<meta property="og:type" content="${path.startsWith('/blog/') ? 'article' : 'website'}">
 <meta property="og:site_name" content="May Social Media">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="${esc(title)}">
@@ -171,7 +176,7 @@ function renderLayout({ path, title, description, image = `${SITE_URL}/cat/p-1.j
     <a href="/planes">Planes</a>
     <a href="/como-trabajo">Cómo trabajo</a>
     <a href="/sobre-mi">Sobre mí</a>
-    <a href="/guias"${navCurrent === 'guias' ? ' aria-current="page"' : ''}>Guías</a>
+    <a href="/blog"${navCurrent === 'blog' ? ' aria-current="page"' : ''}>Blog</a>
     <a href="/contacto">Hablemos</a>
   </div>
 </div></nav>
@@ -181,7 +186,7 @@ function renderLayout({ path, title, description, image = `${SITE_URL}/cat/p-1.j
   <div class="flinks" aria-label="Enlaces SEO y páginas locales">
     <a href="/redes-sociales-guadalajara">Redes sociales Guadalajara</a>
     <a href="/redes-sociales-madrid">Redes sociales Madrid</a>
-    <a href="/guias">Guías de marketing</a>
+    <a href="/blog">Blog</a>
     <a href="/servicios">Servicios y precios</a>
     <a href="/planes">Planes mensuales</a>
     <a href="/contacto">Contacto</a>
@@ -417,15 +422,16 @@ const GUIDES = [
   }
 ];
 
-function renderGuidesIndex() {
-  const path = '/guias';
-  const title = 'Guías de marketing y redes sociales para negocios · May Social Media';
-  const description = 'Consejos prácticos sobre precios de redes sociales, ideas de reels para negocios locales y cómo optimizar tu ficha de Google. Por May Social Media.';
+function renderBlogIndex() {
+  const path = '/blog';
+  const title = 'Blog de marketing y redes sociales para negocios · May Social Media';
+  const description = 'Artículos y consejos prácticos divididos por secciones: precios y planes, ideas de reels y presencia local en Google. Por May Social Media.';
+  const sections = [...new Set(GUIDES.map(g => g.tag))];
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'CollectionPage',
+        '@type': 'Blog',
         url: `${SITE_URL}${path}`,
         name: title,
         description,
@@ -436,7 +442,7 @@ function renderGuidesIndex() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Guías', item: `${SITE_URL}${path}` }
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}${path}` }
         ]
       }
     ]
@@ -444,22 +450,38 @@ function renderGuidesIndex() {
 
   const body = `
 <header class="hero"><div class="wrap">
-  <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <span>Guías</span></nav>
-  <div class="kick">Recursos y guías prácticas</div>
+  <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <span>Blog</span></nav>
+  <div class="kick">Blog de May Social Media</div>
   <h1>Marketing y redes sociales, <em>explicado claro</em></h1>
-  <p class="lead">Guías directas para dueños de negocios que quieren entender precios, ideas de contenido y cómo posicionarse en Google sin tecnicismos.</p>
+  <p class="lead">Artículos prácticos organizados por secciones para dueños de negocios que quieren entender precios, crear mejores reels y destacar en Google.</p>
 </div></header>
 
 <section><div class="wrap">
-  <div class="grid3">
+  <div class="bfilter" id="bfilter" role="group" aria-label="Secciones del blog">
+    <button type="button" data-sec="all" aria-pressed="true">Todos (${GUIDES.length})</button>
+    ${sections.map(s => `<button type="button" data-sec="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}
+  </div>
+  <div class="grid3" id="blist">
     ${GUIDES.map(g => `
-      <a class="card gcard" href="/guias/${g.slug}">
+      <a class="card gcard" href="/blog/${g.slug}" data-sec="${esc(g.tag)}">
         <span class="meta">${esc(g.tag)} · ${esc(g.readTime)}</span>
         <h3>${esc(g.title)}</h3>
         <p style="margin:0;color:var(--soft)">${esc(g.excerpt)}</p>
-        <span class="go">Leer guía →</span>
+        <span class="go">Leer artículo →</span>
       </a>`).join('')}
   </div>
+  <script>
+  (function(){
+    var f=document.getElementById('bfilter'),cards=[...document.querySelectorAll('#blist .gcard')];
+    if(!f)return;
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-sec]');if(!b)return;
+      var sec=b.dataset.sec;
+      f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      cards.forEach(function(c){c.hidden=sec!=='all'&&c.dataset.sec!==sec});
+    });
+  })();
+  </script>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -481,24 +503,25 @@ function renderGuidesIndex() {
   </div>
 </div></section>`;
 
-  return renderLayout({ path, title, description, navCurrent: 'guias', jsonLd, body });
+  return renderLayout({ path, title, description, navCurrent: 'blog', jsonLd, body });
 }
 
-function renderGuideArticle(g) {
-  const path = `/guias/${g.slug}`;
+function renderBlogArticle(g) {
+  const path = `/blog/${g.slug}`;
   const canonical = `${SITE_URL}${path}`;
   const others = GUIDES.filter(x => x.slug !== g.slug);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Article',
+        '@type': 'BlogPosting',
         headline: g.title,
         description: g.description,
+        articleSection: g.tag,
         image: `${SITE_URL}${g.image.split('?')[0]}`,
         inLanguage: 'es-ES',
         datePublished: '2026-12-15',
-        dateModified: '2026-12-15',
+        dateModified: '2026-12-16',
         mainEntityOfPage: canonical,
         author: { '@type': 'Person', name: 'May', url: `${SITE_URL}/sobre-mi` },
         publisher: {
@@ -511,7 +534,7 @@ function renderGuideArticle(g) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Guías', item: `${SITE_URL}/guias` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
           { '@type': 'ListItem', position: 3, name: g.title, item: canonical }
         ]
       }
@@ -520,7 +543,7 @@ function renderGuideArticle(g) {
 
   const body = `
 <header class="hero"><div class="wrap">
-  <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <a href="/guias">Guías</a> <span>/</span> <span>${esc(g.tag)}</span></nav>
+  <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <a href="/blog">Blog</a> <span>/</span> <span>${esc(g.tag)}</span></nav>
   <div class="kick">${esc(g.tag)} · ${esc(g.readTime)}</div>
   <h1>${esc(g.title)}</h1>
   <p class="lead">${esc(g.excerpt)}</p>
@@ -536,16 +559,16 @@ function renderGuideArticle(g) {
       <h2>¿Quieres que lo apliquemos a tu negocio?</h2>
       <p>Cuéntame a qué te dedicas en una primera llamada gratis de 30 minutos y en 48 h te paso una propuesta clara con precio cerrado.</p>
     </div>
-    <a class="btn" href="${waLink('Hola May, acabo de leer tu guía en la web y me gustaría hablar de mi negocio.')}" target="_blank" rel="noopener">Hablar con May por WhatsApp →</a>
+    <a class="btn" href="${waLink('Hola May, acabo de leer tu artículo en el blog y me gustaría hablar de mi negocio.')}" target="_blank" rel="noopener">Hablar con May por WhatsApp →</a>
   </div>
-  <h2 style="margin-top:44px">Otras guías útiles</h2>
+  <h2 style="margin-top:44px">Más artículos del blog</h2>
   <div class="grid2">
     ${others.map(o => `
-      <a class="card gcard" href="/guias/${o.slug}">
+      <a class="card gcard" href="/blog/${o.slug}">
         <span class="meta">${esc(o.tag)} · ${esc(o.readTime)}</span>
         <h3>${esc(o.title)}</h3>
         <p style="margin:0;color:var(--soft)">${esc(o.excerpt)}</p>
-        <span class="go">Leer guía →</span>
+        <span class="go">Leer artículo →</span>
       </a>`).join('')}
   </div>
 </div></section>`;
@@ -555,7 +578,7 @@ function renderGuideArticle(g) {
     title: g.metaTitle,
     description: g.description,
     image: `${SITE_URL}${g.image.split('?')[0]}`,
-    navCurrent: 'guias',
+    navCurrent: 'blog',
     jsonLd,
     body
   });
@@ -606,17 +629,17 @@ const LOCAL_PAGES = {
 
 export const SEO_PAGE_PATHS = [
   ...Object.keys(LOCAL_PAGES),
-  '/guias',
-  ...GUIDES.map(g => `/guias/${g.slug}`)
+  '/blog',
+  ...GUIDES.map(g => `/blog/${g.slug}`)
 ];
 
 export function renderExtraSeoPage(pathname) {
   if (LOCAL_PAGES[pathname]) return LOCAL_PAGES[pathname]();
-  if (pathname === '/guias') return renderGuidesIndex();
-  if (pathname.startsWith('/guias/')) {
-    const slug = pathname.slice('/guias/'.length);
+  if (pathname === '/blog') return renderBlogIndex();
+  if (pathname.startsWith('/blog/')) {
+    const slug = pathname.slice('/blog/'.length);
     const guide = GUIDES.find(g => g.slug === slug);
-    if (guide) return renderGuideArticle(guide);
+    if (guide) return renderBlogArticle(guide);
   }
   return null;
 }

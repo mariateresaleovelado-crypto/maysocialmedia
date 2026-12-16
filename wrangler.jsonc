@@ -35,6 +35,8 @@
       "/redes-sociales-guadalajara/",
       "/redes-sociales-madrid",
       "/redes-sociales-madrid/",
+      "/blog",
+      "/blog/*",
       "/guias",
       "/guias/*",
       "/api/*",

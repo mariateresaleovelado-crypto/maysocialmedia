@@ -322,7 +322,13 @@ export default {
       }
     }
 
-    // Páginas SEO independientes (Guadalajara, Madrid y Guías)
+    // Redirección 301 de /guias -> /blog para mantener enlaces existentes
+    if (url.pathname === '/guias' || url.pathname.startsWith('/guias/')) {
+      const target = '/blog' + url.pathname.slice('/guias'.length).replace(/\/+$/, '');
+      return Response.redirect(`${url.origin}${target}${url.search}`, 301);
+    }
+
+    // Páginas SEO independientes (Guadalajara, Madrid y Blog)
     if (request.method === 'GET' || request.method === 'HEAD') {
       const extraHtml = renderExtraSeoPage(url.pathname);
       if (extraHtml) {
