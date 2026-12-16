@@ -90,25 +90,34 @@
     }
   }, true);
 
-  /* Estilos aislados del aviso RGPD */
+  /* Estilos del banner estándar de cookies (barra inferior limpia y coherente con la marca) */
   function injectStyles() {
     if (document.getElementById('may-ck-css')) return;
     var st = document.createElement('style');
     st.id = 'may-ck-css';
     st.textContent =
-      '.may-ck{position:fixed;left:18px;bottom:18px;z-index:95;width:min(420px,calc(100vw - 36px));background:var(--card,#fff);color:var(--ink,#35102c);border:1.5px solid var(--ink,#35102c);border-radius:18px;padding:18px 20px;box-shadow:7px 7px 0 var(--acc,#c2185b);font:14.5px/1.5 Figtree,system-ui,sans-serif;animation:mayCkIn .25s ease}' +
-      '@keyframes mayCkIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}' +
-      '.may-ck-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}' +
-      '.may-ck-top b{font:600 17px/1.2 Fraunces,Georgia,serif;color:var(--ink,#35102c)}' +
-      '.may-ck-x{width:30px;height:30px;border-radius:8px;border:1px solid var(--line,#ecc8d6);background:transparent;color:var(--soft,#7b5470);cursor:pointer;font-size:15px;line-height:1}' +
-      '.may-ck p{margin:0 0 12px;color:var(--soft,#7b5470);font-size:13.8px}' +
-      '.may-ck-st{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:99px;background:var(--pk2,#fde6ee);color:var(--acc,#c2185b);font-size:12px;font-weight:700}' +
-      '.may-ck-bt{display:flex;flex-wrap:wrap;gap:8px}' +
-      '.may-ck-bt button{flex:1 1 135px;min-height:40px;padding:0 14px;border-radius:9px;border:1.5px solid var(--ink,#35102c);font:600 13.8px Figtree,system-ui,sans-serif;cursor:pointer;transition:transform .14s}' +
+      '.may-ck{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:95;width:min(980px,calc(100vw - 28px));background:var(--card,#fff);color:var(--ink,#35102c);border:1.5px solid var(--ink,#35102c);border-radius:16px;padding:18px 22px;box-shadow:0 16px 40px -16px rgba(53,16,44,.28),6px 6px 0 var(--acc,#c2185b);font:14.5px/1.5 Figtree,system-ui,sans-serif;animation:mayCkIn .24s ease}' +
+      '@keyframes mayCkIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}' +
+      '.may-ck-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}' +
+      '.may-ck-txt{flex:1 1 420px;min-width:0}' +
+      '.may-ck-txt b{display:block;font:600 17px/1.2 Fraunces,Georgia,serif;color:var(--ink,#35102c);margin-bottom:4px}' +
+      '.may-ck-txt p{margin:0;color:var(--soft,#7b5470);font-size:13.8px}' +
+      '.may-ck-bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:none}' +
+      '.may-ck-bt button{min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink,#35102c);font:600 13.8px Figtree,system-ui,sans-serif;cursor:pointer;transition:transform .14s,background .14s}' +
       '.may-ck-bt button:hover{transform:translateY(-1px)}' +
       '.may-ck-ok{background:var(--deep,#35102c);color:#fff}' +
       '.may-ck-no{background:var(--card,#fff);color:var(--ink,#35102c)}' +
-      '@media(max-width:480px){.may-ck{left:12px;right:12px;bottom:12px;width:auto}}';
+      '.may-ck-cfg{background:transparent!important;border-color:var(--line,#ecc8d6)!important;color:var(--soft,#7b5470)!important}' +
+      '.may-ck-cfg:hover{color:var(--ink,#35102c)!important;border-color:var(--ink,#35102c)!important}' +
+      '.may-ck-panel{margin-top:14px;padding-top:14px;border-top:1px solid var(--line,#ecc8d6);display:grid;gap:10px}' +
+      '.may-ck-panel[hidden]{display:none!important}' +
+      '.may-ck-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 13px;border-radius:11px;background:var(--pk2,#fde6ee);border:1px solid var(--line,#ecc8d6)}' +
+      '.may-ck-opt div{min-width:0}.may-ck-opt strong{display:block;font-size:14px;color:var(--ink,#35102c)}' +
+      '.may-ck-opt small{display:block;font-size:12.5px;color:var(--soft,#7b5470)}' +
+      '.may-ck-opt input{width:19px;height:19px;accent-color:var(--acc,#c2185b);flex:none;cursor:pointer}' +
+      '.may-ck-lock{font-size:12px;font-weight:700;color:var(--acc,#c2185b);white-space:nowrap}' +
+      '.may-ck-save{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}' +
+      '@media(max-width:640px){.may-ck{bottom:10px;padding:16px}.may-ck-bt{width:100%}.may-ck-bt button{flex:1 1 auto}}';
     document.head.appendChild(st);
   }
 
@@ -117,41 +126,57 @@
     if (el) el.remove();
   }
 
-  function showBanner(manual) {
+  function showBanner(openPrefs) {
     injectStyles();
     closeBanner();
     var cur = getConsent();
-    var statusText = cur === 'accepted'
-      ? 'Estado actual: analíticas activadas'
-      : cur === 'rejected'
-        ? 'Estado actual: solo esenciales (analíticas desactivadas)'
-        : 'Sin cookies publicitarias · Tú decides';
+    var analyticsOn = cur !== 'rejected';
 
     var box = document.createElement('aside');
     box.id = 'may-ck-banner';
     box.className = 'may-ck';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Preferencias de cookies y analíticas');
+    box.setAttribute('aria-label', 'Aviso de cookies');
     box.innerHTML =
-      '<div class="may-ck-top"><b>Privacidad y cookies</b>' +
-      (manual ? '<button type="button" class="may-ck-x" aria-label="Cerrar">✕</button>' : '') +
+      '<div class="may-ck-row">' +
+        '<div class="may-ck-txt">' +
+          '<b>Utilizamos cookies</b>' +
+          '<p>Utilizamos cookies propias y de terceros con fines analíticos para mejorar tu experiencia de navegación y conocer qué contenidos te resultan más útiles. Puedes aceptar todas las cookies, rechazar las no esenciales o configurar tus preferencias.</p>' +
+        '</div>' +
+        '<div class="may-ck-bt">' +
+          '<button type="button" class="may-ck-cfg" data-ck="toggle">Configurar</button>' +
+          '<button type="button" class="may-ck-no" data-ck="reject">Rechazar</button>' +
+          '<button type="button" class="may-ck-ok" data-ck="accept">Aceptar todas</button>' +
+        '</div>' +
       '</div>' +
-      '<span class="may-ck-st">' + statusText + '</span>' +
-      '<p>Usamos analíticas anónimas (Google Analytics y Microsoft Clarity) solo si aceptas, para entender qué servicios interesan más y mejorar la web. Nunca vendemos tus datos.</p>' +
-      '<div class="may-ck-bt">' +
-      '<button type="button" class="may-ck-ok" data-ck="accept">Aceptar analíticas</button>' +
-      '<button type="button" class="may-ck-no" data-ck="reject">Solo esenciales</button>' +
+      '<div class="may-ck-panel" id="may-ck-panel"' + (openPrefs ? '' : ' hidden') + '>' +
+        '<div class="may-ck-opt"><div><strong>Cookies técnicas o necesarias</strong><small>Imprescindibles para el funcionamiento básico de la web y recordar tu carrito.</small></div><span class="may-ck-lock">Siempre activas</span></div>' +
+        '<label class="may-ck-opt" style="cursor:pointer"><div><strong>Cookies analíticas</strong><small>Nos permiten medir visitas y clics de forma anónima (Google Analytics y Microsoft Clarity) para mejorar la web.</small></div><input type="checkbox" id="may-ck-an"' + (analyticsOn ? ' checked' : '') + '></label>' +
+        '<div class="may-ck-save"><button type="button" class="may-ck-ok" data-ck="save" style="min-height:38px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink,#35102c);font:600 13.5px Figtree,sans-serif;cursor:pointer">Guardar preferencias</button></div>' +
       '</div>';
 
     box.addEventListener('click', function (e) {
-      if (e.target.closest('.may-ck-x')) { closeBanner(); return; }
       var b = e.target.closest('button[data-ck]');
       if (!b) return;
-      if (b.dataset.ck === 'accept') {
+      var act = b.dataset.ck;
+      if (act === 'toggle') {
+        var p = document.getElementById('may-ck-panel');
+        if (p) p.hidden = !p.hidden;
+        return;
+      }
+      if (act === 'accept') {
         setConsent('accepted');
         activateTrackers();
-      } else {
+      } else if (act === 'reject') {
         setConsent('rejected');
+      } else if (act === 'save') {
+        var chk = document.getElementById('may-ck-an');
+        if (chk && chk.checked) {
+          setConsent('accepted');
+          activateTrackers();
+        } else {
+          setConsent('rejected');
+        }
       }
       closeBanner();
     });
