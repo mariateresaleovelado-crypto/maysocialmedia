@@ -315,13 +315,14 @@ function renderBizStrip() {
     </figure>`).join('')}</div>`;
 }
 
-function renderLayout({ path, title, description, image = `${SITE_URL}/cat/p-1.jpg`, navCurrent = '', showProgress = false, jsonLd, body, cfg = {} }) {
+function renderLayout({ path, title, description, image = `${SITE_URL}/og-logo.jpg`, navCurrent = '', showProgress = false, jsonLd, body, cfg = {} }) {
   const canonical = `${SITE_URL}${path}`;
   const safeCfg = JSON.stringify({
     ga4: cfg.ga4 || '',
     clarity: cfg.clarity || '',
     stripeReady: Boolean(cfg.stripeReady)
   }).replace(/</g, '\\u003c');
+  const isOgLogo = image === `${SITE_URL}/og-logo.jpg`;
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -339,6 +340,9 @@ function renderLayout({ path, title, description, image = `${SITE_URL}/cat/p-1.j
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${image}">
+<meta property="og:image:secure_url" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+${isOgLogo ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' : ''}<meta property="og:image:alt" content="${esc(title)}">
 <meta property="og:url" content="${canonical}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">

@@ -13,12 +13,17 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="May Social Media · Marketing, representación y ventas · Método VOICE">
 <meta property="og:description" content="Marketing, SEO, imagen con portavoz, representación en eventos y ventas bajo el Método VOICE para negocios en toda España.">
-<meta property="og:image" content="https://maysocialmedia.es/cat/p-1.jpg">
+<meta property="og:image" content="https://maysocialmedia.es/og-logo.jpg">
+<meta property="og:image:secure_url" content="https://maysocialmedia.es/og-logo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="May Social Media · Marketing, representación y ventas · Método VOICE">
 <meta property="og:url" content="https://maysocialmedia.es/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="May Social Media · Marketing, representación y ventas · Método VOICE">
 <meta name="twitter:description" content="Marketing, SEO, imagen con portavoz, representación en eventos y ventas bajo el Método VOICE para negocios en toda España.">
-<meta name="twitter:image" content="https://maysocialmedia.es/cat/p-1.jpg">
+<meta name="twitter:image" content="https://maysocialmedia.es/og-logo.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://maysocialmedia.es/">
 <!-- SEO_JSONLD -->
@@ -2244,7 +2249,7 @@ function closeV(){vw.hidden=true;document.body.style.overflow='';if(location.has
 $$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openV()}));
 if(location.hash==='#catalogo')openV();
 $('#vclose').addEventListener('click',closeV);
-$('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo May Social Media',text:'Mira el catálogo 2027 de May Social Media: marketing, redes sociales, representación y Método VOICE',url:'https://maysocialmedia.es/cat/catalogo-may-social-media.pdf'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
+$('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo 2027 · May Social Media',text:'Mira el catálogo 2027 de May Social Media: marketing, redes sociales, representación y Método VOICE',url:'https://maysocialmedia.es/#catalogo'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')closeV();if(pf){if(e.key=='ArrowRight')pf.flipNext('top');if(e.key=='ArrowLeft')pf.flipPrev('top');return}if(e.key=='ArrowRight'&&document.activeElement!==pages)go(cur+per());if(e.key=='ArrowLeft'&&document.activeElement!==pages)go(cur-per())});
 (async()=>{let dlx=null;try{dlx=window.claude&&await window.claude.use('downloads')}catch(e){}
   if(!dlx)return;
