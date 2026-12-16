@@ -785,6 +785,21 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .cok{text-align:center;padding:10px 0}.cok[hidden],.cform[hidden]{display:none!important}
 .cokic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;font-weight:700;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .cid-pill{display:inline-block;margin:8px 0 4px;padding:5px 12px;border-radius:99px;background:var(--pk2);border:1.5px solid var(--acc);color:var(--acc);font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.05em}
+.bz-card{margin:14px 0 6px;text-align:left;background:linear-gradient(155deg,var(--pk2),var(--card));border:1.5px solid var(--ink);border-radius:16px;padding:16px;box-shadow:5px 5px 0 var(--pink)}
+.bz-card[hidden]{display:none!important}
+.bz-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.bz-hd b{font:600 18px/1.15 Fraunces,Georgia,serif;color:var(--ink)}
+.bz-hd span{padding:4px 9px;border-radius:99px;background:var(--deep);color:#fff;font:700 11px/1 Figtree,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.bz-rows{display:grid;gap:8px}
+.bz-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--card);border:1.5px solid var(--line)}
+.bz-row>div{min-width:0}
+.bz-row small{display:block;font:600 11px/1.1 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:2px}
+.bz-row strong{display:block;font:700 15.5px/1.2 Figtree,sans-serif;color:var(--ink);word-break:break-word}
+.bz-cp{flex:none;padding:7px 12px;border-radius:8px;border:1.5px solid var(--ink);background:var(--pink);color:light-dark(#35102c,#fff);font:700 12.5px/1 Figtree,sans-serif;cursor:pointer;transition:transform .14s,background .14s,color .14s}
+.bz-cp:hover{transform:translateY(-1px)}
+.bz-cp.ok{background:var(--acc);border-color:var(--acc);color:#fff}
+.bz-steps{margin:11px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);font:400 12.8px/1.45 Figtree,sans-serif;color:var(--soft)}
+.bz-steps strong{color:var(--ink)}
 .cok-bt{display:grid;gap:8px;margin-top:14px}
 .cok h3{margin:12px 0 6px}.cok p{color:var(--soft)}
 .fseo button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
@@ -1221,7 +1236,17 @@ img{max-width:100%}
 <label class="pay-opt"><input type="radio" name="cpay" value="Tarjeta / Apple Pay / Google Pay"><b>Tarjeta · Apple Pay · Google Pay</b><small id="card-pay-sub">Pago online seguro · Te envío el enlace de pago al confirmar</small></label>
 </div></div>
 <button class="btn" id="csub" type="submit">Confirmar pedido →</button><p class="cnote" id="cnote">Precios sin IVA. Sin compromiso hasta confirmar contigo y arrancar.</p></form>
-<div class="cok" id="cok" hidden><span class="cokic">✓</span><h3 id="cokh">¡Pedido recibido!</h3><span class="cid-pill" id="cidpill" hidden></span><p id="cokp">Gracias por confiar en May Social Media. Me pondré en contacto contigo en breve para el pago y para arrancar.</p><div class="cok-bt"><a class="btn" id="cwa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp →</a><button type="button" class="btn gh" id="ccopy">Copiar resumen del pedido</button></div></div>
+<div class="cok" id="cok" hidden><span class="cokic">✓</span><h3 id="cokh">¡Pedido recibido!</h3><span class="cid-pill" id="cidpill" hidden></span><p id="cokp">Gracias por confiar en May Social Media. Me pondré en contacto contigo en breve para el pago y para arrancar.</p>
+<div class="bz-card" id="bzcard" hidden>
+  <div class="bz-hd"><b>Pago rápido por Bizum</b><span>0 % comisión</span></div>
+  <div class="bz-rows">
+    <div class="bz-row"><div><small>Teléfono Bizum</small><strong>636 09 56 22</strong></div><button type="button" class="bz-cp" data-bz-copy="636095622" data-bz-field="phone">Copiar</button></div>
+    <div class="bz-row"><div><small>Importe exacto</small><strong id="bz-amt">—</strong></div><button type="button" class="bz-cp" id="bz-cp-amt" data-bz-copy="" data-bz-field="amount">Copiar</button></div>
+    <div class="bz-row"><div><small>Concepto</small><strong id="bz-con">—</strong></div><button type="button" class="bz-cp" id="bz-cp-con" data-bz-copy="" data-bz-field="concept">Copiar</button></div>
+  </div>
+  <p class="bz-steps">Abre la app de tu banco → <strong>Bizum → Enviar dinero</strong>, pega estos datos y envíame el justificante por WhatsApp.</p>
+</div>
+<div class="cok-bt"><a class="btn" id="cwa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp →</a><button type="button" class="btn gh" id="ccopy">Copiar resumen del pedido</button></div></div>
 </div></aside></div>
 </div></section>
 <section id="contacto" data-page="contacto"><div class="wrap split2">
@@ -1414,13 +1439,34 @@ document.getElementById('cform').addEventListener('submit',async e=>{e.preventDe
  let of=c.of,orderId='MAY-'+Date.now().toString(36).slice(-5).toUpperCase();
  try{const r=await fetch(API+'/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemIds:picked,items:picked.map(i=>all[i].n),mensual:c.mon,unico:c.one,nombre:document.getElementById('cn').value,negocio:document.getElementById('cb').value,contacto:document.getElementById('cc').value,pago:pay})});const d=await r.json();if(d&&'oferta' in d){of=d.oferta;window.OFERTA.quedan=d.quedan;paintOferta()}if(d&&d.id)orderId=d.id}catch(err){}
  const dis=of?Math.round(c.mon*.2):0;
- const m=`Hola May, acabo de hacer el pedido ${orderId} en la web:\n\n${picked.map(i=>'- '+all[i].n+' ('+eur(all[i].p)+(all[i].m?'/mes':'')+')').join('\n')}\n\n${c.mon?'Cada mes: '+eur(c.mon)+'\n':''}${c.one?'Pago único: '+eur(c.one)+'\n':''}${of?'Oferta de Navidad: -20 % el primer mes (-'+eur(dis)+')\n':''}Primer pago: ${eur(c.mon-dis+c.one)}\nForma de pago: ${pay}\n\nNombre: ${document.getElementById('cn').value}${document.getElementById('cb').value?'\nNegocio: '+document.getElementById('cb').value:''}\nContacto: ${document.getElementById('cc').value}`;
+ const totalNow=c.mon-dis+c.one;
+ const isBizum=pay==='Bizum';
+ const m=`Hola May, acabo de hacer el pedido ${orderId} en la web:\n\n${picked.map(i=>'- '+all[i].n+' ('+eur(all[i].p)+(all[i].m?'/mes':'')+')').join('\n')}\n\n${c.mon?'Cada mes: '+eur(c.mon)+'\n':''}${c.one?'Pago único: '+eur(c.one)+'\n':''}${of?'Oferta de Navidad: -20 % el primer mes (-'+eur(dis)+')\n':''}Primer pago: ${eur(totalNow)}\nForma de pago: ${pay}\n\nNombre: ${document.getElementById('cn').value}${document.getElementById('cb').value?'\nNegocio: '+document.getElementById('cb').value:''}\nContacto: ${document.getElementById('cc').value}`;
  lastOrderMsg=m;
- const url='https://wa.me/34636095622?text='+encodeURIComponent(m);document.getElementById('cwa').href=url;document.getElementById('cform').hidden=true;document.getElementById('cok').hidden=false;
+ const url='https://wa.me/34636095622?text='+encodeURIComponent(m);
+ const cwa=document.getElementById('cwa');cwa.href=url;cwa.textContent=isBizum?'Enviar justificante y pedido por WhatsApp →':'Enviar pedido por WhatsApp →';
+ document.getElementById('cform').hidden=true;document.getElementById('cok').hidden=false;
  const pill=document.getElementById('cidpill');if(pill){pill.textContent='Referencia: '+orderId;pill.hidden=false}
- document.getElementById('cokp').innerHTML=(of?'<b>¡Tienes la oferta de Navidad! 🎄</b> El primer mes te sale un 20 % más barato.<br><br>':'')+'Tu pedido queda registrado con <b>'+pay+'</b>. Escríbeme por WhatsApp con el resumen ya listo o espera mi respuesta en menos de 24 h para arrancar.';
- if(window.mayTrack)window.mayTrack('purchase_request',{transaction_id:orderId,value:c.mon-dis+c.one,currency:'EUR',payment_type:pay});
- document.querySelectorAll('#csteps li').forEach(l=>l.classList.add('on'));window.open(url,'_blank','noopener')});
+ const bz=document.getElementById('bzcard');
+ if(bz){
+   bz.hidden=!isBizum;
+   if(isBizum){
+     const concept='Pedido '+orderId;
+     document.getElementById('bz-amt').textContent=eur(totalNow);
+     document.getElementById('bz-con').textContent=concept;
+     document.getElementById('bz-cp-amt').dataset.bzCopy=String(Math.round(totalNow));
+     document.getElementById('bz-cp-con').dataset.bzCopy=concept;
+   }
+ }
+ document.getElementById('cokp').innerHTML=(of?'<b>¡Tienes la oferta de Navidad! 🎄</b> El primer mes te sale un 20 % más barato.<br><br>':'')+(isBizum?'Tu pedido queda registrado. Puedes hacer el Bizum ahora mismo en 10 segundos con estos datos o avisarme antes por WhatsApp si tienes cualquier duda.':'Tu pedido queda registrado con <b>'+pay+'</b>. Escríbeme por WhatsApp con el resumen ya listo o espera mi respuesta en menos de 24 h para arrancar.');
+ if(window.mayTrack)window.mayTrack('purchase_request',{transaction_id:orderId,value:totalNow,currency:'EUR',payment_type:pay});
+ document.querySelectorAll('#csteps li').forEach(l=>l.classList.add('on'));
+ if(!isBizum)window.open(url,'_blank','noopener')});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bz-copy]');if(!b)return;const val=b.dataset.bzCopy||'';if(!val)return;
+  try{await navigator.clipboard.writeText(val)}catch(err){const ta=document.createElement('textarea');ta.value=val;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}
+  b.classList.add('ok');b.textContent='Copiado ✓';
+  if(window.mayTrack)window.mayTrack('copy_bizum_detail',{field:b.dataset.bzField||'value'});
+  setTimeout(()=>{b.classList.remove('ok');b.textContent='Copiar'},1800)});
 document.getElementById('ccopy').addEventListener('click',async e=>{if(!lastOrderMsg)return;try{await navigator.clipboard.writeText(lastOrderMsg);e.target.textContent='Resumen copiado ✓'}catch(err){e.target.textContent='No se pudo copiar'}});
 (function checkStripeReturn(){
   const qs=new URLSearchParams(location.search),st=qs.get('pago'),pid=qs.get('pedido');
