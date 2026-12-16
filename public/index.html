@@ -22,6 +22,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="canonical" href="https://maysocialmedia.es/">
 <!-- SEO_JSONLD -->
+<script defer src="/analytics.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/avatar.jpg">
@@ -773,10 +774,21 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .cform{display:grid;gap:10px;margin-top:16px;border:0!important;padding:0!important;box-shadow:none!important;background:none!important}.cform label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .cform input,.cform select{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card)}
 .cform .btn{justify-content:center;margin-top:6px}
+.pay-opts{display:grid;gap:8px;margin-top:2px}
+.pay-opt{display:grid!important;grid-template-columns:18px minmax(0,1fr);gap:2px 10px!important;align-items:center;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
+.pay-opt:hover{border-color:var(--ink)}
+.pay-opt:has(input:checked){border-color:var(--acc);background:var(--pk2);box-shadow:3px 3px 0 var(--pink)}
+.pay-opt input{grid-row:span 2;margin:0;accent-color:var(--acc);width:17px;height:17px;padding:0;border:0}
+.pay-opt b{font-size:14.5px;line-height:1.25;color:var(--ink)}
+.pay-opt small{font-size:12.5px;font-weight:400;color:var(--soft);line-height:1.3}
 .cnote{font-size:13px;color:var(--soft);margin:4px 0 0}
 .cok{text-align:center;padding:10px 0}.cok[hidden],.cform[hidden]{display:none!important}
 .cokic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;font-weight:700;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.cid-pill{display:inline-block;margin:8px 0 4px;padding:5px 12px;border-radius:99px;background:var(--pk2);border:1.5px solid var(--acc);color:var(--acc);font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.05em}
+.cok-bt{display:grid;gap:8px;margin-top:14px}
 .cok h3{margin:12px 0 6px}.cok p{color:var(--soft)}
+.fseo button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.fseo button:hover{color:var(--acc);text-decoration:underline}
 .cmed{margin-top:28px;font-size:16px}.cmed a{color:var(--acc);font-weight:700}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cbox{position:static}}
 body[data-page="carrito"] .bar{display:none!important}
@@ -799,15 +811,17 @@ nav .wrap{position:relative}
 .it .nm{cursor:pointer}
 .it .nm::before{content:"";}
 .chead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.csteps{list-style:none;margin:0;padding:0;display:flex;gap:10px;align-items:center}
-.csteps li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
-.csteps li+li:before{content:"";width:28px;height:1.5px;background:var(--line);margin-right:2px}
-.csteps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;background:var(--card)}
+.csteps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.csteps li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);white-space:nowrap}
+.csteps li+li:before{content:"";width:22px;height:1.5px;background:var(--line);margin-right:2px}
+.csteps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;background:var(--card);flex:none}
 .csteps li.on{color:var(--ink);font-weight:600}.csteps li.on b{background:var(--acc);border-color:var(--acc);color:#fff}
 .citem{padding:14px 16px!important;gap:14px!important;transition:transform .2s,box-shadow .2s}
 .citem:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--acc)}
+.crm{flex:none}
 .cic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;flex:none;background:var(--pink);color:var(--acc)}
 .cic svg{width:22px;height:22px}.cic.cp{background:var(--deep);color:#f5a8c8}
+@media(max-width:560px){.citem{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto;gap:8px 12px!important;align-items:center}.cic{width:42px;height:42px}.citem>div{grid-column:2;min-width:0}.citem .crm{grid-column:3;grid-row:1;align-self:start}.citem .cpr{grid-column:2 / 4;grid-row:2;padding-top:4px;border-top:1px dashed var(--line)}.csteps li+li:before{width:14px}}
 .cbox{padding:0!important;overflow:hidden}
 .cbh{background:var(--deep);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:baseline}
 .cbh h3{margin:0!important;color:#fff;font-size:22px!important}.cbh span{font-size:13px;color:#f5a8c8}
@@ -1066,7 +1080,7 @@ img{max-width:100%}
 <nav><div class="wrap">
 <a class="logo" href="/" aria-label="May Social Media, inicio"><img src="msm.png" alt="" height="36"><span class="sm">May<br>Social Media</span></a>
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
-<div class="links" id="links"><a href="/" data-nav="inicio">Inicio</a><a href="/servicios" data-nav="servicios">Servicios</a><a href="/planes" data-nav="planes">Planes</a><a href="/como-trabajo" data-nav="como-trabajo">Cómo trabajo</a><a href="/sobre-mi" data-nav="sobre-mi">Sobre mí</a><a href="#catalogo" data-open>Catálogo</a><a href="/contacto" data-nav="contacto">Hablemos</a></div><a class="ncart" href="/carrito" data-nav="carrito" aria-label="Ver el carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a><span class="ctoast" id="ctoast">Añadido al carrito ✓</span>
+<div class="links" id="links"><a href="/" data-nav="inicio">Inicio</a><a href="/servicios" data-nav="servicios">Servicios</a><a href="/planes" data-nav="planes">Planes</a><a href="/como-trabajo" data-nav="como-trabajo">Cómo trabajo</a><a href="/sobre-mi" data-nav="sobre-mi">Sobre mí</a><a href="/blog">Blog</a><a href="#catalogo" data-open>Catálogo</a><a href="/contacto" data-nav="contacto">Hablemos</a></div><a class="ncart" href="/carrito" data-nav="carrito" aria-label="Ver el carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a><span class="ctoast" id="ctoast">Añadido al carrito ✓</span>
 </div><div class="prog" id="prog"></div></nav>
 
 <header class="hero" id="inicio" data-page="inicio"><div class="wrap">
@@ -1200,10 +1214,14 @@ img{max-width:100%}
 <ol class="csteps" id="csteps"><li class="on"><b>1</b>Carrito</li><li><b>2</b>Tus datos</li><li><b>3</b>¡Listo!</li></ol></div>
 <div class="cgrid"><div><div class="clist" id="clist"></div><p class="cmed">¿No lo tienes claro? <a href="#contacto">Pide un presupuesto a medida →</a></p></div>
 <aside class="cbox" id="cbox"><div class="cbh"><h3>Resumen del pedido</h3><span id="cnum"></span></div><div class="cbb"><div id="ctot"></div>
-<form id="cform" class="cform"><label>Tu nombre<input id="cn" required autocomplete="name"></label><label>Tu negocio<input id="cb" placeholder="Ej.: peluquería en Guadalajara"></label><label>Email o teléfono<input id="cc" required></label>
-<label>¿Cómo prefieres pagar?<select id="cpay"><option>Tarjeta (te envío el enlace de pago)</option><option>Bizum</option><option>Transferencia</option></select></label>
-<button class="btn" type="submit">Confirmar pedido →</button><p class="cnote">Precios sin IVA. Al confirmar te escribo para cerrar el pago y arrancar.</p></form>
-<div class="cok" id="cok" hidden><span class="cokic">✓</span><h3>¡Pedido recibido!</h3><p id="cokp">Gracias por confiar en May Social Media. Me pondré en contacto contigo en breve para el pago y para arrancar.</p><a class="btn" id="cwa" href="#" target="_blank" rel="noopener">Enviarme también el pedido por WhatsApp</a></div>
+<form id="cform" class="cform"><label>Tu nombre<input id="cn" required autocomplete="name"></label><label>Tu negocio<input id="cb" placeholder="Ej.: cafetería, clínica o marca online"></label><label>Email o teléfono<input id="cc" required></label>
+<div role="radiogroup" aria-label="Forma de pago"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">¿Cómo prefieres pagar?</span><div class="pay-opts">
+<label class="pay-opt"><input type="radio" name="cpay" value="Bizum" checked><b>Bizum</b><small>Sin comisiones · Confirmación directa al cerrar el pedido</small></label>
+<label class="pay-opt"><input type="radio" name="cpay" value="Transferencia bancaria"><b>Transferencia bancaria</b><small>Sin comisiones · Recibes los datos al confirmar</small></label>
+<label class="pay-opt"><input type="radio" name="cpay" value="Tarjeta / Apple Pay / Google Pay"><b>Tarjeta · Apple Pay · Google Pay</b><small id="card-pay-sub">Pago online seguro · Te envío el enlace de pago al confirmar</small></label>
+</div></div>
+<button class="btn" id="csub" type="submit">Confirmar pedido →</button><p class="cnote" id="cnote">Precios sin IVA. Sin compromiso hasta confirmar contigo y arrancar.</p></form>
+<div class="cok" id="cok" hidden><span class="cokic">✓</span><h3 id="cokh">¡Pedido recibido!</h3><span class="cid-pill" id="cidpill" hidden></span><p id="cokp">Gracias por confiar en May Social Media. Me pondré en contacto contigo en breve para el pago y para arrancar.</p><div class="cok-bt"><a class="btn" id="cwa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp →</a><button type="button" class="btn gh" id="ccopy">Copiar resumen del pedido</button></div></div>
 </div></aside></div>
 </div></section>
 <section id="contacto" data-page="contacto"><div class="wrap split2">
@@ -1214,7 +1232,7 @@ img{max-width:100%}
 </div>
 <form id="f">
 <label>Tu nombre<input id="n" required autocomplete="name"></label>
-<label>Tu negocio<input id="b" placeholder="Ej.: peluquería en Guadalajara"></label>
+<label>Tu negocio<input id="b" placeholder="Ej.: cafetería, clínica o marca online"></label>
 <label>Email o teléfono<input id="c" required></label>
 <div class="sel" id="sel"></div>
 <label>¿Qué necesitas?<textarea id="m" placeholder="Cuéntame sobre tu negocio y qué te gustaría conseguir"></textarea></label>
@@ -1223,7 +1241,7 @@ img{max-width:100%}
 </form>
 </div></section>
 
-<footer><div class="wrap"><a href="/" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing y redes sociales<br>Toda España · online y presencial</span><a class="rec" href="https://wa.me/?text=Te%20recomiendo%20May%20Social%20Media%20para%20el%20marketing%20y%20las%20redes%20de%20tu%20negocio%3A%20https%3A%2F%2Fmaysocialmedia.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg>Recomienda May Social Media</a><small class="recs">¿Conoces un negocio al que le vendría bien? Compártelo por WhatsApp</small><div class="fseo" role="navigation" aria-label="Servicios en toda España y blog" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;width:100%;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;opacity:.85"><a href="/gestion-redes-sociales-espana">Redes sociales (toda España)</a><a href="/edicion-reels-empresas">Edición de reels</a><a href="/blog">Blog</a><a href="/redes-sociales-guadalajara">Guadalajara</a><a href="/redes-sociales-madrid">Madrid</a></div></div></footer>
+<footer><div class="wrap"><a href="/" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing y redes sociales<br>Toda España · online y presencial</span><a class="rec" href="https://wa.me/?text=Te%20recomiendo%20May%20Social%20Media%20para%20el%20marketing%20y%20las%20redes%20de%20tu%20negocio%3A%20https%3A%2F%2Fmaysocialmedia.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg>Recomienda May Social Media</a><small class="recs">¿Conoces un negocio al que le vendría bien? Compártelo por WhatsApp</small><div class="fseo" role="navigation" aria-label="Servicios en toda España y blog" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;width:100%;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;opacity:.85"><a href="/gestion-redes-sociales-espana">Redes sociales (toda España)</a><a href="/edicion-reels-empresas">Edición de reels</a><a href="/blog">Blog</a><a href="/redes-sociales-guadalajara">Guadalajara</a><a href="/redes-sociales-madrid">Madrid</a><button type="button" data-open-cookies>Cookies</button></div></div></footer>
 <div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#carrito">Ver el carrito →</a></div>
 
 
@@ -1244,11 +1262,11 @@ const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const fmt=t=>{t=esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'$1');t=t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');t=t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');return t.replace(/(^|[^\d>])(636 ?09 ?56 ?22)/g,'$1<a href="https://wa.me/34636095622" target="_blank" rel="noopener">636 09 56 22</a>')};
 function add(role,text,cls){const d=document.createElement('div');d.className='msg '+(role=='user'?'u':'a')+(cls?' '+cls:'');d.innerHTML=fmt(text);l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
 let started=false;
-function open(){p.hidden=false;b.hidden=true;nd.hidden=true;if(!started){started=true;add('assistant','¡Hola! 👋 Soy el asistente de May Social Media. Cuéntame qué negocio tienes y te ayudo a ver qué te vendría genial: servicios, precios o cómo trabaja May.')}setTimeout(()=>i.focus(),50)}
+function open(){p.hidden=false;b.hidden=true;nd.hidden=true;if(window.mayTrack)window.mayTrack('open_assistant',{page_path:location.pathname});if(!started){started=true;add('assistant','¡Hola! 👋 Soy el asistente de May Social Media. Cuéntame qué negocio tienes y te ayudo a ver qué te vendría genial: servicios, precios o cómo trabaja May.')}setTimeout(()=>i.focus(),50)}
 function close(){p.hidden=true;b.hidden=false;if(hist.length&&!waN){clearTimeout(idleT);idleT=setTimeout(()=>{idleShown=true;waN=true;nudge('¿Te quedó alguna duda? 💬','Escríbeme por WhatsApp y lo hablamos','wa')},30000)}}
 b.onclick=open;document.getElementById('chatx').onclick=close;
 let busy=false;
-async function send(t){t=t.trim();if(!t||busy)return;busy=true;document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','','typing');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+async function send(t){t=t.trim();if(!t||busy)return;busy=true;if(window.mayTrack)window.mayTrack('send_assistant_message',{page_path:location.pathname});document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','','typing');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
  try{const r=await fetch(ASISTENTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const d=await r.json();const rep=d.reply||'Perdona, eso no te lo puedo contestar 🙈 Soy el asistente de May Social Media y solo puedo ayudarte con marketing, redes sociales y los servicios de May. ¿Te cuento algo sobre eso? Y si prefieres hablar con ella, escribe a May por WhatsApp al 636 09 56 22.';w.classList.remove('typing');w.innerHTML=fmt(rep);hist.push({role:'assistant',text:rep})}
  catch(e){w.classList.remove('typing');w.innerHTML=fmt('Perdona, ahora mismo no puedo conectarme 🙈 Si prefieres, escribe a May por WhatsApp al 636 09 56 22 y te responde encantada.')}
  busy=false;l.scrollTop=l.scrollHeight;armIdle()}
@@ -1326,6 +1344,7 @@ function tab(i,fromUser){
   $$('#tl button').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-selected',on);if(on&&fromUser)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
   const c=CATS[i],num=String(i+1).padStart(2,'0'),tot=String(CATS.length).padStart(2,'0');
   $('#tp').innerHTML=`<div class="sv-look">${TIMG[c.name]?`<img class="sv-photo" src="img/${TIMG[c.name]}?v=3" alt="May: ${c.name}" width="768" height="1024" decoding="async">`:''}<div class="sv-cap"><div class="sv-cap-top"><span class="sv-idx">${num} / ${tot}</span><div class="sv-arrows"><button type="button" class="sv-prev" aria-label="Área anterior">←</button><button type="button" class="sv-next" aria-label="Área siguiente">→</button></div></div><h3>${c.name}</h3><p>${c.text}</p></div></div><div class="sv-cards">${c.items.map((it,ii)=>`<article class="sv-card" style="--k:${ii}" data-id="s${i}-${ii}"><div class="sv-ctop"><span class="sv-tag">${freqLabel(it[2])}</span><div class="sv-price">${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div></div><h4 class="sv-name">${it[0]}</h4><p class="sv-desc">${it[3]}</p><div class="sv-cfoot"><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir al presupuesto</button></div></article>`).join('')}</div>`;
+  if(fromUser&&window.mayTrack)window.mayTrack('select_service_tab',{category:c.name});
   render();
 }
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i,true)});
@@ -1355,8 +1374,15 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
 function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length;const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${pt.join(' + ')}</b></div></div><a class="btn" href="#carrito">Ver el carrito →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>Toca cualquier tarjeta para añadirla a tu presupuesto</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
-const API='/api';window.OFERTA={plazas:5,quedan:null};
-fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;paintOferta();try{renderCart()}catch(e){}}).catch(()=>{});
+const API='/api';window.OFERTA={plazas:5,quedan:null,stripeReady:Boolean(window.__MAY_CFG&&window.__MAY_CFG.stripeReady)};
+function syncPayUI(){
+  const sr=Boolean((window.__MAY_CFG&&window.__MAY_CFG.stripeReady)||window.OFERTA.stripeReady);
+  const sub=document.getElementById('card-pay-sub'),btn=document.getElementById('csub');
+  const sel=(document.querySelector('input[name="cpay"]:checked')||{}).value||'Bizum';
+  if(sub)sub.textContent=sr?'Pago inmediato y seguro con Stripe (tarjeta, Apple Pay o Google Pay)':'Pago online seguro · Te envío el enlace de pago al confirmar';
+  if(btn&&!btn.disabled)btn.textContent=(sr&&sel.indexOf('Tarjeta')===0)?'Pagar ahora con Stripe →':'Confirmar pedido →';
+}
+fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;paintOferta();syncPayUI();try{renderCart()}catch(e){}}).catch(()=>{});
 function paintOferta(){const q=window.OFERTA.quedan;document.querySelectorAll('.plz').forEach(el=>el.textContent=q===null?'5 plazas':q>0?`Quedan ${q} plaza${q>1?'s':''}`:'Plazas agotadas');document.querySelectorAll('.ofd').forEach(d=>{const i=[...d.querySelectorAll('i')];i.forEach((x,k)=>x.style.opacity=q===null||k<q?1:.25)})}
 const ICT={p:'<path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/>',k:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/>',s:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
 const kind=i=>i.startsWith('p-')?'p':all[i].m===undefined||!i.startsWith('s')?'k':'s';
@@ -1370,16 +1396,46 @@ function renderCart(){const L=document.getElementById('clist');if(!L)return;cons
  document.getElementById('ctot').innerHTML=(c.mon?`<div class="crow2"><span>Cada mes</span><b>${eur(c.mon)}</b></div>`:'')+(c.one?`<div class="crow2"><span>Pago único</span><b>${eur(c.one)}</b></div>`:'')+
   (c.of?`<div class="cxmas"><div><b>🎄 Oferta de Navidad</b><span>-20 % el primer mes</span></div><em>-${eur(c.dis)}</em></div><div class="cplz"><span class="ofd">${'<i></i>'.repeat(5)}</span><span class="plz"></span></div>`:(c.mon&&q===0?`<p class="cnote">La oferta de Navidad ya está completa.</p>`:''))+
   `<div class="ctotal"><span>${c.mon?'Primer pago':'Total'}</span><b>${eur(c.mon-c.dis+c.one)}</b></div>`+(c.mon?`<p class="cnote">Después, ${eur(c.mon)} al mes. Sin permanencia.</p>`:'');
- paintOferta();
+ paintOferta();syncPayUI();
 }
-document.addEventListener('click',e=>{const r=e.target.closest('.crm');if(!r)return;picked=picked.filter(i=>i!==r.dataset.rm);render()});
-document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const c=calc();const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
- let of=c.of;try{const r=await fetch(API+'/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:picked.map(i=>all[i].n),mensual:c.mon,unico:c.one,nombre:document.getElementById('cn').value,negocio:document.getElementById('cb').value,contacto:document.getElementById('cc').value,pago:document.getElementById('cpay').value})});const d=await r.json();if(d&&'oferta' in d){of=d.oferta;window.OFERTA.quedan=d.quedan;paintOferta()}}catch(err){}
+document.addEventListener('click',e=>{const r=e.target.closest('.crm');if(!r)return;const id=r.dataset.rm;if(window.mayTrack&&all[id])window.mayTrack('remove_from_cart',{item_id:id,item_name:all[id].n,value:all[id].p,currency:'EUR'});picked=picked.filter(i=>i!==id);render()});
+document.getElementById('cform').addEventListener('change',syncPayUI);
+let lastOrderMsg='';
+document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const c=calc();const btn=document.getElementById('csub');const pay=(document.querySelector('input[name="cpay"]:checked')||{}).value||'Bizum';const sr=Boolean((window.__MAY_CFG&&window.__MAY_CFG.stripeReady)||window.OFERTA.stripeReady);
+ btn.disabled=true;btn.textContent=(sr&&pay.indexOf('Tarjeta')===0)?'Abriendo pasarela segura…':'Confirmando pedido…';
+ if(window.mayTrack)window.mayTrack('begin_checkout',{value:c.mon-c.dis+c.one,currency:'EUR',payment_type:pay,items_count:picked.length});
+ if(sr&&pay.indexOf('Tarjeta')===0){
+   try{
+     const srRes=await fetch(API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemIds:picked,nombre:document.getElementById('cn').value,negocio:document.getElementById('cb').value,contacto:document.getElementById('cc').value})});
+     const srData=await srRes.json();
+     if(srRes.ok&&srData&&srData.url){location.href=srData.url;return}
+   }catch(err){}
+ }
+ let of=c.of,orderId='MAY-'+Date.now().toString(36).slice(-5).toUpperCase();
+ try{const r=await fetch(API+'/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemIds:picked,items:picked.map(i=>all[i].n),mensual:c.mon,unico:c.one,nombre:document.getElementById('cn').value,negocio:document.getElementById('cb').value,contacto:document.getElementById('cc').value,pago:pay})});const d=await r.json();if(d&&'oferta' in d){of=d.oferta;window.OFERTA.quedan=d.quedan;paintOferta()}if(d&&d.id)orderId=d.id}catch(err){}
  const dis=of?Math.round(c.mon*.2):0;
- const m=`Hola May, quiero hacer este pedido:\n\n${picked.map(i=>'- '+all[i].n+' ('+eur(all[i].p)+(all[i].m?'/mes':'')+')').join('\n')}\n\n${c.mon?'Cada mes: '+eur(c.mon)+'\n':''}${c.one?'Pago único: '+eur(c.one)+'\n':''}${of?'Oferta de Navidad: -20 % el primer mes (-'+eur(dis)+')\n':''}Primer pago: ${eur(c.mon-dis+c.one)}\nForma de pago: ${document.getElementById('cpay').value}\n\nNombre: ${document.getElementById('cn').value}${document.getElementById('cb').value?'\nNegocio: '+document.getElementById('cb').value:''}\nContacto: ${document.getElementById('cc').value}`;
+ const m=`Hola May, acabo de hacer el pedido ${orderId} en la web:\n\n${picked.map(i=>'- '+all[i].n+' ('+eur(all[i].p)+(all[i].m?'/mes':'')+')').join('\n')}\n\n${c.mon?'Cada mes: '+eur(c.mon)+'\n':''}${c.one?'Pago único: '+eur(c.one)+'\n':''}${of?'Oferta de Navidad: -20 % el primer mes (-'+eur(dis)+')\n':''}Primer pago: ${eur(c.mon-dis+c.one)}\nForma de pago: ${pay}\n\nNombre: ${document.getElementById('cn').value}${document.getElementById('cb').value?'\nNegocio: '+document.getElementById('cb').value:''}\nContacto: ${document.getElementById('cc').value}`;
+ lastOrderMsg=m;
  const url='https://wa.me/34636095622?text='+encodeURIComponent(m);document.getElementById('cwa').href=url;document.getElementById('cform').hidden=true;document.getElementById('cok').hidden=false;
- document.getElementById('cokp').innerHTML=(of?'<b>¡Tienes la oferta de Navidad! 🎄</b> El primer mes te sale un 20 % más barato.<br><br>':'')+'Gracias por confiar en May Social Media. Me pondré en contacto contigo en breve para el pago y para arrancar.';
+ const pill=document.getElementById('cidpill');if(pill){pill.textContent='Referencia: '+orderId;pill.hidden=false}
+ document.getElementById('cokp').innerHTML=(of?'<b>¡Tienes la oferta de Navidad! 🎄</b> El primer mes te sale un 20 % más barato.<br><br>':'')+'Tu pedido queda registrado con <b>'+pay+'</b>. Escríbeme por WhatsApp con el resumen ya listo o espera mi respuesta en menos de 24 h para arrancar.';
+ if(window.mayTrack)window.mayTrack('purchase_request',{transaction_id:orderId,value:c.mon-dis+c.one,currency:'EUR',payment_type:pay});
  document.querySelectorAll('#csteps li').forEach(l=>l.classList.add('on'));window.open(url,'_blank','noopener')});
+document.getElementById('ccopy').addEventListener('click',async e=>{if(!lastOrderMsg)return;try{await navigator.clipboard.writeText(lastOrderMsg);e.target.textContent='Resumen copiado ✓'}catch(err){e.target.textContent='No se pudo copiar'}});
+(function checkStripeReturn(){
+  const qs=new URLSearchParams(location.search),st=qs.get('pago'),pid=qs.get('pedido');
+  if(!st)return;
+  if(st==='ok'){
+    picked=[];try{localStorage.setItem('may-sel','[]')}catch(e){}
+    document.getElementById('cform').hidden=true;document.getElementById('cok').hidden=false;
+    document.getElementById('cokh').textContent='¡Pago confirmado!';
+    const pill=document.getElementById('cidpill');if(pill&&pid){pill.textContent='Referencia: '+pid;pill.hidden=false}
+    document.getElementById('cokp').innerHTML='Hemos recibido tu pago correctamente. Me pongo en contacto contigo en menos de 24 horas para arrancar con tu proyecto.';
+    document.getElementById('cwa').href='https://wa.me/34636095622?text='+encodeURIComponent('Hola May, acabo de completar el pago del pedido '+(pid||'')+' en la web.');
+    document.querySelectorAll('#csteps li').forEach(l=>l.classList.add('on'));
+    if(window.mayTrack)window.mayTrack('purchase',{transaction_id:pid||'stripe',currency:'EUR'});
+  }
+})();
 document.getElementById('cform').addEventListener('focusin',()=>{const L=document.querySelectorAll('#csteps li');L[1].classList.add('on')});
 function render(){updFoot();try{renderCart()}catch(e){}
   $$('.it[data-id],.sv-card[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));
@@ -1392,12 +1448,15 @@ function render(){updFoot();try{renderCart()}catch(e){}
   $('#sel').innerHTML=picked.length?`<b>Tu presupuesto</b> (orientativo, desde ${pt.join(' + ')})<ul>${picked.map(i=>`<li>${all[i].n} · ${all[i].p} €${all[i].u||''}</li>`).join('')}</ul>`:'Aún no has añadido nada. Puedes hacerlo desde Servicios, Planes o el test.';
   try{localStorage.setItem('may-sel',JSON.stringify(picked))}catch(e){}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;const had=picked.includes(id);
   if(id.startsWith('p-'))picked=picked.filter(i=>!i.startsWith('p-')||i==id);
-  picked=picked.includes(id)?picked.filter(i=>i!=id):[...picked,id];render()});
+  picked=had?picked.filter(i=>i!=id):[...picked,id];
+  if(window.mayTrack&&all[id])window.mayTrack(had?'remove_from_cart':'add_to_cart',{item_id:id,item_name:all[id].n,value:all[id].p,currency:'EUR'});
+  render()});
 let msg='';
 $('#f').addEventListener('submit',e=>{e.preventDefault();
   msg=`Hola, soy ${$('#n').value}${$('#b').value?' ('+$('#b').value+')':''}.\n\n${$('#m').value||'Me gustaría recibir información.'}\n\n`+(picked.length?'Me interesa:\n'+picked.map(i=>'- '+all[i].n).join('\n')+'\n\n':'')+`Mi contacto: ${$('#c').value}`;
+  if(window.mayTrack)window.mayTrack('contact_submit',{page_path:location.pathname,items_count:picked.length});
   $('#mailto').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Presupuesto May Social Media')}&body=${encodeURIComponent(msg)}`;$('#wa').href='https://wa.me/34636095622?text='+encodeURIComponent(msg);$('#out').style.display='block'});
 $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='Copiado ✓'}catch(err){e.target.textContent='No se pudo copiar'}});
 
@@ -1493,7 +1552,7 @@ function resolve(target){
   return[b?b.dataset.page:'inicio',el];
 }
 function currentTarget(){return location.hash||location.pathname}
-let cur=null;
+let cur=null,navs=0;
 function show(target,smooth){
   const[pg,el]=resolve(target);
   if(pg!==cur){
@@ -1503,6 +1562,7 @@ function show(target,smooth){
     document.documentElement.dataset.activePage=pg;
     document.title=TITLES[pg]||TITLES.inicio;
     document.body.dataset.page=pg;
+    if(window.mayPageView&&++navs>1)window.mayPageView(pg==='inicio'?'/':'/'+pg,document.title);
     window.scrollTo(0,0);
     document.querySelectorAll('[data-page="'+pg+'"] .rv').forEach(e=>e.classList.add('in'));
     document.querySelectorAll('[data-page="'+pg+'"] img[loading=lazy]').forEach(i=>i.loading='eager');

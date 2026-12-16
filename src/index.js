@@ -201,11 +201,16 @@ function escAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function renderSeoHtml(html, pathname, seo) {
+function renderSeoHtml(html, pathname, seo, cfg = {}) {
   const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
   const t = escAttr(seo.title);
   const d = escAttr(seo.description);
-  const jsonLd = `<script type="application/ld+json">${buildJsonLd(pathname, seo)}</script>`;
+  const safeCfg = JSON.stringify({
+    ga4: cfg.ga4 || '',
+    clarity: cfg.clarity || '',
+    stripeReady: Boolean(cfg.stripeReady)
+  }).replace(/</g, '\\u003c');
+  const jsonLd = `<script>window.__MAY_CFG=${safeCfg};</script>\n<script type="application/ld+json">${buildJsonLd(pathname, seo)}</script>`;
   return html
     .replace('<html lang="es">', `<html lang="es" data-active-page="${seo.page}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
@@ -218,6 +223,76 @@ function renderSeoHtml(html, pathname, seo) {
     .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${t}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${d}">`)
     .replace('<!-- SEO_JSONLD -->', jsonLd);
+}
+
+function buildCatalogIndex({ plans, packs, cats }) {
+  const idx = {};
+  plans.forEach(p => { idx[p.id] = { name: `Plan ${p.name}`, price: p.price, monthly: true }; });
+  packs.forEach(p => { idx[p.id] = { name: p.name, price: p.price, monthly: false }; });
+  cats.forEach((c, ci) => c.items.forEach((it, ii) => {
+    idx[`s${ci}-${ii}`] = { name: it[0], price: it[1], monthly: it[2] === '/mes' };
+  }));
+  return idx;
+}
+
+const CATALOG_INDEX = buildCatalogIndex(catalog);
+
+async function createStripeCheckoutSession({ secretKey, items, orderId, customerEmail, customerName, business, applyDiscount, origin }) {
+  const hasMonthly = items.some(it => it.monthly);
+  const params = new URLSearchParams();
+  params.set('mode', hasMonthly ? 'subscription' : 'payment');
+  params.set('locale', 'es');
+  params.set('success_url', `${origin}/carrito?pago=ok&pedido=${encodeURIComponent(orderId)}`);
+  params.set('cancel_url', `${origin}/carrito?pago=cancelado&pedido=${encodeURIComponent(orderId)}`);
+  params.set('metadata[order_id]', orderId);
+  if (customerName) params.set('metadata[nombre]', customerName.slice(0, 120));
+  if (business) params.set('metadata[negocio]', business.slice(0, 120));
+  if (customerEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail.trim())) {
+    params.set('customer_email', customerEmail.trim());
+  }
+
+  items.forEach((it, i) => {
+    params.set(`line_items[${i}][quantity]`, '1');
+    params.set(`line_items[${i}][price_data][currency]`, 'eur');
+    params.set(`line_items[${i}][price_data][unit_amount]`, String(Math.round(it.price * 100)));
+    params.set(`line_items[${i}][price_data][product_data][name]`, it.name);
+    if (it.monthly) {
+      params.set(`line_items[${i}][price_data][recurring][interval]`, 'month');
+    }
+  });
+
+  if (applyDiscount && hasMonthly) {
+    const cParams = new URLSearchParams();
+    cParams.set('percent_off', '20');
+    cParams.set('duration', 'once');
+    cParams.set('name', 'Oferta de Navidad (-20 % primer mes)');
+    const cRes = await fetch('https://api.stripe.com/v1/coupons', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${secretKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: cParams.toString()
+    });
+    const coupon = await cRes.json().catch(() => ({}));
+    if (cRes.ok && coupon.id) {
+      params.set('discounts[0][coupon]', coupon.id);
+    }
+  }
+
+  const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${secretKey}`,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: params.toString()
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.url) {
+    throw new Error(data?.error?.message || `Stripe HTTP ${res.status}`);
+  }
+  return data;
 }
 
 function buildCatalogText({ plans, packs, cats }) {
@@ -328,9 +403,15 @@ export default {
       return Response.redirect(`${url.origin}${target}${url.search}`, 301);
     }
 
-    // Páginas SEO independientes (Guadalajara, Madrid y Blog)
+    const runtimeCfg = {
+      ga4: env.GA4_ID || '',
+      clarity: env.CLARITY_ID || '',
+      stripeReady: Boolean(env.STRIPE_SECRET_KEY)
+    };
+
+    // Páginas SEO independientes (España, Reels, Guadalajara, Madrid y Blog)
     if (request.method === 'GET' || request.method === 'HEAD') {
-      const extraHtml = renderExtraSeoPage(url.pathname);
+      const extraHtml = renderExtraSeoPage(url.pathname, runtimeCfg);
       if (extraHtml) {
         return new Response(request.method === 'HEAD' ? null : extraHtml, {
           status: 200,
@@ -342,12 +423,12 @@ export default {
       }
     }
 
-    // Rutas limpias HTML con SEO por página + JSON-LD inyectado en el borde
+    // Rutas limpias HTML con SEO por página + JSON-LD + configuración inyectada en el borde
     if ((request.method === 'GET' || request.method === 'HEAD') && PAGE_SEO[url.pathname]) {
       if (env.ASSETS) {
         const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { method: 'GET' }));
         if (assetRes.ok) {
-          const html = renderSeoHtml(await assetRes.text(), url.pathname, PAGE_SEO[url.pathname]);
+          const html = renderSeoHtml(await assetRes.text(), url.pathname, PAGE_SEO[url.pathname], runtimeCfg);
           return new Response(request.method === 'HEAD' ? null : html, {
             status: 200,
             headers: {
@@ -371,10 +452,11 @@ export default {
 
     const PLAZAS = 5;
     const usadas = async () => (env.PEDIDOS ? parseInt((await env.PEDIDOS.get('oferta-navidad')) || '0', 10) : 0);
+    const makeOrderId = () => 'MAY-' + Date.now().toString(36).slice(-5).toUpperCase();
 
     if ((url.pathname === '/api/oferta' || url.pathname === '/oferta') && request.method === 'GET') {
       const u = await usadas();
-      return json({ plazas: PLAZAS, quedan: Math.max(0, PLAZAS - u) }, 200, { ...h, 'Cache-Control': 'no-store' });
+      return json({ plazas: PLAZAS, quedan: Math.max(0, PLAZAS - u), stripeReady: Boolean(env.STRIPE_SECRET_KEY) }, 200, { ...h, 'Cache-Control': 'no-store' });
     }
 
     if ((url.pathname === '/api/pedido' || url.pathname === '/pedido') && request.method === 'POST') {
@@ -383,12 +465,67 @@ export default {
       try { b = await request.json(); } catch {}
       const u = await usadas();
       const aplica = !!b.mensual && u < PLAZAS;
-      const id = Date.now().toString(36);
+      const id = makeOrderId();
       if (env.PEDIDOS) {
-        await env.PEDIDOS.put('pedido:' + id, JSON.stringify({ ...b, oferta: aplica, fecha: new Date().toISOString() }).slice(0, 4000));
+        await env.PEDIDOS.put(
+          'pedido:' + id,
+          JSON.stringify({ ...b, id, estado: 'pendiente_confirmacion', oferta: aplica, fecha: new Date().toISOString() }).slice(0, 4000)
+        );
         if (aplica) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
       }
       return json({ ok: true, oferta: aplica, quedan: Math.max(0, PLAZAS - u - (aplica ? 1 : 0)), id }, 200, h);
+    }
+
+    if (url.pathname === '/api/checkout' && request.method === 'POST') {
+      if (!origenPermitido(origin, url)) return json({ error: 'Origen no permitido' }, 403, h);
+      if (!env.STRIPE_SECRET_KEY) {
+        return json({ ok: false, configured: false, error: 'El pago automático con tarjeta se activará próximamente.' }, 503, h);
+      }
+      let b = {};
+      try { b = await request.json(); } catch {}
+      const rawIds = Array.isArray(b.itemIds) ? b.itemIds : [];
+      const items = [...new Set(rawIds)].map(id => CATALOG_INDEX[id]).filter(Boolean);
+      if (!items.length) return json({ ok: false, error: 'No hay servicios válidos en el carrito.' }, 400, h);
+
+      const u = await usadas();
+      const hasMonthly = items.some(it => it.monthly);
+      const aplica = hasMonthly && u < PLAZAS;
+      const orderId = makeOrderId();
+      try {
+        const session = await createStripeCheckoutSession({
+          secretKey: env.STRIPE_SECRET_KEY,
+          items,
+          orderId,
+          customerEmail: b.contacto || '',
+          customerName: b.nombre || '',
+          business: b.negocio || '',
+          applyDiscount: aplica,
+          origin: SITE_URL
+        });
+        if (env.PEDIDOS) {
+          await env.PEDIDOS.put(
+            'pedido:' + orderId,
+            JSON.stringify({
+              id: orderId,
+              items: items.map(i => i.name),
+              itemIds: rawIds,
+              nombre: b.nombre || '',
+              negocio: b.negocio || '',
+              contacto: b.contacto || '',
+              pago: 'Stripe Checkout (Tarjeta / Apple Pay / Google Pay)',
+              stripeSessionId: session.id,
+              estado: 'pendiente_pago_stripe',
+              oferta: aplica,
+              fecha: new Date().toISOString()
+            }).slice(0, 4000)
+          );
+          if (aplica) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
+        }
+        return json({ ok: true, id: orderId, url: session.url, oferta: aplica, quedan: Math.max(0, PLAZAS - u - (aplica ? 1 : 0)) }, 200, h);
+      } catch (err) {
+        console.log(JSON.stringify({ event: 'stripe_checkout_error', message: err.message }));
+        return json({ ok: false, error: 'No se pudo iniciar la pasarela de pago ahora mismo.' }, 502, h);
+      }
     }
 
     if (url.pathname === '/api/chat' || (url.pathname === '/' && request.method === 'POST')) {
