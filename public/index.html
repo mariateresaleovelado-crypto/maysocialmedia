@@ -2239,8 +2239,9 @@ function initFlip(){if(pf)return;const fw=$('#flipw');
  if(window.St&&St.PageFlip)return start();
  const sc=document.createElement('script');sc.src='vendor/page-flip.browser.js';sc.onload=start;document.head.appendChild(sc)}
 function openV(){loadCatImgs();lastF=document.activeElement;vw.hidden=false;document.body.style.overflow='hidden';if(!pf){pages.scrollLeft=0;initFlip()}upd();(pf?vw:pages).focus()}
-function closeV(){vw.hidden=true;document.body.style.overflow='';lastF&&lastF.focus()}
+function closeV(){vw.hidden=true;document.body.style.overflow='';if(location.hash==='#catalogo')history.replaceState(null,'',location.pathname);lastF&&lastF.focus()}
 $$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openV()}));
+if(location.hash==='#catalogo')openV();
 $('#vclose').addEventListener('click',closeV);
 $('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo May Social Media',text:'Mira el catálogo de May Social Media, marketing y redes sociales para negocios',url:'https://maysocialmedia.es/cat/catalogo-may-social-media.pdf'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')closeV();if(pf){if(e.key=='ArrowRight')pf.flipNext('top');if(e.key=='ArrowLeft')pf.flipPrev('top');return}if(e.key=='ArrowRight'&&document.activeElement!==pages)go(cur+per());if(e.key=='ArrowLeft'&&document.activeElement!==pages)go(cur-per())});
