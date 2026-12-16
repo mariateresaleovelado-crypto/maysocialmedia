@@ -95,8 +95,8 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 .catbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn.pink{background:var(--pink);color:light-dark(#35102c,#fbe9f1);border-color:var(--pink)}.btn.ghl{background:transparent;color:#fbe9f1;border-color:#fbe9f1}
 .dlmsg{font-size:14px;color:#d9b8ca;min-height:1.4em;margin:12px 0 0}
 .viewer{position:fixed;inset:0;z-index:100;background:#1a0a15f2;backdrop-filter:blur(6px);color:#fbe9f1;display:flex;flex-direction:column;padding:14px 18px 18px;overflow:auto}.viewer[hidden]{display:none}
-.vtop{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1240px;width:100%;margin:0 auto}.vt{display:flex;align-items:center;gap:10px;font:400 20px Fraunces,serif}.vt img{background:#fff;border-radius:6px;padding:3px 6px;height:30px;width:auto}
-.vact{display:flex;gap:10px}.vb{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid #fbe9f1;background:transparent;color:#fbe9f1;font:600 15px Figtree;cursor:pointer}.vb.x{width:44px;padding:0;font-size:18px}.vb:hover{background:var(--pink);color:light-dark(#35102c,#fbe9f1);border-color:var(--pink)}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1240px;width:100%;margin:0 auto;flex-wrap:wrap}.vt{display:flex;align-items:center;gap:10px;font:400 20px Fraunces,serif;white-space:nowrap}.vt img{background:#fff;border-radius:6px;padding:3px 6px;height:30px;width:auto}
+.vact{display:flex;gap:8px;align-items:center;margin-left:auto}.vb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid #fbe9f1;background:transparent;color:#fbe9f1;font:600 15px Figtree;cursor:pointer;text-decoration:none;white-space:nowrap}.vb.x{width:44px;padding:0;font-size:18px;flex:none}.vb:hover{background:var(--pink);color:light-dark(#35102c,#fbe9f1);border-color:var(--pink)}
 @media(max-width:760px){.catband{grid-template-columns:minmax(0,1fr);gap:36px}.cover3d{max-width:220px}}
 #catalogo .lead{color:#d9b8ca}#catalogo .kick{color:var(--pink)}#catalogo h2 em{color:#ff9fc2}
 .cathead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
@@ -112,12 +112,13 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 .nav2 button.ar:disabled{opacity:.3;cursor:default}
 .cnt{min-width:150px;text-align:center;font:400 20px Fraunces,serif}.cnt small{display:block;font:500 13px Figtree;color:#d9b8ca}
 .bar2{height:3px;background:#4a1d3b;border-radius:3px;margin:18px auto 0;max-width:420px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--pink);width:0;transition:width .4s}
-.thumbs{display:flex;gap:10px;justify-content:center;margin-top:22px;overflow-x:auto;padding:4px}
-.thumbs button{flex:none;width:52px;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
-.thumbs button img{display:block;width:100%;border-radius:2px}
+.thumbs{display:flex;gap:8px;justify-content:safe center;margin-top:18px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:48px;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.thumbs button img{display:block;width:100%;aspect-ratio:1157/1638;object-fit:cover;border-radius:2px}
 .thumbs button[aria-current=true]{opacity:1;border-color:var(--pink)}
 .hint{font-size:13px;color:#d9b8ca;text-align:center;margin-top:10px}
-@media(max-width:760px){.pg{flex-basis:86%}.pages{gap:12px}.thumbs button{width:40px}.cnt{min-width:110px;font-size:17px}}
+@media(max-width:760px){.pg{flex-basis:100%}.pages{gap:12px}.thumbs{justify-content:flex-start}.thumbs button{width:38px}.cnt{min-width:110px;font-size:17px}}
+@media(max-width:560px){.viewer{padding:12px 12px 16px}.vt{font-size:17px;gap:8px}.vt img{height:24px}.vb{min-height:38px;padding:0 11px;font-size:13.5px}.vb.x{width:38px}}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:stretch;margin-top:32px}.tph{position:relative;min-height:300px;border:1.5px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--pink)}.tph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:9px}.tgrid .qin{padding:clamp(28px,3vw,44px)}.tgrid .opts button{min-height:60px;font-size:17px}@media(max-width:860px){.tph{aspect-ratio:4/3;min-height:0}}@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 .quiz{border:1.5px solid var(--ink);border-radius:10px;background:var(--card);overflow:hidden}
 .qbar{height:6px;background:var(--pk2)}.qbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
@@ -1573,7 +1574,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Catálogo de May Social Media" hidden>
-<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
+<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf?v=52" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
 <div class="book">
 <div class="flipw" id="flipw" hidden><div id="flip"></div></div><div class="pages" id="pages" tabindex="0" aria-label="Páginas del catálogo"></div>
 <div class="nav2"><button class="ar" id="prev" aria-label="Página anterior">←</button><div class="cnt" id="cnt" aria-live="polite"></div><button class="ar" id="next" aria-label="Página siguiente">→</button></div>
@@ -2208,10 +2209,10 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 
 
 /* catálogo */
-const CP=["Portada","Sobre mí","Servicios","Planes","Packs y oferta","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Contacto"];
+const CP=["Portada","Sobre mí y el equipo","Método VOICE","Planes Método VOICE","Planes de redes","Packs y oferta","12 áreas de servicios","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Carta: SEO y portavoz","Carta: representación, ventas y consultoría","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=51" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=51" alt="" decoding="async"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=52" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=52" alt="" decoding="async"></button>`).join('');
 function loadCatImgs(){document.querySelectorAll('#viewer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
@@ -2233,7 +2234,7 @@ const cro=new ResizeObserver(upd);cro.observe(pages);
 const vw=$('#viewer');let lastF;
 function initFlip(){if(pf)return;const fw=$('#flipw');
  const start=()=>{try{fw.hidden=false;pages.style.display='none';
-  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=51" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
+  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=52" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
   pf=new St.PageFlip($('#flip'),{width:560,height:793,size:'stretch',minWidth:240,maxWidth:1100,minHeight:340,maxHeight:1560,showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
   pf.loadFromHTML(fpgs);pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);setTimeout(upd,300)}catch(e){pf=null;fw.hidden=true;pages.style.display=''}};
  if(window.St&&St.PageFlip)return start();
@@ -2243,14 +2244,14 @@ function closeV(){vw.hidden=true;document.body.style.overflow='';if(location.has
 $$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openV()}));
 if(location.hash==='#catalogo')openV();
 $('#vclose').addEventListener('click',closeV);
-$('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo May Social Media',text:'Mira el catálogo de May Social Media, marketing y redes sociales para negocios',url:'https://maysocialmedia.es/cat/catalogo-may-social-media.pdf'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
+$('#vshare').addEventListener('click',async()=>{const d={title:'Catálogo May Social Media',text:'Mira el catálogo 2027 de May Social Media: marketing, redes sociales, representación y Método VOICE',url:'https://maysocialmedia.es/cat/catalogo-may-social-media.pdf'};try{if(navigator.share){await navigator.share(d);return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(d.text+': '+d.url),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')closeV();if(pf){if(e.key=='ArrowRight')pf.flipNext('top');if(e.key=='ArrowLeft')pf.flipPrev('top');return}if(e.key=='ArrowRight'&&document.activeElement!==pages)go(cur+per());if(e.key=='ArrowLeft'&&document.activeElement!==pages)go(cur-per())});
 (async()=>{let dlx=null;try{dlx=window.claude&&await window.claude.use('downloads')}catch(e){}
   if(!dlx)return;
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=51`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
+      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=52`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}
