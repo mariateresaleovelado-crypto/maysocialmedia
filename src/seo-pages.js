@@ -183,13 +183,14 @@ function renderLayout({ path, title, description, image = `${SITE_URL}/cat/p-1.j
 <main>${body}</main>
 <footer><div class="wrap fgrid">
   <a class="logo" href="/"><img src="/logo.png" alt="May Social Media" style="height:40px"></a>
-  <div class="flinks" aria-label="Enlaces SEO y páginas locales">
-    <a href="/redes-sociales-guadalajara">Redes sociales Guadalajara</a>
-    <a href="/redes-sociales-madrid">Redes sociales Madrid</a>
+  <div class="flinks" aria-label="Enlaces SEO y servicios en toda España">
+    <a href="/gestion-redes-sociales-espana">Redes sociales (toda España)</a>
+    <a href="/edicion-reels-empresas">Edición de reels</a>
     <a href="/blog">Blog</a>
+    <a href="/redes-sociales-guadalajara">Guadalajara</a>
+    <a href="/redes-sociales-madrid">Madrid</a>
     <a href="/servicios">Servicios y precios</a>
-    <a href="/planes">Planes mensuales</a>
-    <a href="/contacto">Contacto</a>
+    <a href="/planes">Planes</a>
   </div>
 </div></footer>
 <script>
@@ -623,6 +624,46 @@ const LOCAL_PAGES = {
       ['¿Puedo contratar solo la grabación y edición de reels en Madrid?', 'Sí. El servicio de grabación en tu negocio (media jornada) con 4 reels editados cuesta 120 € (sin IVA), y si prefieres enviarme tus propios vídeos, el pack de 4 reels editados cuesta 85 €.'],
       ['¿También gestionas campañas de anuncios en Instagram y Facebook?', 'Sí, está incluido en el Plan Marketing 360 (549 €/mes) o como servicio independiente (90 €/mes de gestión; la inversión publicitaria la pagas directamente a Meta).'],
       ['¿Cómo empezamos?', 'Hacemos una llamada gratis de 30 minutos para conocer tu negocio y en 48 horas recibes una propuesta clara con precio cerrado y sin permanencia.']
+    ]
+  }),
+  '/gestion-redes-sociales-espana': () => buildLocalPage({
+    slug: 'gestion-redes-sociales-espana',
+    city: 'toda España',
+    region: 'España',
+    areas: ['España', 'Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Guadalajara', 'Bilbao', 'Málaga', 'Zaragoza'],
+    title: 'Gestión de redes sociales para negocios en toda España · May Social Media',
+    description: 'Gestión profesional de redes sociales, community manager y marketing digital para negocios y pymes en toda España. Online y con desplazamiento presencial bajo presupuesto. Desde 149 €/mes sin permanencia.',
+    h1Html: 'Gestión de redes sociales para negocios en <em>toda España</em>',
+    intro: 'Llevo el marketing y las redes sociales de negocios, marcas y pymes de cualquier punto de España: estrategia, diseño, edición de reels, anuncios y trato directo conmigo. Online cada mes, y también puedo desplazarme a grabar a tu ciudad acordando presupuesto.',
+    localText: 'No importa en qué ciudad esté tu negocio: trabajamos con una metodología ágil 100 % online (llamada inicial, calendario mensual para tu aprobación, edición de tus vídeos e informe de métricas), y si necesitas una jornada de grabación presencial en tu local o evento, me desplazo a cualquier punto de España con presupuesto cerrado.',
+    photo: '/img/tab-estrategia.jpg?v=3',
+    photoAlt: 'May Social Media diseñando estrategias de redes sociales para negocios en toda España',
+    waMsg: 'Hola May, tengo un negocio y me gustaría información sobre gestión de redes sociales para toda España.',
+    faqs: [
+      ['¿Cómo funciona la gestión de redes sociales online en toda España?', 'Empezamos con una videollamada gratis de 30 minutos para conocer tu negocio. En 48 h te envío propuesta cerrada; cada mes preparo estrategia, diseños, textos y reels, los apruebas y los publico y mido resultados contigo.'],
+      ['¿Puedes desplazarte fuera de Madrid y Guadalajara para grabar?', 'Sí. Puedo desplazarme a cualquier punto de España para grabar contenido en tu local o cubrir un evento acordando el presupuesto de desplazamiento previamente.'],
+      ['¿Qué precios tienen los planes mensuales?', `Plan Esencial desde ${pEsencial.price} €/mes (1 red social), Plan Crecimiento ${pCrece.price} €/mes (2 redes con 4 reels editados) y Marketing 360 ${p360.price} €/mes (3 redes, 6 reels, newsletter y anuncios en Meta). Todos sin permanencia y precios sin IVA.`],
+      ['¿Trabajas con cualquier sector?', 'Sí: comercios, hostelería, clínicas, gimnasios, belleza, marcas personales, tiendas online y servicios profesionales en toda España.']
+    ]
+  }),
+  '/edicion-reels-empresas': () => buildLocalPage({
+    slug: 'edicion-reels-empresas',
+    city: 'toda España',
+    region: 'España',
+    areas: ['España'],
+    title: 'Edición y grabación de reels para empresas y marcas en España · May Social Media',
+    description: 'Servicio de edición de reels y vídeos cortos para Instagram y TikTok en toda España (desde 25 €/reel o pack de 4 por 85 €). También grabación presencial con desplazamiento.',
+    h1Html: 'Edición y grabación de <em>reels para empresas</em> en toda España',
+    intro: 'Convierto los clips de tu móvil o grabo directamente en tu negocio para crear reels con ritmo, subtítulos, música y portada que aumentan tu alcance en Instagram y TikTok.',
+    localText: 'El vídeo vertical es el formato que más clientes nuevos atrae hoy, pero editar quita horas que no tienes. Me envías tus clips desde cualquier punto de España por Drive o WhatsApp y recibes tus reels listos para publicar — o pactamos una jornada de grabación presencial en tu empresa en cualquier ciudad de España.',
+    photo: '/img/tab-video.jpg?v=3',
+    photoAlt: 'May Social Media editando y produciendo reels para empresas en España',
+    waMsg: 'Hola May, me interesa el servicio de edición o grabación de reels para mi negocio.',
+    faqs: [
+      ['¿Cuánto cuesta editar reels para mi empresa?', 'Un reel suelto editado con tu material cuesta 25 € (cortes, subtítulos, música y portada), y el pack de 4 reels al mes cuesta 85 €. Para vídeo largo (YouTube o web, hasta 15 min) son 60 €. Precios sin IVA.'],
+      ['¿Cómo te envío mis vídeos si estoy en otra ciudad de España?', 'Muy fácil: creamos una carpeta compartida en Google Drive (o por WhatsApp/WeTransfer) donde subes tus clips sin editar y yo te devuelvo los reels listos con guion de portada y copy sugerido.'],
+      ['¿También puedes venir a grabar a mi empresa?', 'Sí. En Guadalajara y Madrid media jornada de grabación + 4 reels editados cuesta 120 €, y puedo desplazarme a cualquier otra ciudad de España acordando un presupuesto cerrado.'],
+      ['¿Me ayudas con las ideas y qué grabar?', 'Sí, antes de grabar te doy indicaciones sencillas de qué planos hacer con tu móvil (luz, encuadre y frases clave) para que el resultado quede profesional sin perder tiempo.']
     ]
   })
 };

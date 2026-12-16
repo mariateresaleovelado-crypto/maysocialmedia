@@ -16,43 +16,43 @@ const PAGE_SEO = {
   '/': {
     page: 'inicio',
     name: 'Inicio',
-    title: 'May Social Media · Marketing y gestión de redes sociales en Guadalajara, Madrid y online',
-    description: 'May Social Media (May Social): marketing y gestión de redes sociales para negocios. Estrategia, contenido, vídeo y reels, diseño, newsletter y anuncios. Guadalajara, Madrid y online.',
+    title: 'May Social Media · Marketing y gestión de redes sociales para negocios en toda España',
+    description: 'May Social Media (May Social): marketing y gestión de redes sociales para negocios en toda España. Estrategia, contenido, vídeo y reels, diseño, newsletter y anuncios, online y presencial.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/servicios': {
     page: 'servicios',
     name: 'Servicios',
     title: 'Servicios de marketing y redes sociales con precios · May Social Media',
-    description: 'Estrategia, gestión de redes sociales, edición y grabación de reels, diseño gráfico, email marketing, publicidad en Meta y eventos con precios claros. Guadalajara, Madrid y online.',
+    description: 'Estrategia, gestión de redes sociales, edición y grabación de reels, diseño gráfico, email marketing, publicidad en Meta y eventos con precios claros para negocios en toda España.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/planes': {
     page: 'planes',
     name: 'Planes',
     title: 'Planes de gestión de redes sociales sin permanencia · May Social Media',
-    description: 'Planes mensuales de redes sociales y marketing desde 149 €/mes sin permanencia, packs de arranque y lanzamiento, y comparativa completa.',
+    description: 'Planes mensuales de redes sociales y marketing desde 149 €/mes sin permanencia para negocios en toda España, packs de arranque y lanzamiento, y comparativa completa.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/como-trabajo': {
     page: 'como-trabajo',
     name: 'Cómo trabajo',
     title: 'Cómo trabajo y preguntas frecuentes · May Social Media',
-    description: 'Así trabajamos juntos en 4 pasos: llamada gratis de 30 minutos, propuesta cerrada en 48 h, calendario aprobado por ti e informes mensuales.',
+    description: 'Así trabajamos juntos en 4 pasos en toda España: llamada gratis de 30 minutos, propuesta cerrada en 48 h, calendario aprobado por ti e informes mensuales.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/sobre-mi': {
     page: 'sobre-mi',
     name: 'Sobre mí',
     title: 'Sobre May · Marketing y Publicidad · May Social Media',
-    description: 'Conoce a May, Técnico Superior en Marketing y Publicidad detrás de May Social Media. Trato directo sin intermediarios en Guadalajara, Madrid y online.',
+    description: 'Conoce a May, Técnico Superior en Marketing y Publicidad detrás de May Social Media. Trato directo sin intermediarios para negocios de toda España, online y con desplazamientos.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/contacto': {
     page: 'contacto',
     name: 'Contacto',
     title: 'Contacto y llamada gratis de 30 minutos · May Social Media',
-    description: 'Cuéntame tu negocio por WhatsApp, email o formulario. Primera llamada de 30 minutos gratis y sin compromiso, propuesta en 48 horas.',
+    description: 'Cuéntame tu negocio desde cualquier punto de España por WhatsApp, email o formulario. Primera llamada de 30 minutos gratis y sin compromiso, propuesta en 48 horas.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/carrito': {
@@ -66,11 +66,11 @@ const PAGE_SEO = {
 
 const FAQS = [
   ['¿Hay permanencia?', 'No. Los planes son mensuales y puedes cancelarlos avisando con 15 días. Para ver resultados en redes recomiendo un mínimo de 3 meses.'],
-  ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarme tu material y yo lo edito, o puedo ir a grabar a tu negocio con el servicio de grabación en Guadalajara y Madrid.'],
+  ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarme tu material desde cualquier punto de España y yo lo edito, o puedo desplazarme a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto).'],
   ['¿La publicidad está incluida?', 'La gestión de las campañas sí, en el plan Marketing 360 o como servicio aparte. El dinero que inviertes en anuncios lo pagas tú directamente a Meta o Google.'],
   ['¿Tengo que aprobar lo que se publica?', 'Sí. Te envío el calendario y el contenido antes de publicarlo y no sale nada sin tu visto bueno.'],
   ['¿Puedo combinar un plan con servicios sueltos?', 'Claro. Añade a tu presupuesto lo que quieras y te hago un precio conjunto.'],
-  ['¿Trabajas solo en Guadalajara?', 'No. Grabo en Guadalajara y Madrid, pero la estrategia, la gestión y la edición las hago online para negocios de toda España.'],
+  ['¿Trabajas en toda España?', 'Sí. Ofrezco todos los servicios online para negocios de toda España, y además puedo desplazarme a grabar en persona en Guadalajara, Madrid o cualquier punto de España acordando presupuesto.'],
   ['¿Puedo contratar solo una parte?', 'Sí. Puedes contratar solo la edición de vídeo, solo los posts, solo la grabación o la gestión completa.'],
   ['¿Cuánto cuesta?', 'Tienes los precios arriba, y el precio final depende de tu negocio y de lo que necesites. Escríbeme y te preparo una propuesta sin compromiso.'],
   ['¿En cuánto tiempo se notan los resultados?', 'Depende del punto de partida, pero con constancia suele verse movimiento en las primeras semanas. Cada mes revisamos las métricas juntos.'],
@@ -138,7 +138,7 @@ function buildJsonLd(pathname, seo) {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo.png`,
       image: `${SITE_URL}/cat/p-1.jpg`,
-      description: 'Agencia de marketing y gestión de redes sociales para negocios. Estrategia, contenido, vídeo y reels, diseño gráfico, email marketing, publicidad en Meta y eventos en Guadalajara, Madrid y online.',
+      description: 'Agencia de marketing y gestión de redes sociales para negocios en toda España. Estrategia, contenido, vídeo y reels, diseño gráfico, email marketing, publicidad en Meta y eventos, online y con desplazamientos.',
       telephone: '+34636095622',
       email: 'hola@maysocialmedia.es',
       priceRange: '€€',
@@ -149,9 +149,9 @@ function buildJsonLd(pathname, seo) {
         addressCountry: 'ES'
       },
       areaServed: [
+        { '@type': 'Country', name: 'España' },
         { '@type': 'City', name: 'Guadalajara' },
-        { '@type': 'City', name: 'Madrid' },
-        { '@type': 'Country', name: 'España' }
+        { '@type': 'City', name: 'Madrid' }
       ],
       founder: {
         '@type': 'Person',
@@ -243,7 +243,7 @@ Hablas en nombre de May en primera persona del singular cuando describes su trab
 
 Datos clave:
 - May es Técnico Superior en Marketing y Publicidad y ha llevado las redes y el marketing de varias marcas. No nombres clientes concretos.
-- Trabaja online para toda España y graba en persona en Guadalajara y Madrid.
+- Ofrece todos sus servicios online para negocios de toda España. Graba en persona habitualmente en Guadalajara y Madrid, y también puede desplazarse a cualquier punto de España acordando presupuesto.
 - Primera llamada de 30 minutos gratis y sin compromiso. Propuesta con precio cerrado en 48 horas. Responde en menos de 24 horas.
 - Sin permanencia: los planes se cancelan avisando con 15 días. Para ver resultados en redes recomienda un mínimo de 3 meses.
 - Nada se publica sin la aprobación del cliente.
