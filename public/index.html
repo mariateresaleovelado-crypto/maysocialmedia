@@ -123,7 +123,7 @@ input[type=range]{accent-color:var(--acc);width:100%;height:30px}
 .qin{padding:28px}.qin h3{font-size:26px}
 .opts{display:grid;gap:10px;margin-top:18px}
 .opts button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:14px 16px;font:500 16px Figtree;cursor:pointer;min-height:52px;transition:border-color .2s,transform .2s}
-.opts button:hover{border-color:var(--acc);transform:translateX(4px)}
+@media(hover:hover) and (pointer:fine){.opts:not(.q-lock) button:hover{border-color:var(--acc);transform:translateX(4px)}}
 .res{background:var(--ink);color:var(--bg);border-radius:8px;padding:22px;margin-top:6px}.res h3{color:var(--pink);font-size:32px}
 @media(max-width:860px){#test .wrap{grid-template-columns:minmax(0,1fr)}}
 .sph{display:block;width:100%;height:auto;object-fit:cover;border:1.5px solid var(--ink);border-radius:10px}
@@ -391,13 +391,16 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .qsteps i{flex:1;min-width:16px;max-width:80px;height:1.5px;background:var(--line)}
 #test .qin h3{font-size:clamp(26px,2.2vw,34px);margin:0}
 #test .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-#test .opts button{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:150px;padding:20px;border:1.5px solid var(--ink);background:var(--card);border-radius:10px;font:500 17px/1.35 Figtree;position:relative;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
-#test .opts button:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink);background:var(--deep);color:#fff}
-#test .opts .ol{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pink);color:var(--acc);font:600 16px Fraunces,serif;border:1.5px solid var(--acc)}
-#test .opts button:hover .ol{background:var(--acc);color:#fff}
+#test .opts button{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:150px;padding:20px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;font:500 17px/1.35 Figtree;position:relative;transition:transform .2s,box-shadow .2s,background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+#test .opts button:active{transform:scale(.985)}
+#test .opts .ol{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pink);color:var(--acc);font:600 16px Fraunces,serif;border:1.5px solid var(--acc);flex:none}
 #test .opts em{position:absolute;right:18px;bottom:16px;font-style:normal;font-size:20px;opacity:0;transition:opacity .2s,transform .2s}
-#test .opts button:hover em{opacity:1;transform:translateX(4px)}
-@media(max-width:700px){#test .opts{grid-template-columns:minmax(0,1fr)}#test .opts button{min-height:0;flex-direction:row;align-items:center}}
+@media(hover:hover) and (pointer:fine){
+  #test .opts:not(.q-lock) button:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink);background:var(--deep);color:#fff}
+  #test .opts:not(.q-lock) button:hover .ol{background:var(--acc);color:#fff}
+  #test .opts:not(.q-lock) button:hover em{opacity:1;transform:translateX(4px)}
+}
+@media(max-width:700px){#test .opts{grid-template-columns:minmax(0,1fr)}#test .opts button{min-height:0;flex-direction:row;align-items:center}#test .opts em{position:static;margin-left:auto;opacity:.55}}
 #proceso .tdet{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(200px,30%);gap:28px;padding:0!important;overflow:hidden;border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
 .tdl{display:flex;flex-direction:column;gap:14px;padding:30px 32px}
 #proceso .tdet ul{flex-direction:column;gap:10px;margin:4px 0 0}
@@ -1009,7 +1012,94 @@ img{max-width:100%}
   section .tline button span{font-size:10.5px!important}
 }
 
-/* ===== Nuevo diseño interactivo y moderno para #servicios ===== */
+/* ===== Ajustes visuales: Portada equilibrada, Qgrid sin fotos, Banners integrados 3:4 y Nuevo #servicios ===== */
+
+/* Foto 3: Portada sin espacio muerto + bocadillo y botones más protagonistas */
+.hero{padding:clamp(42px,4.6vw,74px) 0!important}
+.hero .wrap{align-items:center}
+.msg1{max-width:640px!important;gap:16px!important;margin-top:30px!important}
+.mav img{width:82px!important;height:82px!important}
+.mav i{width:16px!important;height:16px!important}
+.mbub{padding:18px 22px 14px!important;font-size:clamp(16.5px,1.18vw,19.5px)!important;line-height:1.5!important;border-radius:22px 22px 22px 6px!important}
+.mtop b{font-size:16px!important}
+.mtop small{font-size:13px!important}
+.mtime{font-size:12px!important;margin-top:4px!important}
+.hero .cta{margin-top:28px!important;gap:16px!important}
+.hero .cta .btn{min-height:62px!important;padding:0 32px!important;font-size:clamp(17px,1.12vw,20px)!important;border-radius:12px!important}
+.hero .bcat svg{width:22px!important;height:22px!important}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14.5px;font-weight:600;color:var(--soft)}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta span::before{content:"✓";color:var(--acc);font-weight:800}
+@media(min-width:1400px){
+  .hero .toasts{margin:0!important;align-self:center!important}
+}
+@media(max-width:560px){
+  .mav img{width:62px!important;height:62px!important}
+  .mbub{padding:14px 16px 12px!important;font-size:15.5px!important}
+  .hero .cta .btn{min-height:54px!important;padding:0 22px!important;width:100%}
+}
+
+/* Foto 1: Qgrid editorial limpio sin fotos repetidas junto al vídeo */
+#resumen .qgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:18px!important}
+#resumen .qc{display:flex!important;flex-direction:column!important;min-height:0!important;aspect-ratio:auto!important;max-width:none!important;margin:0!important;background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;border-radius:20px!important;box-shadow:6px 6px 0 var(--pink)!important;overflow:hidden!important;transition:transform .2s,box-shadow .2s,border-color .2s!important}
+#resumen .qc .qtx{position:static!important;background:none!important;justify-content:flex-start!important;flex:1;padding:clamp(22px,2vw,30px)!important;display:flex!important;flex-direction:column!important;gap:10px}
+#resumen .qtop{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#resumen .qtop-l{display:flex;align-items:baseline;gap:10px}
+#resumen .qtop i{font:italic 600 clamp(24px,1.9vw,34px)/1 Fraunces,Georgia,serif!important;color:var(--acc)!important;opacity:1!important}
+#resumen .qtop small{font:700 12px/1 Figtree,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--soft)!important}
+#resumen .qic{width:42px;height:42px;border-radius:12px;background:var(--pk2);border:1.5px solid var(--line);color:var(--acc);display:grid;place-items:center;flex:none;transition:background .2s,color .2s,border-color .2s}
+#resumen .qic svg{width:20px;height:20px}
+#resumen .qc h3{margin:6px 0 2px!important;color:var(--ink)!important;font-family:Fraunces,Georgia,serif!important;font-size:clamp(21px,1.65vw,30px)!important;line-height:1.12!important}
+#resumen .qc p{margin:0 0 12px!important;color:var(--soft)!important;opacity:1!important;font-size:clamp(15px,.98vw,17.5px)!important;line-height:1.5!important}
+#resumen .qgo{margin-top:auto!important;padding-top:14px;border-top:1px dashed var(--line);display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px}
+#resumen .qgo b{color:var(--ink)!important;font-size:15.5px!important;font-weight:700}
+#resumen .qgo>span{width:40px!important;height:40px!important;border-radius:50%!important;background:var(--pk2)!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important;transition:background .2s,color .2s,transform .2s}
+@media(hover:hover) and (pointer:fine){
+  #resumen .qc:hover{transform:translate(-3px,-3px)!important;box-shadow:9px 9px 0 var(--acc)!important;border-color:var(--acc)!important}
+  #resumen .qc:hover .qic{background:var(--acc);border-color:var(--acc);color:#fff}
+  #resumen .qc:hover .qgo>span{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;transform:translateX(3px)}
+}
+@media(max-width:680px){
+  #resumen .qgrid{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}
+}
+
+/* Foto 4: Ancho completo en Test, Planes y Cómo trabajo + Banners editoriales integrados (foto 3:4 sin recortar) */
+#test .wrap{display:block!important}
+#test .tleft{max-width:none!important}
+#planes .split,#proceso .split{display:block!important}
+.ed-ban{margin-top:34px;display:grid;grid-template-columns:clamp(210px,21vw,276px) minmax(0,1fr);background:var(--card);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink);align-items:stretch}
+.ed-ban.ed-rev{grid-template-columns:minmax(0,1fr) clamp(240px,24vw,330px);margin-top:0}
+.ed-ban.ed-dark{background:linear-gradient(140deg,var(--deep),light-dark(#521742,#2e1125));color:#fbe9f1;box-shadow:8px 8px 0 var(--acc)}
+.ed-ban.ed-dark h3,.ed-ban.ed-dark b,.ed-ban.ed-dark .ed-k{color:#fff!important}
+.ed-ban.ed-dark p,.ed-ban.ed-dark li{color:#ecd0de!important}
+.ed-ban.ed-dark .btn{background:var(--pink)!important;color:#35102c!important;border-color:var(--pink)!important}
+.ed-media{background:var(--pk2);display:flex;align-items:center;justify-content:center;border-right:1.5px solid var(--line)}
+.ed-ban.ed-rev .ed-media{border-right:0;border-left:1.5px solid var(--line)}
+.ed-ban.ed-dark .ed-media{border-color:rgba(255,255,255,.15);background:rgba(0,0,0,.15)}
+.ed-media img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.ed-body{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.ed-k{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 Figtree,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.ed-k::before{content:"";width:20px;height:2px;background:currentColor}
+.ed-body h3{margin:0!important;font-family:Fraunces,Georgia,serif!important;font-size:clamp(24px,2.2vw,36px)!important;line-height:1.1!important}
+.ed-body p{margin:0!important;color:var(--soft);max-width:58ch}
+.ed-pts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:2px 0 4px;padding:0;list-style:none}
+.ed-pts li{display:inline-flex;align-items:center;gap:7px;font-size:15px!important;font-weight:600;color:var(--ink)}
+.ed-pts li::before{content:"✓";color:var(--acc);font-weight:800}
+.ed-ban.ed-dark .ed-pts li::before{color:#ff9fc2}
+.ed-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.ed-port{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
+.ed-port img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:var(--pk2)}
+.ed-port-q{padding:20px 22px;border-top:1.5px solid var(--line);background:linear-gradient(180deg,var(--pk2),var(--card))}
+.ed-port-q p{margin:0 0 8px!important;font-family:Fraunces,Georgia,serif!important;font-style:italic;font-size:clamp(18px,1.25vw,22px)!important;line-height:1.35!important;color:var(--ink)!important}
+.ed-port-q small{display:block;color:var(--acc)!important;font-weight:700;font-size:13px!important}
+@media(max-width:860px){
+  .ed-ban,.ed-ban.ed-rev{grid-template-columns:minmax(0,1fr)!important}
+  .ed-media{border-right:0!important;border-left:0!important;border-bottom:1.5px solid var(--line)}
+  .ed-ban.ed-rev .ed-media{order:-1}
+  .ed-media img{max-width:340px;margin:0 auto}
+}
+
+/* Foto 5: Nuevo diseño de #servicios — Cabecera visual integrada (foto 3:4 entera) + filas limpias de precios */
 #servicios{background:var(--pk2);scroll-margin-top:76px}
 .sv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .sv-quiz{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);text-decoration:none;box-shadow:5px 5px 0 var(--pink);transition:transform .2s,box-shadow .2s}
@@ -1019,73 +1109,78 @@ img{max-width:100%}
 .sv-quiz small{display:block;color:var(--soft);font-size:12.5px!important;line-height:1.2}
 .sv-quiz b{display:block;color:var(--ink);font-size:15px!important;font-weight:700;margin-top:2px}
 
-.sv-nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 24px}
-.sv-nav button{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Figtree,sans-serif!important;cursor:pointer;white-space:nowrap;transition:transform .18s,background .18s,border-color .18s,color .18s,box-shadow .18s}
-.sv-nav button svg{width:17px;height:17px;color:var(--acc);flex:none;transition:color .18s}
+.sv-nav{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 22px}
+.sv-nav button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Figtree,sans-serif!important;cursor:pointer;white-space:nowrap;transition:transform .18s,background .18s,border-color .18s,color .18s,box-shadow .18s}
+.sv-nav button svg{width:18px;height:18px;color:var(--acc);flex:none;transition:color .18s}
 .sv-nav button:hover{border-color:var(--ink);transform:translateY(-2px)}
 .sv-nav button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:4px 4px 0 var(--acc);transform:translateY(-2px)}
 .sv-nav button[aria-selected=true] svg{color:#ff9fc2}
 .sv-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;font:700 11.5px Figtree,sans-serif!important;line-height:1}
 .sv-badge[hidden]{display:none}
 
-.sv-stage{display:grid;grid-template-columns:clamp(290px,30vw,390px) minmax(0,1fr);gap:clamp(22px,2.8vw,40px);align-items:start}
-.sv-look{position:sticky;top:86px;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 var(--acc);animation:svIn .32s cubic-bezier(.2,.8,.2,1) both}
-.sv-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:var(--pk2)}
-.sv-cap{padding:18px 20px 20px;border-top:1.5px solid var(--line)}
-.sv-cap-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.sv-idx{font:700 12px Figtree,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-.sv-arrows{display:inline-flex;gap:6px}
-.sv-arrows button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif!important;display:grid;place-items:center;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
-.sv-arrows button:hover{background:var(--deep);border-color:var(--deep);color:#fff}
-.sv-cap h3{margin:0 0 4px;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,1.7vw,28px)!important;line-height:1.1;color:var(--ink)}
-.sv-cap p{margin:0;color:var(--soft);font-size:15px!important;line-height:1.45}
+.sv-shell{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink);animation:svIn .28s cubic-bezier(.2,.8,.2,1) both}
+.sv-banner{display:grid;grid-template-columns:clamp(185px,18vw,250px) minmax(0,1fr);background:linear-gradient(135deg,var(--pk2) 0%,var(--card) 72%);border-bottom:1.5px solid var(--ink);align-items:stretch}
+.sv-bmedia{background:var(--pink);border-right:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.sv-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.sv-binfo{padding:clamp(22px,2.8vw,38px);display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.sv-btop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sv-idx{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font:700 12px/1 Figtree,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.sv-arrows{display:inline-flex;gap:8px}
+.sv-arrows button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 16px Figtree,sans-serif!important;display:grid;place-items:center;cursor:pointer;transition:background .16s,color .16s,transform .16s}
+.sv-arrows button:hover{background:var(--deep);color:#fff;transform:translateY(-1px)}
+.sv-binfo h3{margin:4px 0 0!important;font-family:Fraunces,Georgia,serif!important;font-size:clamp(28px,2.6vw,44px)!important;line-height:1.06!important;color:var(--ink)!important}
+.sv-binfo p{margin:0!important;color:var(--soft)!important;font-size:clamp(16px,1.15vw,19.5px)!important;max-width:52ch}
+.sv-btip{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font:600 13.5px/1.3 Figtree,sans-serif!important;color:var(--acc)}
 
-.sv-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.sv-card{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;animation:svIn .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 45ms)}
-.sv-card:hover{transform:translate(-3px,-3px);border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
-.sv-card.pk{border-color:var(--acc);box-shadow:6px 6px 0 var(--acc);background:color-mix(in srgb,var(--card) 92%,var(--pink))}
-.sv-card:last-child:nth-child(odd){grid-column:1/-1}
-.sv-ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.sv-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:var(--pk2);border:1px solid var(--line);color:var(--soft);font:600 12px Figtree,sans-serif!important;white-space:nowrap}
-.sv-card.pk .sv-tag{background:var(--acc);border-color:var(--acc);color:#fff}
-.sv-price{font:600 clamp(26px,2vw,34px)/1 Fraunces,Georgia,serif!important;color:var(--ink);white-space:nowrap;text-align:right}
-.sv-price small{font:500 13px Figtree,sans-serif!important;color:var(--soft);margin-left:2px}
-.sv-name{margin:2px 0 0;font:600 clamp(18px,1.25vw,21px)/1.25 Figtree,sans-serif!important;color:var(--ink)}
-.sv-desc{margin:0;color:var(--soft);font-size:15px!important;line-height:1.5;flex:1}
-.sv-cfoot{margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sv-add{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14.5px Figtree,sans-serif!important;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
-.sv-card:hover .sv-add:not(.on){background:var(--ink);color:var(--bg)}
+.sv-list{display:grid}
+.sv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:20px clamp(18px,2.8vw,34px);border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:background .16s}
+.sv-row:last-child{border-bottom:0}
+.sv-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc);opacity:0;transition:opacity .16s}
+@media(hover:hover) and (pointer:fine){
+  .sv-row:hover{background:color-mix(in srgb,var(--pk2) 55%,var(--card))}
+}
+.sv-row.pk{background:var(--pk2)}
+.sv-row.pk::before{opacity:1}
+.sv-info{min-width:0;display:grid;gap:5px}
+.sv-ntop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.sv-name{margin:0!important;font:600 clamp(17.5px,1.2vw,21px)/1.25 Figtree,sans-serif!important;color:var(--ink)!important}
+.sv-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;background:var(--pk2);border:1px solid var(--line);color:var(--soft);font:600 12px/1.2 Figtree,sans-serif!important;white-space:nowrap}
+.sv-row.pk .sv-tag{background:var(--acc);border-color:var(--acc);color:#fff}
+.sv-desc{margin:0!important;color:var(--soft)!important;font-size:clamp(14.5px,.96vw,16.5px)!important;line-height:1.48!important;max-width:70ch}
+.sv-act{display:flex;align-items:center;gap:18px;flex:none}
+.sv-price{font:600 clamp(24px,1.85vw,32px)/1 Fraunces,Georgia,serif!important;color:var(--ink)!important;white-space:nowrap;text-align:right}
+.sv-price small{font:500 13px Figtree,sans-serif!important;color:var(--soft)!important;margin-left:2px}
+.sv-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:128px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 14px Figtree,sans-serif!important;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,border-color .16s,transform .16s}
+@media(hover:hover) and (pointer:fine){
+  .sv-row:hover .sv-add:not(.on){background:var(--ink);color:var(--bg)}
+}
 .sv-add.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
 
-.sv-dock{margin-top:26px;padding:18px 22px;border-radius:16px;border:1.5px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--pink);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sv-dock{margin-top:20px;padding:18px 24px;border-radius:18px;border:1.5px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--pink);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sv-dock .tfa{display:flex;align-items:center;gap:14px}
 .sv-dock .tfa small{display:block;color:var(--soft);font-size:12.5px!important;line-height:1.2;margin-bottom:2px}
 .sv-dock .tfa b{display:block;color:var(--ink);font-size:16px!important;line-height:1.3}
 .sv-dock .tfb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sv-dock .btn{min-height:46px;font-size:15px!important}
 
-@keyframes svIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes svIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-@media(max-width:980px){
-  .sv-stage{grid-template-columns:minmax(0,1fr);gap:20px}
-  .sv-look{position:static;display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center}
-  .sv-cap{border-top:0;border-left:1.5px solid var(--line);height:100%;display:flex;flex-direction:column;justify-content:center}
-}
-@media(max-width:720px){
+@media(max-width:760px){
   .sv-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 8px;margin:20px -4px 16px;scroll-snap-type:x proximity}
   .sv-nav::-webkit-scrollbar{display:none}
   .sv-nav button{flex:none;scroll-snap-align:start;padding:10px 14px;font-size:13.5px!important}
-  .sv-look{grid-template-columns:minmax(0,1fr);max-width:420px;width:100%;margin:0 auto;box-shadow:5px 5px 0 var(--acc)}
-  .sv-cap{border-left:0;border-top:1.5px solid var(--line);padding:16px}
-  .sv-cards{grid-template-columns:minmax(0,1fr);gap:12px}
-  .sv-card:last-child:nth-child(odd){grid-column:auto}
-  .sv-card{padding:18px}
+  .sv-banner{grid-template-columns:minmax(0,1fr)}
+  .sv-bmedia{border-right:0;border-bottom:1.5px solid var(--ink);padding:0}
+  .sv-photo{max-width:300px;margin:0 auto}
+  .sv-binfo{padding:20px 18px}
+  .sv-row{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
+  .sv-act{justify-content:space-between;padding-top:10px;border-top:1px dashed var(--line)}
   .sv-dock{padding:16px}
 }
 @media(max-width:400px){
   .sv-quiz{width:100%;justify-content:flex-start}
-  .sv-card{padding:16px 14px}
-  .sv-price{font-size:24px!important}
+  .sv-price{font-size:23px!important}
+  .sv-add{min-width:112px;padding:0 13px;font-size:13.5px!important}
   .sv-dock .btn{width:100%}
 }
 </style>
@@ -1103,7 +1198,7 @@ img{max-width:100%}
 <div class="kick">Marketing y redes sociales</div>
 <h1>Haz que tu negocio <em>se vea</em> y se elija</h1>
 <p class="lead">Estrategia, contenido, vídeo, diseño, email, anuncios y eventos. Yo pienso el plan, lo creo y lo publico; tú ves cómo crece.</p>
-<a class="msg1" href="https://wa.me/34636095622?text=Hola%20May%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo" target="_blank" rel="noopener"><span class="mav"><img src="img/avatar.jpg" alt="" width="400" height="400"><i></i></span><span class="mbub"><span class="mtop"><b>May</b><small>en línea</small></span>¡Hola! Soy May. Aquí te atiendo yo, sin intermediarios. ¿Me cuentas tu negocio? 👋<span class="mtime">ahora ✓✓</span></span></a><div class="cta"><a class="btn" href="#test">Descubre tu plan →</a><a class="btn bcat" href="#catalogo" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Ver el catálogo</a></div>
+<a class="msg1" href="https://wa.me/34636095622?text=Hola%20May%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo" target="_blank" rel="noopener"><span class="mav"><img src="img/avatar.jpg" alt="" width="400" height="400"><i></i></span><span class="mbub"><span class="mtop"><b>May</b><small>en línea</small></span>¡Hola! Soy May. Aquí te atiendo yo, sin intermediarios. ¿Me cuentas tu negocio? 👋<span class="mtime">ahora ✓✓</span></span></a><div class="cta"><a class="btn" href="#test">Descubre tu plan →</a><a class="btn bcat" href="#catalogo" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Ver el catálogo</a></div><div class="hero-meta"><span>Llamada gratis de 30 min</span><span>Sin permanencia</span><span>Toda España</span></div>
 </div>
 <div class="toasts" aria-label="Por qué trabajar conmigo"><a class="toast" href="https://wa.me/34636095622?text=Hola%20May%2C%20me%20gustar%C3%ADa%20reservar%20la%20llamada%20gratis%20de%2030%20minutos%20para%20hablar%20de%20mi%20negocio." target="_blank" rel="noopener"><span class="tic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="ttx"><span class="tth"><b>Llamada gratis</b><small>ahora</small></span>30 minutos, sin compromiso</span></a><a class="toast" href="https://wa.me/34636095622?text=Hola%20May%2C%20me%20gustar%C3%ADa%20que%20me%20prepararas%20una%20propuesta%20para%20mi%20negocio." target="_blank" rel="noopener"><span class="tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ttx"><span class="tth"><b>Propuesta en 48 h</b><small>ahora</small></span>Con precio cerrado</span></a><a class="toast" href="https://wa.me/34636095622?text=Hola%20May%2C%20me%20interesa%20trabajar%20contigo%20sin%20permanencia.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener"><span class="tic"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></span><span class="ttx"><span class="tth"><b>Sin permanencia</b><small>ahora</small></span>Te quedas porque funciona</span></a><a class="toast tpromo" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener"><span class="tic">%</span><span class="ttx"><span class="tth"><b>-20 % por Navidad</b><small>ahora</small></span>1.er mes · <span class="plz">5 plazas</span> · Lo quiero →</span></a></div>
 <div class="simw"><div class="sim" id="simulador">
@@ -1127,13 +1222,18 @@ img{max-width:100%}
 <div class="thumbs" id="thumbs"></div>
 </div></div>
 
-<section id="test" data-page="inicio"><div class="wrap"><div class="tleft"><div class="rv"><div class="kick">Test de 30 segundos</div><h2>¿Qué plan necesita <em>tu negocio</em>?</h2><p class="lead">Responde tres preguntas y te digo por dónde empezaría yo.</p></div><div class="quiz rv"><div class="qbar"><i id="qb"></i></div><div class="qin" id="quiz"></div></div></div><img class="sph tph" src="img/plan-redes.jpg?v=2" alt="May planificando un calendario de redes sociales" width="1200" height="1600" decoding="async">
+<section id="test" data-page="inicio"><div class="wrap"><div class="tleft"><div class="rv"><div class="kick">Test de 30 segundos</div><h2>¿Qué plan necesita <em>tu negocio</em>?</h2><p class="lead">Responde tres preguntas y te digo por dónde empezaría yo.</p></div><div class="quiz rv"><div class="qbar"><i id="qb"></i></div><div class="qin" id="quiz"></div></div></div>
 </div></section>
 
 <section id="resumen" data-page="inicio"><div class="wrap">
 <div class="st-head"><div class="kick">Así trabajo contigo</div><h2>De tu primer mensaje <em>a ver resultados</em></h2><p class="lead">Siete pasos, explicados en 42 segundos.</p></div>
 <div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo-web.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback autoplay preload="auto" aria-label="Vídeo animado: cómo trabajo, desde tu primer mensaje hasta ver resultados"></video><button type="button" class="vplay" id="vplay" aria-label="Reproducir o pausar el vídeo"><span></span></button></div>
-<div class="qgrid"><a class="qc" href="#servicios"><img src="img/plan-redes.jpg?v=2" alt="" decoding="async" style="object-position:50% 22%"><span class="qtx"><span class="qtop"><i>01</i><small>Servicios</small></span><h3>Qué hago y cuánto cuesta</h3><p>Estrategia, redes, vídeo, diseño, email, publicidad y eventos, con precios claros.</p><span class="qgo"><b>Ver servicios</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><a class="qc" href="#planes"><img src="img/escritorio.jpg?v=2" alt="" decoding="async" style="object-position:50% 40%"><span class="qtx"><span class="qtop"><i>02</i><small>Planes</small></span><h3>Planes mensuales sin permanencia</h3><p>Desde 149 € al mes, packs de pago único y oferta de Navidad.</p><span class="qgo"><b>Ver planes</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><a class="qc" href="#como-trabajo"><img src="img/estrategia.jpg?v=2" alt="" decoding="async" style="object-position:38% 25%"><span class="qtx"><span class="qtop"><i>03</i><small>Cómo trabajo</small></span><h3>De la llamada al informe</h3><p>Los cuatro pasos para empezar y las dudas más frecuentes.</p><span class="qgo"><b>Ver el proceso</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><a class="qc" href="#sobre-mi"><img src="img/retrato.jpg" alt="" decoding="async" style="object-position:50% 12%"><span class="qtx"><span class="qtop"><i>04</i><small>Sobre mí</small></span><h3>Quién está detrás</h3><p>Trato directo, sin intermediarios, para negocios de toda España (online y presencial).</p><span class="qgo"><b>Conóceme</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a></div></div></div></section>
+<div class="qgrid">
+  <a class="qc" href="#servicios"><span class="qtx"><span class="qtop"><span class="qtop-l"><i>01</i><small>Servicios</small></span><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg></span></span><h3>Qué hago y cuánto cuesta</h3><p>Estrategia, redes, vídeo, diseño, email, publicidad y eventos, con precios claros.</p><span class="qgo"><b>Ver servicios</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a>
+  <a class="qc" href="#planes"><span class="qtx"><span class="qtop"><span class="qtop-l"><i>02</i><small>Planes</small></span><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></span><h3>Planes mensuales sin permanencia</h3><p>Desde 149 € al mes, packs de pago único y oferta de Navidad.</p><span class="qgo"><b>Ver planes</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a>
+  <a class="qc" href="#como-trabajo"><span class="qtx"><span class="qtop"><span class="qtop-l"><i>03</i><small>Cómo trabajo</small></span><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15l3.5-4 3 3L18 8"/><path d="M15 8h3v3"/></svg></span></span><h3>De la llamada al informe</h3><p>Los cuatro pasos para empezar y las dudas más frecuentes.</p><span class="qgo"><b>Ver el proceso</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a>
+  <a class="qc" href="#sobre-mi"><span class="qtx"><span class="qtop"><span class="qtop-l"><i>04</i><small>Sobre mí</small></span><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span></span><h3>Quién está detrás</h3><p>Trato directo, sin intermediarios, para negocios de toda España (online y presencial).</p><span class="qgo"><b>Conóceme</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a>
+</div></div></div></section>
 <section class="nextp" data-page="inicio"><div class="wrap"><div class="ctx"><h3>¿Quieres ver qué puedo hacer por tu negocio?</h3><p>Estrategia, redes, vídeo, diseño y más, con precios claros.</p><a class="ctab" href="#servicios">Descubre mis servicios <b>→</b></a></div></div></section>
 <section id="servicios" data-page="servicios"><div class="wrap">
 <div class="sv-head">
@@ -1152,12 +1252,16 @@ img{max-width:100%}
 <div class="sv-dock" id="tfoot"></div>
 </div></section>
 
-<section id="en-tu-negocio" data-page="servicios"><div class="wrap"><div class="split rv">
-<div class="main"><div class="kick">Voy a tu negocio</div><h2>Contenido real, <em>grabado donde pasa</em></h2><p class="lead">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p>
-<div class="sess grow"><div><b>01</b><h4>Voy a tu local</h4><p>Preparamos juntos qué contar y a quién.</p></div><div><b>02</b><h4>Grabo cómo trabajas</h4><p>Tu equipo, tu producto y tus clientes, sin poses.</p></div><div><b>03</b><h4>Edito y publico</h4><p>Reels y fotos listos para tus redes.</p></div></div><div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Dónde trabajo:</b> ofrezco todos los servicios online en toda España. Grabo en Guadalajara y Madrid, y también me desplazo a cualquier punto de España acordando presupuesto.</span></div>
-</div>
-<div class="aside"><img src="img/edicion-video.jpg?v=2" alt="May editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy">
-</div>
+<section id="en-tu-negocio" data-page="servicios"><div class="wrap">
+<div class="ed-ban ed-rev rv">
+  <div class="ed-body">
+    <div class="kick" style="margin-bottom:0">Voy a tu negocio</div>
+    <h2 style="margin:0">Contenido real, <em>grabado donde pasa</em></h2>
+    <p class="lead" style="margin:0">Me acerco a tu local, grabo cómo trabajas y lo convierto en reels y publicaciones que enseñan lo que te hace distinto.</p>
+    <div class="sess" style="margin-top:8px"><div><b>01</b><h4>Voy a tu local</h4><p>Preparamos juntos qué contar y a quién.</p></div><div><b>02</b><h4>Grabo cómo trabajas</h4><p>Tu equipo, tu producto y tus clientes, sin poses.</p></div><div><b>03</b><h4>Edito y publico</h4><p>Reels y fotos listos para tus redes.</p></div></div>
+    <div class="where" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Dónde trabajo:</b> ofrezco todos los servicios online en toda España. Grabo en Guadalajara y Madrid, y también me desplazo a cualquier punto de España acordando presupuesto.</span></div>
+  </div>
+  <div class="ed-media"><img src="img/edicion-video.jpg?v=2" alt="May editando vídeo con micrófono y aro de luz" width="1200" height="1600" loading="lazy"></div>
 </div>
 <details class="galx rv"><summary><span>Ver fotos de mi trabajo</span><small>7 fotos</small></summary><div class="gal">
 <figure><img src="img/grabando.jpg" alt="May grabando a una chica con un estabilizador" width="1200" height="1600" loading="lazy"><figcaption>Marcas y creadores<small>Reels grabados en la calle</small></figcaption></figure>
@@ -1170,14 +1274,22 @@ img{max-width:100%}
 </div></details>
 </div></section>
 <section class="nextp" data-page="servicios"><div class="wrap"><div class="ctx"><h3>¿Prefieres tenerlo todo resuelto cada mes?</h3><p>Planes sin permanencia desde 149 € al mes.</p><a class="ctab" href="#planes">Ver los planes <b>→</b></a></div></div></section>
-<section id="planes" data-page="planes"><div class="wrap"><div class="split rv">
-<div class="main"><div class="kick">Planes mensuales</div><h2>Constancia cada mes, <em>sin permanencia</em></h2><p class="lead">Elige un plan y olvídate de pensar qué publicar. Puedes cambiarlo o dejarlo cuando quieras.</p>
-<div class="pgrid grow" id="plans"></div></div>
-<div class="aside"><img src="img/escritorio.jpg?v=2" alt="May trabajando en su escritorio" width="1200" height="1600" loading="lazy">
-<div class="acard acall"><span class="acic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><path d="M12 17h.01"/></svg></span><small>¿No sabes cuál elegir?</small><b class="actt">Descubre tu plan en 30 segundos</b><ul class="acl"><li>Solo 3 preguntas</li><li>Te digo por dónde empezaría</li></ul><a class="btn" href="#test">Hacer el test →</a></div></div>
+<section id="planes" data-page="planes"><div class="wrap"><div class="rv">
+<div class="kick">Planes mensuales</div><h2>Constancia cada mes, <em>sin permanencia</em></h2><p class="lead">Elige un plan y olvídate de pensar qué publicar. Puedes cambiarlo o dejarlo cuando quieras.</p>
+<div class="pgrid" id="plans"></div>
 </div>
 <button class="cmpb" id="cmpb" aria-expanded="false">Comparar planes punto por punto ↓</button>
 <div class="cmp scroll" id="cmp"></div>
+<div class="ed-ban rv">
+  <div class="ed-media"><img src="img/escritorio.jpg?v=2" alt="May trabajando en su escritorio" width="1200" height="1600" loading="lazy"></div>
+  <div class="ed-body">
+    <span class="ed-k">¿No sabes cuál elegir?</span>
+    <h3>Descubre tu plan ideal en <em>30 segundos</em></h3>
+    <p>Responde tres preguntas rápidas sobre tu negocio y te digo exactamente por dónde empezaría yo — sin compromiso.</p>
+    <ul class="ed-pts"><li>Solo 3 preguntas</li><li>Recomendación al instante</li><li>Sin permanencia</li></ul>
+    <div class="ed-act"><a class="btn" href="#test">Hacer el test →</a><a class="btn gh" href="https://wa.me/34636095622?text=Hola%20May%2C%20estoy%20viendo%20los%20planes%20y%20me%20gustar%C3%ADa%20saber%20cu%C3%A1l%20encaja%20mejor%20con%20mi%20negocio." target="_blank" rel="noopener">Preguntarme por WhatsApp</a></div>
+  </div>
+</div>
 <h3 style="margin-top:56px;font-size:34px">Packs de pago único</h3>
 <div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx"><div class="ofl"><span class="ofp">Oferta de Navidad 🎄</span><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>Para los 5 primeros negocios que se animen a impulsar su marca.</p><span class="ofd" aria-label="5 plazas"><i></i><i></i><i></i><i></i><i></i><em class="plz">5 plazas</em></span><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">La quiero →</a></div><img src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"></div></div>
 
@@ -1185,12 +1297,20 @@ img{max-width:100%}
 </div></section>
 
 <section class="nextp" data-page="planes"><div class="wrap"><div class="ctx"><h3>¿Y cómo empezamos?</h3><p>Cuatro pasos, de la primera llamada al primer informe.</p><a class="ctab" href="#como-trabajo">Así trabajo <b>→</b></a></div></div></section>
-<section id="proceso" data-page="como-trabajo"><div class="wrap split">
-<div class="main"><div class="kick">Cómo trabajo</div><h2>De la primera llamada <em>al primer informe</em></h2><p class="lead">Pulsa cada paso para ver qué pasa en él.</p>
+<section id="proceso" data-page="como-trabajo"><div class="wrap">
+<div class="kick">Cómo trabajo</div><h2>De la primera llamada <em>al primer informe</em></h2><p class="lead">Pulsa cada paso para ver qué pasa en él.</p>
 <div class="tline" id="tline"><i class="fill" id="tfill"></i><span class="tmore">y seguimos creciendo</span></div>
-<div class="tdet grow" id="tdet" aria-live="polite"></div></div>
-<div class="aside"><img src="img/estrategia.jpg?v=2" alt="May explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy">
-<div class="acard acall"><span class="acic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><small>Primer paso</small><b class="actt">Llamada gratis de 30 min</b><ul class="acl"><li>Sin compromiso</li><li>Te respondo en menos de 24 h</li></ul><a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20me%20gustar%C3%ADa%20reservar%20la%20llamada%20gratis%20de%2030%20minutos%20para%20hablar%20de%20mi%20negocio." target="_blank" rel="noopener">Reservar llamada →</a></div></div>
+<div class="tdet" id="tdet" aria-live="polite"></div>
+<div class="ed-ban ed-dark rv">
+  <div class="ed-media"><img src="img/estrategia.jpg?v=2" alt="May explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy"></div>
+  <div class="ed-body">
+    <span class="ed-k">Primer paso</span>
+    <h3>Llamada gratis de <em>30 minutos</em></h3>
+    <p>Nos conocemos, reviso tus redes contigo y en menos de 48 horas te paso una propuesta clara con precio cerrado y sin compromiso.</p>
+    <ul class="ed-pts"><li>Sin compromiso</li><li>Respuesta en menos de 24 h</li><li>Para negocios de toda España</li></ul>
+    <div class="ed-act"><a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20me%20gustar%C3%ADa%20reservar%20la%20llamada%20gratis%20de%2030%20minutos%20para%20hablar%20de%20mi%20negocio." target="_blank" rel="noopener">Reservar llamada gratis →</a></div>
+  </div>
+</div>
 </div></section>
 
 
@@ -1212,7 +1332,7 @@ img{max-width:100%}
 </div></section>
 <section class="nextp" data-page="como-trabajo"><div class="wrap"><div class="ctx"><h3>¿Quién va a llevar tu marketing?</h3><p>Trato directo conmigo, sin intermediarios.</p><a class="ctab" href="#sobre-mi">Conóceme <b>→</b></a></div></div></section>
 <section id="sobre-mi" data-page="sobre-mi"><div class="wrap split rev rv">
-<div class="aside"><img src="img/retrato.jpg" alt="May, de May Social Media" width="1200" height="1600" loading="lazy"><div class="acard quote"><p>“Trabajo con pocos negocios a la vez para dedicar a cada uno el tiempo que necesita.”</p><small>May · Fundadora de May Social Media</small></div></div>
+<div class="aside"><div class="ed-port"><img src="img/retrato.jpg" alt="May, de May Social Media" width="1200" height="1600" loading="lazy"><div class="ed-port-q"><p>“Trabajo con pocos negocios a la vez para dedicar a cada uno el tiempo que necesita.”</p><small>May · Fundadora de May Social Media</small></div></div></div>
 <div class="main"><div class="kick">Sobre mí</div><h2>Hola, soy <em>May</em></h2><p class="lead">Soy Técnico Superior en Marketing y Publicidad y he llevado las redes sociales y el marketing de varias marcas. Con May Social Media trabajo con pocos negocios a la vez para dedicar a cada uno el tiempo que necesita.</p>
 <div class="grow svc"><div class="svcc"><div class="svch"><small>Lo que hago por tu negocio</small><span>Toca uno para ver qué incluye →</span></div><div class="svt"><button type="button" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Estrategia</span></button><button type="button" data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span>Gestión de redes</span></button><button type="button" data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></svg><span>Vídeo y reels</span></button><button type="button" data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg><span>Diseño gráfico</span></button><button type="button" data-t="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email y newsletter</span></button><button type="button" data-t="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span>Publicidad</span></button><button type="button" data-t="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Eventos</span></button></div></div></div><div class="vals">
 <div><b>Trato directo</b><p>Hablas siempre conmigo, sin intermediarios.</p></div>
@@ -1347,11 +1467,17 @@ const Q=[["¿En qué punto están tus redes?",["Casi no publico o estoy empezand
 let qi=0,sc=0;
 function quiz(){
   $('#qb').style.width=(qi/Q.length*100)+'%';
-  if(qi<Q.length){const q=Q[qi];$('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('<i></i>')}</div><h3>${q[0]}</h3><div class="opts">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABC'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;return}
+  if(qi<Q.length){
+    const q=Q[qi];
+    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('<i></i>')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABC'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
+    const o=$('#quiz .opts');
+    if(o){const unlock=ev=>{if(ev.pointerType==='mouse'){o.classList.remove('q-lock');o.removeEventListener('pointermove',unlock)}};o.addEventListener('pointermove',unlock,{passive:true})}
+    return;
+  }
   const p=PLANS[Math.round(sc/Q.length)];
   $('#quiz').innerHTML=`<div class="res"><p style="margin:0">Yo empezaría con</p><h3>Plan ${p.name}</h3><p style="margin:0 0 16px">${p.for} Desde ${p.price} € al mes.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn add" style="background:var(--pink);color:#35102c;border-color:var(--pink)" data-id="${p.id}">Añadir a mi presupuesto</button><button class="btn gh" style="color:var(--bg);border-color:var(--bg)" id="again" type="button">Repetir</button></div></div>`;render();
 }
-$('#quiz').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b){sc+=+b.dataset.v;qi++;quiz()}if(e.target.id=='again'){qi=0;sc=0;quiz()}});
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b){b.blur();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();sc+=+b.dataset.v;qi++;quiz()}if(e.target.id=='again'){qi=0;sc=0;quiz()}});
 
 /* catálogo */
 const ic={Estrategia:'<circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="5"/>','Gestión de redes':'<rect x="7" y="2" width="12" height="22" rx="3"/><path d="M10 8h6M10 12h6"/>','Vídeo y reels':'<rect x="2" y="6" width="15" height="14" rx="3"/><path d="M17 11l7-4v12l-7-4z"/>','Diseño gráfico':'<path d="M4 22l3-8L18 3l5 5-11 11z"/>','Email y newsletter':'<rect x="2" y="5" width="22" height="16" rx="3"/><path d="m3 7 10 7 10-7"/>','Publicidad y presencia local':'<path d="M3 11v5h4l9 5V5L7 11z"/><path d="M20 9c2 1.5 2 6.5 0 8"/>','Eventos y acciones':'<rect x="3" y="5" width="20" height="18" rx="3"/><path d="M3 10h20M8 2v5M18 2v5"/>'};
@@ -1368,7 +1494,7 @@ function tab(i,fromUser){
   i=((i%CATS.length)+CATS.length)%CATS.length;curCat=i;
   $$('#tl button').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-selected',on);if(on&&fromUser)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
   const c=CATS[i],num=String(i+1).padStart(2,'0'),tot=String(CATS.length).padStart(2,'0');
-  $('#tp').innerHTML=`<div class="sv-look">${TIMG[c.name]?`<img class="sv-photo" src="img/${TIMG[c.name]}?v=3" alt="May: ${c.name}" width="768" height="1024" decoding="async">`:''}<div class="sv-cap"><div class="sv-cap-top"><span class="sv-idx">${num} / ${tot}</span><div class="sv-arrows"><button type="button" class="sv-prev" aria-label="Área anterior">←</button><button type="button" class="sv-next" aria-label="Área siguiente">→</button></div></div><h3>${c.name}</h3><p>${c.text}</p></div></div><div class="sv-cards">${c.items.map((it,ii)=>`<article class="sv-card" style="--k:${ii}" data-id="s${i}-${ii}"><div class="sv-ctop"><span class="sv-tag">${freqLabel(it[2])}</span><div class="sv-price">${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div></div><h4 class="sv-name">${it[0]}</h4><p class="sv-desc">${it[3]}</p><div class="sv-cfoot"><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir al presupuesto</button></div></article>`).join('')}</div>`;
+  $('#tp').innerHTML=`<div class="sv-shell"><div class="sv-banner">${TIMG[c.name]?`<div class="sv-bmedia"><img class="sv-photo" src="img/${TIMG[c.name]}?v=3" alt="May: ${c.name}" width="768" height="1024" decoding="async"></div>`:''}<div class="sv-binfo"><div class="sv-btop"><span class="sv-idx">${num} / ${tot} · ${c.items.length} servicios</span><div class="sv-arrows"><button type="button" class="sv-prev" aria-label="Área anterior">←</button><button type="button" class="sv-next" aria-label="Área siguiente">→</button></div></div><h3>${c.name}</h3><p>${c.text}</p><span class="sv-btip">Toca cualquier fila para añadirla a tu presupuesto</span></div></div><div class="sv-list">${c.items.map((it,ii)=>`<div class="sv-row" data-id="s${i}-${ii}"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir</button></div></div>`).join('')}</div></div>`;
   if(fromUser&&window.mayTrack)window.mayTrack('select_service_tab',{category:c.name});
   render();
 }
@@ -1377,8 +1503,8 @@ $('#tp').addEventListener('click',e=>{
   if(e.target.closest('.sv-prev')){tab(curCat-1,true);return}
   if(e.target.closest('.sv-next')){tab(curCat+1,true);return}
   if(e.target.closest('.add'))return;
-  const card=e.target.closest('.sv-card');
-  if(card){const ad=card.querySelector('.add');if(ad)ad.click()}
+  const row=e.target.closest('.sv-row');
+  if(row){const ad=row.querySelector('.add');if(ad)ad.click()}
 });
 
 $('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">El más elegido</span>':''}<h3 style="font-size:30px">${p.name}</h3><p class="mu" style="margin:0">${p.for}</p><div class="big">${p.price}€<small> /mes</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${add(p.id)}</div>`).join('');
@@ -1398,7 +1524,7 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* presupuesto */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel')||'[]').filter(i=>all[i])}catch(e){}
-function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length;const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${pt.join(' + ')}</b></div></div><a class="btn" href="#carrito">Ver el carrito →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>Toca cualquier tarjeta para añadirla a tu presupuesto</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
+function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length;const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>${n} ${n>1?'servicios':'servicio'} · ${pt.join(' + ')}</b></div></div><a class="btn" href="#carrito">Ver el carrito →</a>`:`<div class="tfa">${ic}<div><small>Tu presupuesto</small><b>Toca cualquier servicio para añadirlo a tu presupuesto</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
 const API='/api';window.OFERTA={plazas:5,quedan:null,stripeReady:Boolean(window.__MAY_CFG&&window.__MAY_CFG.stripeReady)};
 function syncPayUI(){
   const sr=Boolean((window.__MAY_CFG&&window.__MAY_CFG.stripeReady)||window.OFERTA.stripeReady);
@@ -1484,9 +1610,9 @@ document.getElementById('ccopy').addEventListener('click',async e=>{if(!lastOrde
 })();
 document.getElementById('cform').addEventListener('focusin',()=>{const L=document.querySelectorAll('#csteps li');L[1].classList.add('on')});
 function render(){updFoot();try{renderCart()}catch(e){}
-  $$('.it[data-id],.sv-card[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));
+  $$('.it[data-id],.sv-row[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));
   $$('.sv-badge[data-cat]').forEach(el=>{const cnt=picked.filter(id=>id.startsWith('s'+el.dataset.cat+'-')).length;el.textContent=cnt;el.hidden=!cnt});
-  $$('.add').forEach(b=>{const on=picked.includes(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.closest('.res'))b.textContent=on?(b.classList.contains('sv-add')?'✓ Añadido al presupuesto':'Añadido ✓'):b.closest('.plan')?'Quiero este plan':b.classList.contains('sv-add')?'+ Añadir al presupuesto':'Añadir'});
+  $$('.add').forEach(b=>{const on=picked.includes(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.closest('.res'))b.textContent=on?(b.classList.contains('sv-add')?'✓ Añadido':'Añadido ✓'):b.closest('.plan')?'Quiero este plan':b.classList.contains('sv-add')?'+ Añadir':'Añadir'});
   const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);
   const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));
   $('#sum').textContent=picked.length?`${picked.length} ${picked.length>1?'servicios':'servicio'} · desde ${pt.join(' + ')}`:'';
