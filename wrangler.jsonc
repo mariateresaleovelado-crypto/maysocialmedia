@@ -58,6 +58,10 @@
       "enabled": true
     }
   },
+  "vars": {
+    "GA4_ID": "G-9HEBK85PZL",
+    "CLARITY_ID": "ztxz1z6rg0"
+  },
   "kv_namespaces": [
     {
       "binding": "PEDIDOS",
