@@ -33,8 +33,8 @@ em{font-style:italic;color:var(--acc)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
 .logo img{height:36px;width:auto}
 .sm{transform:translateY(6px);font:500 9px/1.35 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:light-dark(#8e1449,#f7c9da)}
-.links{display:flex;gap:22px;margin-left:auto;align-items:center}
-.links a{text-decoration:none;font-weight:500;font-size:16px;position:relative;padding:4px 0}
+.links{display:flex;gap:clamp(12px,1.5vw,22px);margin-left:auto;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:4px 0;white-space:nowrap}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .links a:hover::after,.links a[aria-current="page"]::after{transform:scaleX(1)}
 .links a:hover,.links a[aria-current="page"]{color:var(--acc)}
@@ -197,7 +197,7 @@ section.alt{background:var(--pk2);border-block:1px solid var(--line)}
 .svc-mini p{margin:0;font-size:14.5px;color:var(--soft)}
 
 /* FAQ & CTA Box */
-.faq{display:grid;gap:14px;margin-top:24px;max-width:1120px}
+.faq{display:grid;gap:14px;margin-top:24px;max-width:none}
 .faq details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:17px 22px;transition:border-color .16s}
 .faq details[open]{border-color:var(--ink);box-shadow:4px 4px 0 var(--pink)}
 .faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -207,7 +207,7 @@ section.alt{background:var(--pk2);border-block:1px solid var(--line)}
 .faq p{margin:12px 0 0;color:var(--soft)}
 .ctabox{background:linear-gradient(135deg,var(--deep),light-dark(#561745,#36132b));color:#fbe9f1;border-radius:22px;padding:clamp(28px,4vw,48px);border:1.5px solid var(--ink);box-shadow:9px 9px 0 var(--acc);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
 .ctabox .cta-av{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2.5px solid var(--pink);flex:none}
-.ctabox p{color:#e8c9d8;margin:0;max-width:54ch}
+.ctabox p{color:#e8c9d8;margin:0;max-width:64ch}
 .ctabox h2{color:#fff;margin-bottom:8px}
 .ctabox .btn{background:var(--pink);color:#35102c;border-color:var(--pink)}
 
@@ -225,6 +225,12 @@ footer{background:light-dark(#fff,#21101b);color:var(--ink);border-top:1.5px sol
   .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:980px){
+  .burger{display:flex}
+  .ncart{margin-left:auto}
+  .links{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1.5px solid var(--ink);padding:16px 20px;flex-direction:column;align-items:flex-start;gap:14px}
+  .links.open{display:flex}
+}
 @media(max-width:900px){
   .hero-grid,.grid2,.ctabox{grid-template-columns:minmax(0,1fr)}
   .hero-media{max-width:360px;width:100%;margin:0 auto}
@@ -233,12 +239,6 @@ footer{background:light-dark(#fff,#21101b);color:var(--ink);border-top:1.5px sol
   .mitem{border-bottom:1px solid var(--line)}
   .mitem:nth-child(2n){border-right:0}
   .ctabox{justify-items:start}
-}
-@media(max-width:860px){
-  .burger{display:flex}
-  .ncart{margin-left:auto}
-  .links{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1.5px solid var(--ink);padding:16px 20px;flex-direction:column;align-items:flex-start;gap:14px}
-  .links.open{display:flex}
 }
 @media(max-width:760px){
   .bspot{grid-template-columns:minmax(0,1fr);border-radius:20px}
