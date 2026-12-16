@@ -65,9 +65,10 @@ em{font-style:italic;color:var(--acc)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s,color .16s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--acc)}
-.btn.gh{background:var(--card);color:var(--ink)}
+.btn.gh{background:var(--pk2);color:var(--ink);box-shadow:4px 4px 0 var(--acc)}
+.btn.gh:hover{background:var(--pink);box-shadow:6px 6px 0 var(--acc)}
 .btn.sm-btn{min-height:44px;padding:0 18px;font-size:15px}
-.btn.add-btn{background:var(--card);color:var(--ink)}
+.btn.add-btn{background:var(--pk2);color:var(--ink);box-shadow:3px 3px 0 var(--acc)}
 .btn.add-btn.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:3px 3px 0 var(--ink)}
 
 /* Editorial Hero */

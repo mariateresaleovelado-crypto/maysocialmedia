@@ -1095,7 +1095,7 @@ img{max-width:100%}
 @media(max-width:760px){
   .quiz-grid{grid-template-columns:minmax(0,1fr)}
   .quiz-media{padding:0;width:100%}
-  .quiz-media img{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
+  .quiz-media img{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:5/6;object-fit:cover;object-position:50% 92%;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
 }
 @media(max-width:640px){
   #test .qin{padding:22px 18px 18px}
@@ -1115,15 +1115,19 @@ img{max-width:100%}
 #proceso .wrap{max-width:1240px;margin:0 auto}
 #proceso .tline{padding-right:16px}
 #proceso .ed-ban{max-width:100%}
-.ed-ban{max-width:1040px;margin:38px auto 0;display:grid;grid-template-columns:clamp(220px,25vw,310px) minmax(0,1fr);background:linear-gradient(125deg,var(--pk2) 0%,var(--card) 58%);border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--pink);align-items:center}
-.ed-ban.ed-rev{max-width:1280px;grid-template-columns:minmax(0,1fr) clamp(230px,26vw,360px);margin-top:0;background:linear-gradient(235deg,var(--pk2) 0%,var(--card) 58%)}
+.ed-ban{max-width:1040px;margin:38px auto 0;display:grid;grid-template-columns:clamp(220px,25vw,310px) minmax(0,1fr);background:linear-gradient(125deg,var(--pk2) 0%,var(--card) 58%);border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--pink);align-items:stretch}
+.ed-ban.ed-rev{max-width:1280px;grid-template-columns:minmax(0,1fr) clamp(230px,28vw,410px);margin-top:0;background:linear-gradient(235deg,var(--pk2) 0%,var(--card) 58%)}
 .ed-ban.ed-dark{background:linear-gradient(135deg,var(--deep),light-dark(#521742,#2e1125));color:#fbe9f1;box-shadow:8px 8px 0 var(--acc)}
 .ed-ban.ed-dark h3,.ed-ban.ed-dark b,.ed-ban.ed-dark .ed-k{color:#fff!important}
 .ed-ban.ed-dark p,.ed-ban.ed-dark li{color:#ecd0de!important}
 .ed-ban.ed-dark .btn{background:var(--pink)!important;color:#35102c!important;border-color:var(--pink)!important}
-.ed-media{display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden}
-.ed-media img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%)}
+.ed-media{display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden;height:100%}
+.ed-media img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 90%;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%)}
 .ed-ban.ed-rev .ed-media img{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 100%)}
+/* Recorte limpio de techo/pared sobrante arriba sin tocar cara ni elementos */
+#planes .ed-media img{aspect-ratio:1/1;object-fit:cover;object-position:50% 100%}
+#proceso .ed-media img{aspect-ratio:10/11;object-fit:cover;object-position:50% 95%}
+#en-tu-negocio .ed-media img{aspect-ratio:10/11;object-fit:cover;object-position:50% 95%}
 .ed-body{padding:clamp(26px,3.2vw,46px);display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
 .ed-k{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 Figtree,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 .ed-k::before{content:"";width:20px;height:2px;background:currentColor}
@@ -1135,7 +1139,7 @@ img{max-width:100%}
 .ed-ban.ed-dark .ed-pts li::before{color:#ff9fc2}
 .ed-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .ed-port{background:linear-gradient(180deg,var(--pk2),var(--card));border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
-.ed-port img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)}
+.ed-port img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 88%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)}
 .ed-port-q{padding:16px 22px 22px;background:transparent}
 .ed-port-q p{margin:0 0 8px!important;font-family:Fraunces,Georgia,serif!important;font-style:italic;font-size:clamp(18px,1.25vw,22px)!important;line-height:1.35!important;color:var(--ink)!important}
 .ed-port-q small{display:block;color:var(--acc)!important;font-weight:700;font-size:13px!important}
@@ -1150,13 +1154,23 @@ img{max-width:100%}
 @media(max-width:760px){
   .ed-ban,.ed-ban.ed-rev{grid-template-columns:minmax(0,1fr)!important;border-radius:20px}
   .ed-ban.ed-rev .ed-media{order:-1}
-  .ed-media{padding:0;width:100%}
-  .ed-media img,.ed-ban.ed-rev .ed-media img{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
+  .ed-media{padding:0;width:100%;height:auto}
+  .ed-media img,.ed-ban.ed-rev .ed-media img{width:100%;height:auto;max-width:none;margin:0;border-radius:0;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
   .ed-body{padding:12px 20px 24px}
 }
 @media(max-width:600px){
-  .ed-act,.cta2,.catbtns{flex-direction:column;gap:10px}
+  .ed-act,.cta2,.catbtns{flex-direction:column;gap:12px}
   .ed-act .btn,.cta2 .btn,.catbtns .btn{width:100%;justify-content:center}
+}
+
+/* Botones secundarios con personalidad de marca (fondo rosa suave + sombra magenta) */
+.btn.gh{background:var(--pk2)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;border-radius:10px;box-shadow:4px 4px 0 var(--acc)!important;transition:transform .16s,box-shadow .16s,background .16s}
+.btn.gh:hover{background:var(--pink)!important;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)!important}
+.tnext{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;font-weight:700;border-radius:10px;background:var(--pk2)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;box-shadow:4px 4px 0 var(--acc)!important;transition:transform .16s,box-shadow .16s,background .16s,color .16s}
+.tnext:hover{background:var(--deep)!important;color:#fff!important;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)!important}
+.pack .add:not(.on){background:var(--card);border-radius:10px;box-shadow:3px 3px 0 var(--acc)}
+@media(max-width:600px){
+  .tnext{width:100%}
 }
 
 /* Foto 5: Nuevo diseño de #servicios — Contenedor equilibrado (max 1280px), filas limpias a la izquierda + foto 3:4 fundida a la derecha */
@@ -1235,9 +1249,13 @@ img{max-width:100%}
   .sv-shell{grid-template-columns:minmax(0,1fr);border-radius:20px}
   .sv-bmedia{order:-1;padding:0;width:100%;background:var(--pk2)}
   .sv-photo{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)}
-  .sv-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 8px;margin:20px -4px 16px;scroll-snap-type:x proximity}
-  .sv-nav::-webkit-scrollbar{display:none}
-  .sv-nav button{flex:none;scroll-snap-align:start;padding:10px 14px;font-size:13.5px!important}
+  .sv-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin:20px 0 18px;padding:0}
+  .sv-nav button{width:100%;justify-content:flex-start;padding:11px 12px;border-radius:13px;font-size:13.5px!important;line-height:1.2;white-space:normal;text-align:left;min-height:46px;gap:8px}
+  .sv-nav button svg{width:17px;height:17px}
+  .sv-nav button:last-child:nth-child(odd){grid-column:1 / -1;justify-content:center}
+  .sv-nav button[aria-selected=true]{box-shadow:3px 3px 0 var(--acc);transform:none}
+  .sv-badge{margin-left:auto}
+  .sv-nav button:last-child:nth-child(odd) .sv-badge{margin-left:4px}
   .sv-binfo{padding:12px 18px 18px;background:linear-gradient(180deg,var(--pk2) 0%,var(--card) 100%)}
   .sv-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 18px}
   .sv-act{justify-content:space-between;padding-top:10px;border-top:1px dashed var(--line)}
@@ -1247,8 +1265,26 @@ img{max-width:100%}
 }
 @media(max-width:400px){
   .sv-quiz{width:100%;justify-content:flex-start}
+  .sv-nav button{padding:9px 10px;font-size:12.5px!important;gap:6px}
+  .sv-nav button svg{width:15px;height:15px}
   .sv-price{font-size:22px!important}
   .sv-add{min-width:110px;padding:0 12px;font-size:13px!important}
+}
+
+/* Sección Hablemos (#contacto): cabecera editorial integrada igual que el resto de la web */
+#contacto .contact-card{display:grid;grid-template-columns:clamp(165px,15vw,220px) minmax(0,1fr);align-items:center;background:linear-gradient(125deg,var(--pk2) 0%,var(--card) 60%);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
+#contacto .contact-media{display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden;height:100%}
+#contacto .contact-media img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 85%;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%)}
+#contacto .contact-body{padding:24px 26px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#contacto .contact-body .kick{margin-bottom:2px}
+#contacto .contact-body h2{margin:0!important}
+#contacto .contact-body .lead{margin:0!important}
+@media(max-width:640px){
+  #contacto .contact-card{grid-template-columns:minmax(0,1fr);border-radius:20px}
+  #contacto .contact-media{height:auto}
+  #contacto .contact-media img{width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 88%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)}
+  #contacto .contact-body{padding:12px 20px 22px}
+  #contacto .main>.btn{width:100%;align-self:stretch!important}
 }
 
 /* Oferta de Navidad (.ofx): equilibrada en todos los tamaños sin hueco vacío ni borde de cromo */
@@ -1475,7 +1511,7 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 </div></aside></div>
 </div></section>
 <section id="contacto" data-page="contacto"><div class="wrap split2">
-<div class="main"><div class="crow"><img class="cph" src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"><div><div class="kick">Contacto</div><h2>Cuéntame <em>tu proyecto</em></h2>
+<div class="main"><div class="contact-card"><div class="contact-media"><img src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"></div><div class="contact-body"><div class="kick">Contacto</div><h2>Cuéntame <em>tu proyecto</em></h2>
 <p class="lead">Te respondo en menos de 24 horas. La primera llamada es gratis y sin compromiso.</p></div></div>
 <div class="ways"><div><small>Email</small><b>hola@maysocialmedia.es</b></div><div><small>WhatsApp y teléfono</small><b><a href="https://wa.me/34636095622" style="text-decoration:none">636 09 56 22</a></b></div><div><small>Instagram</small><b>@maysocialmedia</b></div></div>
 <p class="note">Email e Instagram son provisionales hasta crear las cuentas.</p><div class="grow"></div><a class="btn" style="align-self:flex-start" href="https://wa.me/34636095622">Escríbeme por WhatsApp</a>
