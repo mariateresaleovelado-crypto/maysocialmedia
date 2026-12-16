@@ -112,14 +112,12 @@
   "cats": [
     {
       "name": "Estrategia",
-      "text": "Antes de publicar o vender, pensar.",
+      "text": "Antes de publicar, pensar.",
       "items": [
         ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con qué funciona, qué no y qué cambiar."],
         ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos medibles."],
         ["Plan de marketing completo", 290, "", "Análisis del negocio y la competencia, DAFO, objetivos, canales y plan de acciones a 6 meses."],
-        ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."],
-        ["Sesión estratégica de marketing y ventas (1:1)", 120, "", "90 minutos de consultoría directa con May + hoja de ruta accionable a 90 días."],
-        ["Formación práctica para tu equipo", 450, "", "Taller presencial u online (3–4 h) para que tu equipo venda mejor, atienda leads y cree contenido."]
+        ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."]
       ]
     },
     {
@@ -163,17 +161,13 @@
       ]
     },
     {
-      "name": "Publicidad y SEO",
-      "text": "Que te encuentren en Google y en redes.",
+      "name": "Publicidad y presencia local",
+      "text": "Que te encuentren.",
       "items": [
         ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook: configuración, creatividades y seguimiento. La inversión en anuncios va aparte."],
         ["Ficha de Google optimizada", 50, "", "Perfil de empresa en Google completo, con fotos y categorías, para salir en el mapa."],
         ["Textos para tu web", 25, "/página", "Textos claros y pensados para vender y posicionar en buscadores."],
-        ["Campaña de anuncios en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en búsqueda de Google (inversión publicitaria aparte)."],
-        ["Auditoría SEO y estructura web", 220, "", "Análisis de palabras clave, errores técnicos, arquitectura de tu web y plan para subir en Google."],
-        ["SEO local completo", 240, "/mes", "Optimización continua de Google Maps, estrategia de reseñas, directorios y posicionamiento por zona."],
-        ["Posicionamiento SEO mensual + blog", 390, "/mes", "2 a 4 artículos SEO al mes, optimización on-page, enlazado interno e informe de posiciones."],
-        ["Landing page orientada a ventas", 450, "", "Diseño y textos persuasivos de una página enfocada a captar contactos o vender un servicio."]
+        ["Campaña de anuncios en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en búsqueda de Google (inversión publicitaria aparte)."]
       ]
     },
     {
@@ -184,6 +178,17 @@
         ["Comunicación de evento o inauguración", 150, "", "Plan antes, durante y después del evento."],
         ["Cobertura de evento en directo", 90, "", "Stories y contenido en el momento, hasta 3 horas."],
         ["Colaboración con influencers locales", 80, "", "Buscamos perfiles afines, contactamos y coordinamos la acción."]
+      ]
+    },
+    {
+      "name": "SEO y web",
+      "text": "Posiciona tu empresa en Google y convierte visitas en clientes. Bajo consulta con May.",
+      "consult": true,
+      "items": [
+        ["Auditoría SEO y estructura web", 220, "", "Análisis de palabras clave, errores técnicos, arquitectura web y hoja de ruta para subir en Google."],
+        ["SEO local completo", 240, "/mes", "Optimización continua de Google Maps, estrategia de reseñas, directorios y posicionamiento por zona."],
+        ["Posicionamiento SEO mensual + blog", 390, "/mes", "2 a 4 artículos SEO al mes, optimización on-page, enlazado interno e informe de posiciones."],
+        ["Landing page orientada a ventas", 450, "", "Diseño y textos persuasivos de una página enfocada a captar contactos o vender un servicio."]
       ]
     },
     {
@@ -216,10 +221,19 @@
       "items": [
         ["Atención de leads (WhatsApp, redes y web)", 320, "/mes", "Respuesta ágil en horario comercial, filtrado de interesados, envío de información y agenda de citas."],
         ["Atención telefónica comercial", 550, "/mes", "Atendemos llamadas en nombre de tu negocio en la franja acordada, resolvemos dudas y cerramos citas."],
-        ["Prospección y concertación de citas (B2B)", 590, "/mes", "Creación de listado objetivo, contacto activo (teléfono, email, LinkedIn) y reuniones cualificadas."],
-        ["Visita o reunión comercial de cierre", 95, "", "Acudimos a reuniones presenciales u online con posibles clientes para presentar tu oferta y cerrar (pack 10 visitas: 650 €)."],
-        ["Seguimiento de presupuestos y CRM", 290, "/mes", "Llamadas y mensajes estructurados para reactivar presupuestos pendientes y controlar cada oportunidad."],
-        ["Dosier comercial y guion de ventas", 290, "", "Presentación comercial profesional de tu empresa + argumentario de objeciones listo para vender."]
+        ["Prospección y concertación de citas (B2B)", 590, "/mes", "Listado objetivo, contacto activo (teléfono, email, LinkedIn) y reuniones comerciales cualificadas."],
+        ["Visita o reunión comercial de cierre", 95, "", "Reuniones presenciales u online con posibles clientes para presentar tu oferta y cerrar (pack 10 visitas: 650 €)."],
+        ["Seguimiento de presupuestos, CRM y dosier", 290, "/mes", "Llamadas y mensajes estructurados para reactivar presupuestos pendientes con dosier y guion de ventas."]
+      ]
+    },
+    {
+      "name": "Consultoría y formación",
+      "text": "Dirección estratégica y formación práctica para tu negocio. Bajo consulta con May.",
+      "consult": true,
+      "items": [
+        ["Sesión estratégica de marketing y ventas (1:1)", 120, "", "90 minutos de consultoría directa con May + hoja de ruta accionable a 90 días."],
+        ["Auditoría comercial y de embudo de ventas", 180, "", "Revisamos cómo atiendes llamadas, WhatsApp y presupuestos y te entregamos un plan para cerrar más."],
+        ["Formación práctica para tu equipo", 450, "", "Taller presencial u online (3–4 h) para que tu equipo venda mejor, atienda leads y cree contenido."]
       ]
     }
   ]

@@ -1329,9 +1329,16 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 /* ===== Método VOICE & Departamento Externo ===== */
 .res .btn.gh{color:#fbe9f1!important;border-color:#fbe9f1!important;background:transparent!important;box-shadow:none!important}
 .res .btn.gh:hover{background:rgba(255,255,255,.14)!important}
-.svt{grid-template-columns:repeat(5,minmax(0,1fr))!important}
-@media(max-width:1200px){.svt{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.svt{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:780px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))!important}.svt button:last-child{grid-column:auto!important}}
+.sv-shell{grid-template-columns:minmax(0,1fr) clamp(290px,32vw,420px)}
+.sv-bmedia{position:relative;display:block;min-height:380px;overflow:hidden;background:var(--pk2)}
+.sv-photo{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 100%)}
+@media(max-width:760px){
+  .sv-shell{grid-template-columns:minmax(0,1fr)}
+  .sv-bmedia{min-height:0}
+  .sv-photo{position:static;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
+}
 .sv-row.is-consult{cursor:default}
 .sv-add.sv-consult{text-decoration:none;background:var(--pink);color:#35102c;border-color:var(--ink)}
 .sv-add.sv-consult:hover{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -1533,17 +1540,17 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 <div class="st-head"><div class="kick">Así trabajamos contigo</div><h2>De tu primer mensaje <em>a ver resultados</em></h2></div>
 <div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo-web.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback autoplay preload="auto" aria-label="Vídeo animado: cómo trabajamos, desde tu primer mensaje hasta ver resultados"></video><button type="button" class="vplay" id="vplay" aria-label="Reproducir o pausar el vídeo"><span></span></button></div>
 <div class="qgrid">
-  <a class="qc" href="#servicios"><span class="qnum">01</span><span class="qbody"><span class="qcat">Servicios</span><h3>Qué hacemos y cuánto cuesta</h3><p>Redes, vídeo portavoz, SEO en Google, representación en eventos y área comercial, con precios claros.</p><span class="qchips"><span>10 áreas</span><span>49 servicios</span><span>Desde 15 €</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="qc" href="#servicios"><span class="qnum">01</span><span class="qbody"><span class="qcat">Servicios</span><h3>Qué hacemos y cuánto cuesta</h3><p>Redes, vídeo portavoz, SEO en Google, representación en eventos y área comercial, con precios claros.</p><span class="qchips"><span>12 áreas</span><span>49 servicios</span><span>Desde 15 €</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="qc" href="/metodo-voice"><span class="qnum">02</span><span class="qbody"><span class="qcat">Método VOICE</span><h3>Tu departamento externo de marketing y ventas</h3><p>Te cuesta poco más que 1 empleado, pero te llevas tu representante + todo un equipo + método probado.</p><span class="qchips"><span>Desde 1.190 €/mes</span><span>Equipo completo</span><span>Plazas limitadas</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="qc" href="#planes"><span class="qnum">03</span><span class="qbody"><span class="qcat">Planes</span><h3>Planes mensuales y departamento</h3><p>Desde planes de redes sin permanencia hasta dirección integral de marketing y ventas.</p><span class="qchips"><span>Redes desde 149 €</span><span>VOICE desde 1.190 €</span><span>-20 % Navidad</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="qc" href="#sobre-mi"><span class="qnum">04</span><span class="qbody"><span class="qcat">May y el equipo</span><h3>Quién está detrás</h3><p>Dirección directa de May respaldada por especialistas formadas en el Método VOICE.</p><span class="qchips"><span>Dirección de May</span><span>Equipo propio</span><span>Toda España</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </div></div></div></section>
-<section class="nextp" data-page="inicio"><div class="wrap"><div class="ctx"><h3>¿Quieres ver todo lo que podemos hacer por tu empresa?</h3><p>10 áreas con precios claros: redes, SEO, portavoz, eventos y área comercial.</p><a class="ctab" href="#servicios">Explorar los 49 servicios <b>→</b></a></div></div></section>
+<section class="nextp" data-page="inicio"><div class="wrap"><div class="ctx"><h3>¿Quieres ver todo lo que podemos hacer por tu empresa?</h3><p>12 áreas con precios claros: redes, SEO, portavoz, eventos, ventas y consultoría.</p><a class="ctab" href="#servicios">Explorar los 49 servicios <b>→</b></a></div></div></section>
 
 <section id="servicios" data-page="servicios"><div class="wrap">
 <div class="sv-head">
   <div>
-    <div class="kick">Servicios y precios · 10 áreas</div>
+    <div class="kick">Servicios y precios · 12 áreas</div>
     <h2>Todo el marketing y las ventas de tu negocio, <em>en un solo sitio</em></h2>
     <p class="lead">Desde gestión de redes y SEO en Google hasta portavoz en vídeo, representación en eventos y equipo comercial. Explora cada área y añade lo que necesites a tu presupuesto.</p>
   </div>
@@ -1776,7 +1783,7 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 <section id="sobre-mi" data-page="sobre-mi"><div class="wrap split rev rv">
 <div class="aside"><div class="ed-port"><img src="img/retrato.jpg" alt="May, fundadora y directora de May Social Media" width="1200" height="1600" loading="lazy"><div class="ed-port-q"><p>“Dirijo personalmente cada estrategia para que tu empresa tenga la cercanía de una persona dedicada y la fuerza de todo un equipo.”</p><small>May · Fundadora y Directora de May Social Media</small></div></div></div>
 <div class="main"><div class="kick">Sobre mí y el equipo</div><h2>Hola, soy <em>May</em></h2><p class="lead">Soy Técnico Superior en Marketing y Publicidad y fundadora de May Social Media. Tras llevar el marketing y la comunicación de varias marcas, creé el <b>Método VOICE</b> para ayudar a pymes que necesitan algo más que subir posts: visibilidad real, imagen con portavoz, representación en eventos y ventas. Dirijo personalmente cada estrategia junto a un equipo de especialistas formadas bajo nuestra forma de trabajar.</p>
-<div class="grow svc"><div class="svcc"><div class="svch"><small>Las 10 áreas que cubrimos por tu negocio</small><span>Toca cualquiera para ver servicios y precios →</span></div><div class="svt"><button type="button" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Estrategia</span></button><button type="button" data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span>Redes</span></button><button type="button" data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></svg><span>Vídeo y reels</span></button><button type="button" data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg><span>Diseño</span></button><button type="button" data-t="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></button><button type="button" data-t="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ads y SEO</span></button><button type="button" data-t="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Eventos</span></button><button type="button" data-t="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4z"/><path d="M19 10a7 7 0 0 1-14 0M12 17v4M8 21h8"/></svg><span>Portavoz</span></button><button type="button" data-t="8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Representación</span></button><button type="button" data-t="9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9 10.9a16 16 0 0 0 4.1 4.1l1.26-1.32a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Comercial</span></button></div></div></div><div class="vals">
+<div class="grow svc"><div class="svcc"><div class="svch"><small>Las 12 áreas que cubrimos por tu negocio</small><span>Toca cualquiera para ver servicios y precios →</span></div><div class="svt"><button type="button" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Estrategia</span></button><button type="button" data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span>Redes</span></button><button type="button" data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></svg><span>Vídeo y reels</span></button><button type="button" data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg><span>Diseño</span></button><button type="button" data-t="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></button><button type="button" data-t="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span>Publicidad</span></button><button type="button" data-t="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Eventos</span></button><button type="button" data-t="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>SEO y web</span></button><button type="button" data-t="8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4z"/><path d="M19 10a7 7 0 0 1-14 0M12 17v4M8 21h8"/></svg><span>Portavoz</span></button><button type="button" data-t="9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Representación</span></button><button type="button" data-t="10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9 10.9a16 16 0 0 0 4.1 4.1l1.26-1.32a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Comercial</span></button><button type="button" data-t="11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Consultoría</span></button></div></div></div><div class="vals">
 <div><b>Dirección de May</b><p>Cada estrategia y cada cuenta está supervisada directamente por mí.</p></div>
 <div><b>Equipo + Método VOICE</b><p>No depende de una sola persona: detrás tienes especialistas en cada área.</p></div>
 <div><b>Online y en la calle</b><p>Desde SEO y redes hasta dar la cara en vídeos, ferias y visitas comerciales.</p></div>
@@ -1869,7 +1876,7 @@ f.onsubmit=e=>{e.preventDefault();send(i.value)};
 document.getElementById('chs').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!p.hidden)close()});
 }}</script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>{
 const EMAIL="hola@maysocialmedia.es";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1936,11 +1943,13 @@ const ic={
   'Vídeo y reels':'<rect x="2" y="6" width="15" height="14" rx="3"/><path d="M17 11l7-4v12l-7-4z"/>',
   'Diseño gráfico':'<path d="M4 22l3-8L18 3l5 5-11 11z"/>',
   'Email y newsletter':'<rect x="2" y="5" width="22" height="16" rx="3"/><path d="m3 7 10 7 10-7"/>',
-  'Publicidad y SEO':'<circle cx="11.5" cy="11.5" r="7.5"/><path d="m22 22-4.8-4.8M11.5 8v7M8 11.5h7"/>',
+  'Publicidad y presencia local':'<path d="M3 11v5h4l9 5V5L7 11z"/><path d="M20 9c2 1.5 2 6.5 0 8"/>',
   'Eventos y acciones':'<rect x="3" y="5" width="20" height="18" rx="3"/><path d="M3 10h20M8 2v5M18 2v5"/>',
+  'SEO y web':'<circle cx="11.5" cy="11.5" r="7.5"/><path d="m22 22-4.8-4.8M11.5 8v7M8 11.5h7"/>',
   'Imagen y portavoz':'<path d="M13 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4z"/><path d="M20 11a7 7 0 0 1-14 0M13 18v5M9 23h8"/>',
   'Representación y RR. PP.':'<path d="M18 22v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="10" cy="8" r="4"/><path d="M24 22v-2a4 4 0 0 0-3-3.87M17 4.13a4 4 0 0 1 0 7.75"/>',
-  'Comercial y ventas':'<path d="M23 17.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 4.09 6.18 2 2 0 0 1 6.07 4h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L10 11.9a16 16 0 0 0 4.1 4.1l1.26-1.32a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 23 17.92z"/>'
+  'Comercial y ventas':'<path d="M23 17.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 4.09 6.18 2 2 0 0 1 6.07 4h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L10 11.9a16 16 0 0 0 4.1 4.1l1.26-1.32a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 23 17.92z"/>',
+  'Consultoría y formación':'<path d="M2 4h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M24 4h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
 };
 const TIMG={
   'Estrategia':'tab-estrategia.jpg',
@@ -1948,11 +1957,13 @@ const TIMG={
   'Vídeo y reels':'tab-video.jpg',
   'Diseño gráfico':'tab-diseno.jpg',
   'Email y newsletter':'tab-email.jpg',
-  'Publicidad y SEO':'tab-publicidad.jpg',
+  'Publicidad y presencia local':'tab-publicidad.jpg',
   'Eventos y acciones':'tab-eventos.jpg',
+  'SEO y web':'escritorio.jpg',
   'Imagen y portavoz':'retrato.jpg',
   'Representación y RR. PP.':'carpeta.jpg',
-  'Comercial y ventas':'mesa.jpg'
+  'Comercial y ventas':'mesa.jpg',
+  'Consultoría y formación':'estrategia.jpg'
 };
 const all={};
 PLANS.forEach(p=>all[p.id]={n:'Plan '+p.name,p:p.price,m:1,u:'/mes'});
