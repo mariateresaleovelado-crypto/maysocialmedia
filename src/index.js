@@ -558,7 +558,7 @@ export default {
       const baseBody = {
         systemInstruction: { parts: [{ text: SISTEMA }] },
         contents,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 500 }
+        generationConfig: { temperature: 0.35, maxOutputTokens: 2048 }
       };
 
       const llamarModelo = async (modelo, conThinking) => {
