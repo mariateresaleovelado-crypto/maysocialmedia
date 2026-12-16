@@ -1331,13 +1331,21 @@ footer{padding-bottom:max(56px,calc(40px + env(safe-area-inset-bottom)))!importa
 .res .btn.gh:hover{background:rgba(255,255,255,.14)!important}
 .svt{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:780px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))!important}.svt button:last-child{grid-column:auto!important}}
-.sv-shell{grid-template-columns:minmax(0,1fr) clamp(290px,32vw,420px)}
+#servicios .wrap{max-width:none!important}
+.sv-shell{grid-template-columns:minmax(0,1fr) clamp(300px,32vw,460px)}
 .sv-bmedia{position:relative;display:block;min-height:380px;overflow:hidden;background:var(--pk2)}
-.sv-photo{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 100%)}
+.sv-photo{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 100%)}
+#en-tu-negocio .ed-ban.ed-rev{max-width:none!important;grid-template-columns:minmax(0,1.35fr) clamp(320px,34vw,540px)!important}
+#en-tu-negocio .ed-body .lead{max-width:none!important}
+#en-tu-negocio .ed-media{position:relative;min-height:420px}
+#en-tu-negocio .ed-media img{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:28% 82%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 100%)!important;mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 100%)!important}
 @media(max-width:760px){
   .sv-shell{grid-template-columns:minmax(0,1fr)}
   .sv-bmedia{min-height:0}
   .sv-photo{position:static;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
+  #en-tu-negocio .ed-ban.ed-rev{grid-template-columns:minmax(0,1fr)!important}
+  #en-tu-negocio .ed-media{min-height:0}
+  #en-tu-negocio .ed-media img{position:static;height:auto!important;aspect-ratio:3/4!important;object-position:50% 80%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
 }
 .sv-row.is-consult{cursor:default}
 .sv-add.sv-consult{text-decoration:none;background:var(--pink);color:#35102c;border-color:var(--ink)}
