@@ -31,14 +31,14 @@ const PAGE_SEO = {
     page: 'planes',
     name: 'Planes',
     title: 'Planes de marketing, redes y departamento Método VOICE · May Social Media',
-    description: 'Planes mensuales de redes sin permanencia desde 149 €/mes y Planes de Dirección y Ventas · Método VOICE desde 1.190 €/mes para pymes en toda España.',
+    description: 'Planes mensuales de redes sin permanencia desde 149 €/mes y Planes de Dirección y Ventas · Método VOICE desde 990 €/mes para pymes en toda España.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/metodo-voice': {
     page: 'metodo-voice',
     name: 'Método VOICE',
     title: 'Método VOICE · Tu departamento de marketing y ventas externo · May Social Media',
-    description: 'No contrates solo a una persona: crea tu departamento externo de marketing, imagen, representación en eventos y ventas con un equipo dirigido por May por una inversión equivalente a un solo perfil interno.',
+    description: 'No contrates solo a una persona: crea tu departamento externo de marketing, imagen, representación en eventos y ventas con un equipo dirigido por May. Sin tener que montarlo tú.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/como-trabajo': {
@@ -72,8 +72,8 @@ const PAGE_SEO = {
 };
 
 const FAQS = [
-  ['¿Hay permanencia?', 'No. Los planes de redes son mensuales y puedes cancelarlos avisando con 15 días. Para ver resultados consistentes recomendamos un mínimo de 3 meses.'],
-  ['¿Qué es el Método VOICE y qué ventajas ofrece frente a contratar un empleado interno?', 'Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Incorporar un perfil interno supone entre 2.000 y 2.400 €/mes con Seguridad Social y pagas, y una sola persona difícilmente abarca redes, SEO, vídeo, eventos y ventas a la vez. Con May Social Media dispones de un equipo multidisciplinar dirigido por May y, si lo necesitas, de una persona que represente a tu marca, con factura deducible y sin cargas laborales ni rotación.'],
+  ['¿Hay permanencia?', 'Depende del plan. Los planes de redes (Esencial, Crecimiento y Marketing 360) no tienen permanencia: los cancelas avisando con 15 días. Los planes Método VOICE tienen un mínimo de 3 meses, porque al principio se crean la estrategia, la web y el lanzamiento; después siguen mes a mes, con el mismo aviso de 15 días. Los servicios sueltos y los packs se pagan una vez o mientras los uses. En redes, para ver resultados consistentes, recomendamos al menos 3 meses.'],
+  ['¿Qué es el Método VOICE y qué ventajas ofrece frente a contratar un empleado interno?', 'Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Una sola persona difícilmente abarca redes, SEO, vídeo, eventos y ventas a la vez, y hay que seleccionarla, formarla y dirigirla. Con May Social Media dispones de un equipo multidisciplinar dirigido por May y, si lo necesitas, de una persona que represente a tu marca, sin procesos de selección ni rotación.'],
   ['¿Trabaja May sola o con equipo?', 'Depende de lo que contrates. Tus redes sociales las lleva May personalmente, de principio a fin. Si contratas el área de marketing completa con el Método VOICE, May dirige la estrategia y cuenta con un equipo de especialistas (contenido, diseño, vídeo, SEO, representación y comercial).'],
   ['¿También dais la cara en vídeos, eventos o llamadas comerciales?', 'Sí. Además de llevar redes y SEO, podemos actuar como portavoz en vídeo, representar a tu empresa en eventos, ferias o charlas, atender leads y llamadas comerciales, concertar citas y hacer visitas de venta.'],
   ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarnos tu material desde cualquier punto de España y lo editamos, o podemos desplazarnos a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto). También podemos grabar dando la cara como portavoz de tu marca.'],
@@ -290,11 +290,11 @@ Cuando hables de la agencia, explica con naturalidad que May lleva personalmente
 Datos clave de May Social Media:
 - May es Técnico Superior en Marketing y Publicidad, fundadora y directora estratégica de May Social Media. Lleva ella misma la gestión de redes sociales. Cuando un cliente contrata el área de marketing completa (**Método VOICE**), dirige a un equipo de especialistas. No nombres clientes concretos.
 - **Método VOICE** (Visibility, Outreach, Image, Conversion, Events): nuestra metodología propia para crear y operar el área de marketing y ventas de una pyme — combinando visibilidad (redes, SEO y Google), captación activa (leads, llamadas y prospección), imagen con portavoz en vídeo, conversión comercial y representación en eventos/ferias.
-- Gran ventaja económica del Método VOICE: incorporar un solo perfil interno en España supone entre 2.000 y 2.400 €/mes (salario, Seguridad Social y pagas) y una sola persona difícilmente domina vídeo, SEO, diseño, eventos y ventas a la vez; con May Social Media, por una inversión equivalente (o inferior) a un único puesto en plantilla, la empresa cuenta con un equipo multidisciplinar, la dirección estratégica de May y un método probado, en factura deducible y sin cargas laborales ni rotación.
+- Ventaja del Método VOICE: en lugar de depender de una sola persona, la empresa cuenta con un equipo multidisciplinar, la dirección estratégica de May y un método probado, sin procesos de selección, formación ni parones. No des cifras de lo que cuesta un empleado ni hagas comparaciones de sueldos.
 - Ofrece todos sus servicios online para negocios de toda España, y desplazamientos presenciales (grabación, eventos, ferias y visitas comerciales) habitualmente en Guadalajara y Madrid, y en toda España acordando presupuesto.
 - Primera llamada de 30 minutos gratis y sin compromiso. Propuesta con precio cerrado en 48 horas. Respuesta en menos de 24 horas.
 - Cómo funciona el carrito de la web: en la web NO se paga nada online ni por adelantado. El usuario selecciona los planes o servicios que le interesan y pasa directamente a **Conocernos y hablar del futuro de tu negocio** (sin pagar nada ahora), eligiendo cómo prefiere hablar con May: llamada telefónica en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp al 636 09 56 22 o email.
-- Planes de redes sin permanencia (aviso con 15 días; mínimo recomendado 3 meses). Planes Método VOICE: plazas limitadas bajo entrevista y estudio previo.
+- Planes de redes sin permanencia (aviso con 15 días; mínimo recomendado 3 meses). Planes Método VOICE: mínimo de 3 meses y después mes a mes, con aviso de 15 días; plazas limitadas bajo entrevista y estudio previo.
 - Los planes VOICE se suman: Dirección de Marketing incluye todo el marketing (Marketing 360, estrategia anual, lanzamiento, web, diseño, newsletter y anuncios; los vídeos, sin portavoz en cámara). Método VOICE Completo añade SEO mensual y vídeos con portavoz. VOICE Representación añade representar a la marca en persona (May o alguien de su equipo), área comercial y consultoría. El alcance se concreta en la propuesta.
 - Todos los precios de los planes mensuales son "desde": se adaptan a cada cliente.
 - Nada se publica sin la aprobación del cliente.

@@ -515,7 +515,7 @@ function buildLocalPage({
       <a class="btn gh" href="/servicios">Explorar catálogo completo</a>
     </div>
     <div class="pills">
-      <span>Sin permanencia</span>
+      <span>Redes sin permanencia</span>
       <span>Trato directo con May</span>
       <span>Desde ${pEsencial.price} €/mes</span>
       <span>Online y presencial</span>
@@ -536,7 +536,7 @@ function buildLocalPage({
 <div class="mstrip-sec"><div class="wrap mstrip">
   <div class="mitem"><b>30 min</b><span>Primera llamada gratis y sin compromiso</span></div>
   <div class="mitem"><b>48 horas</b><span>Propuesta clara con precio cerrado</span></div>
-  <div class="mitem"><b>0 meses</b><span>Sin permanencia en ningún plan</span></div>
+  <div class="mitem"><b>0 meses</b><span>Sin permanencia en los planes de redes</span></div>
   <div class="mitem"><b>Toda España</b><span>Online y desplazamientos a medida</span></div>
 </div></div>
 
@@ -1152,7 +1152,7 @@ const LOCAL_PAGES = {
     faqs: [
       ['¿Te desplazas a grabar a negocios de toda Guadalajara?', 'Sí, voy en persona a Guadalajara capital, Azuqueca de Henares, Alovera, Cabanillas del Campo, Marchamalo y alrededores del Corredor del Henares.'],
       ['¿Cuánto cuesta llevar las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), desde 299 €/mes con reels editados (Plan Crecimiento) y desde 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 180 €.'],
-      ['¿Hay permanencia en los planes?', 'No. Puedes cancelar o cambiar de plan avisando con 15 días de antelación.'],
+      ['¿Hay permanencia en los planes?', 'En los planes de redes, no: puedes cancelar o cambiar de plan avisando con 15 días de antelación.'],
       ['¿Apruebo el contenido antes de publicarlo?', 'Siempre. Te envío el calendario y las piezas para que les des el visto bueno antes de salir en tus redes.']
     ],
     cfg
@@ -1208,7 +1208,7 @@ const LOCAL_PAGES = {
       ['¿En qué zonas de Madrid grabas contenido presencial?', 'Me desplazo tanto a Madrid capital como al Corredor del Henares (Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando) y municipios cercanos.'],
       ['¿Puedo contratar solo la grabación y edición de reels en Madrid?', 'Sí. El servicio de grabación en tu negocio (media jornada) con 4 reels editados cuesta 180 € (sin IVA), y si prefieres enviarme tus propios vídeos, el pack de 4 reels editados cuesta 85 €.'],
       ['¿También gestionas campañas de anuncios en Instagram y Facebook?', 'Sí, está incluido en el Plan Marketing 360 (desde 549 €/mes) o como servicio independiente (90 €/mes de gestión; la inversión publicitaria la pagas directamente a Meta).'],
-      ['¿Cómo empezamos?', 'Hacemos una llamada gratis de 30 minutos para conocer tu negocio y en 48 horas recibes una propuesta clara con precio cerrado y sin permanencia.']
+      ['¿Cómo empezamos?', 'Hacemos una llamada gratis de 30 minutos para conocer tu negocio y en 48 horas recibes una propuesta clara con precio cerrado y condiciones por escrito.']
     ],
     cfg
   })
