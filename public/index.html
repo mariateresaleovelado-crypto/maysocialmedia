@@ -456,9 +456,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .ctab:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
 .ctab b{display:inline-block;transition:transform .2s}.ctab:hover b{transform:translateX(6px)}
 .ctx-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 18px;margin-top:18px}
-.ctx-acts .ctab{margin-top:0}
-.ctab.gh{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16.5px 28px}
-.ctab.gh:hover{background:var(--deep);color:#fff;box-shadow:9px 9px 0 var(--acc)}
+.ctx-acts .ctab{margin-top:0}@media(max-width:640px){.ctx-acts,.ctx-acts .ctab{width:100%;justify-content:center}}
 body[data-page="servicios"] .bar{display:none!important}
 .tpw{display:flex;flex-direction:column;min-width:0}
 .tfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 32px;background:var(--pink);border-top:1.5px solid var(--ink)}
@@ -1221,28 +1219,8 @@ img{max-width:100%}
 .sv-quiz small{display:block;color:var(--soft);font-size:12.5px!important;line-height:1.2}
 .sv-quiz b{display:block;color:var(--ink);font-size:15px!important;font-weight:700;margin-top:2px}
 
-.sv-nav{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 22px}
-.sv-nav button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Figtree,sans-serif!important;cursor:pointer;white-space:nowrap;transition:transform .18s,background .18s,border-color .18s,color .18s,box-shadow .18s}
-.sv-nav button svg{width:18px;height:18px;color:var(--acc);flex:none;transition:color .18s}
-.sv-nav button:hover{border-color:var(--ink);transform:translateY(-2px)}
-.sv-nav button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:4px 4px 0 var(--acc);transform:translateY(-2px)}
-.sv-nav button[aria-selected=true] svg{color:#ff9fc2}
-.sv-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;font:700 11.5px Figtree,sans-serif!important;line-height:1}
-.sv-badge[hidden]{display:none}
 
-.sv-shell{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,29vw,390px);background:var(--card);border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--pink);animation:svIn .28s cubic-bezier(.2,.8,.2,1) both;align-items:stretch}
-.sv-main{display:flex;flex-direction:column;min-width:0}
-.sv-binfo{padding:24px 28px 20px;background:linear-gradient(125deg,var(--pk2) 0%,var(--card) 75%);border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:6px}
-.sv-btop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sv-idx{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font:700 11.5px/1 Figtree,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.sv-arrows{display:inline-flex;gap:8px}
-.sv-arrows button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif!important;display:grid;place-items:center;cursor:pointer;transition:background .16s,color .16s,transform .16s}
-.sv-arrows button:hover{background:var(--deep);color:#fff;transform:translateY(-1px)}
-.sv-binfo h3{margin:4px 0 0!important;font-family:Fraunces,Georgia,serif!important;font-size:clamp(26px,2.2vw,38px)!important;line-height:1.06!important;color:var(--ink)!important}
-.sv-binfo p{margin:0!important;color:var(--soft)!important;font-size:clamp(15.5px,1.05vw,18px)!important}
 
-.sv-bmedia{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--pk2),var(--card));overflow:hidden}
-.sv-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 100%)}
 
 .sv-list{display:flex;flex-direction:column;flex:1;justify-content:center}
 .sv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:background .16s}
@@ -1278,22 +1256,9 @@ img{max-width:100%}
 @keyframes svIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 @media(max-width:980px){
-  .sv-shell{grid-template-columns:minmax(0,1fr) clamp(230px,31vw,300px)}
   .sv-row{padding:16px 20px}
-  .sv-binfo{padding:20px}
 }
 @media(max-width:760px){
-  .sv-shell{grid-template-columns:minmax(0,1fr);border-radius:20px}
-  .sv-bmedia{order:-1;padding:0;width:100%;background:var(--pk2)}
-  .sv-photo{width:100%;max-width:none;margin:0;border-radius:0;aspect-ratio:3/4;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)}
-  .sv-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin:20px 0 18px;padding:0}
-  .sv-nav button{width:100%;justify-content:flex-start;padding:11px 12px;border-radius:13px;font-size:13.5px!important;line-height:1.2;white-space:normal;text-align:left;min-height:46px;gap:8px}
-  .sv-nav button svg{width:17px;height:17px}
-  .sv-nav button:last-child:nth-child(odd){grid-column:1 / -1;justify-content:center}
-  .sv-nav button[aria-selected=true]{box-shadow:3px 3px 0 var(--acc);transform:none}
-  .sv-badge{margin-left:auto}
-  .sv-nav button:last-child:nth-child(odd) .sv-badge{margin-left:4px}
-  .sv-binfo{padding:12px 18px 18px;background:linear-gradient(180deg,var(--pk2) 0%,var(--card) 100%)}
   .sv-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 18px}
   .sv-act{justify-content:space-between;padding-top:10px;border-top:1px dashed var(--line)}
   .sv-dock{padding:16px}
@@ -1302,12 +1267,38 @@ img{max-width:100%}
 }
 @media(max-width:400px){
   .sv-quiz{width:100%;justify-content:flex-start}
-  .sv-nav button{padding:9px 10px;font-size:12.5px!important;gap:6px}
-  .sv-nav button svg{width:15px;height:15px}
   .sv-price{font-size:22px!important}
   .sv-add{min-width:110px;padding:0 12px;font-size:13px!important}
 }
 
+/* Cartera de servicios: 12 tarjetas con foto y panel de precios desplegable */
+.pf{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin:28px 0 8px}
+@media(min-width:700px){.pf{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}}
+@media(min-width:1060px){.pf{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}}
+@media(min-width:1560px){.pf{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pf-card{display:flex;flex-direction:column;min-width:0;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:500 16px/1.3 Figtree,sans-serif;scroll-margin-top:84px;-webkit-tap-highlight-color:transparent}
+.pf-img{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:var(--pink)}
+.pf-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pf-img::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 0 var(--acc);transition:box-shadow .18s}
+.pf-card[aria-expanded=true] .pf-img::after{box-shadow:inset 0 0 0 5px var(--acc)}
+.pf-card:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
+.pf-txt{display:flex;flex-direction:column;flex:1;gap:8px;padding-top:13px}
+.pf-name{font:600 clamp(18px,1.5vw,25px)/1.12 Fraunces,Georgia,serif;overflow-wrap:break-word}
+.pf-more{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:9px;border-top:1.5px solid var(--ink);color:var(--soft);font-size:15px}
+.pf-more i{position:relative;width:16px;height:16px;flex:none}.pf-more i::before,.pf-more i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--acc);transition:transform .22s}.pf-more i::after{transform:rotate(90deg)}
+.pf-card[aria-expanded=true] .pf-more i::after{transform:rotate(0)}
+.pf-card[aria-expanded=true] .pf-name{color:var(--acc)}
+@media(hover:hover){.pf-card:hover img{transform:scale(1.045)}.pf-card:hover .pf-name{color:var(--acc)}}
+.sv-badge{position:absolute;z-index:1;right:10px;top:10px;display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:99px;background:var(--acc);color:light-dark(#fff,#190b15);font:700 14px/1 Figtree,sans-serif!important}.sv-badge[hidden]{display:none}
+.pf-panel{grid-column:1/-1;min-width:0;background:var(--card);border:1.5px solid var(--ink);border-top:5px solid var(--acc);border-radius:6px;animation:svIn .28s cubic-bezier(.2,.8,.2,1) both}
+.pf-ph{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 28px 18px}
+.pf-ph h3{margin:0!important;font-size:clamp(25px,2.1vw,36px)!important;line-height:1.08!important}.pf-ph p{margin:5px 0 0!important;color:var(--soft)!important;font-size:clamp(16px,1.05vw,18px)!important}
+.pf-x{width:44px;height:44px;margin:-6px -10px 0 0;flex:none;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer}.pf-x:hover{color:var(--acc)}
+.pf-list{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.pf-list .sv-row:last-child{border-bottom:0}
+@media(min-width:1060px){.pf-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}.pf-list .sv-row:nth-child(odd){border-right:1px solid var(--line)}.pf-list .sv-row:nth-last-child(2):nth-child(odd){border-bottom:0}.pf-list .sv-row:last-child:nth-child(odd){grid-column:1/-1;border-right:0}}
+@media(max-width:699px){.pf-name{font-size:clamp(16.5px,4.7vw,21px)}.pf-more{font-size:14px}.pf-ph{padding:18px 18px 14px}}
+@media(prefers-reduced-motion:reduce){.pf-panel{animation:none}.pf-img img{transition:none}}
 /* Estudio a medida (contacto) y selector de correo */
 #sel[hidden]{display:none!important}#sel a{color:var(--acc);font-weight:700}
 .fhd h3{margin:0 0 6px}.fhd p{margin:0;color:var(--soft);font-size:16px;line-height:1.45}
@@ -1384,17 +1375,11 @@ footer{padding-bottom:max(84px,calc(72px + env(safe-area-inset-bottom)))!importa
 .svt{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:780px){.svt{grid-template-columns:repeat(2,minmax(0,1fr))!important}.svt button:last-child{grid-column:auto!important}}
 #servicios .wrap{max-width:none!important}
-.sv-shell{grid-template-columns:minmax(0,1fr) clamp(300px,32vw,460px)}
-.sv-bmedia{position:relative;display:block;min-height:380px;overflow:hidden;background:var(--card)}
-.sv-photo{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.3) 9%,rgba(0,0,0,.76) 19%,#000 30%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.3) 9%,rgba(0,0,0,.76) 19%,#000 30%,#000 100%)}
 #en-tu-negocio .ed-ban.ed-rev{max-width:none!important;grid-template-columns:minmax(0,1.35fr) clamp(320px,34vw,540px)!important}
 #en-tu-negocio .ed-body .lead{max-width:none!important}
 #en-tu-negocio .ed-media{position:relative;min-height:420px}
 #en-tu-negocio .ed-media img{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:28% 82%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 100%)!important;mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 100%)!important}
 @media(max-width:760px){
-  .sv-shell{grid-template-columns:minmax(0,1fr)}
-  .sv-bmedia{min-height:0}
-  .sv-photo{position:static;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
   #en-tu-negocio .ed-ban.ed-rev{grid-template-columns:minmax(0,1fr)!important}
   #en-tu-negocio .ed-media{min-height:0}
   #en-tu-negocio .ed-media img{position:static;height:auto!important;aspect-ratio:3/4!important;object-position:50% 80%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}
@@ -1584,7 +1569,8 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 #en-tu-negocio .ed-media img{object-position:28% 82%!important}
 
 /* En /como-trabajo: paso actual a la izquierda y banner de llamada alineado a la derecha */
-#proceso .proc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(22px,2.2vw,34px);align-items:stretch;margin-top:30px}
+#proceso .proc-main{display:flex;flex-direction:column;gap:24px;min-width:0}#proceso .proc-main .tline{margin-top:0}#proceso .proc-main .tdet{flex:1;height:auto}@media(max-width:1700px){#proceso .tmore{display:none}}
+#proceso .proc-row{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(22px,2.2vw,34px);align-items:stretch;margin-top:30px}
 #proceso .proc-row .tdet{margin-top:0!important;height:100%;border-radius:24px;grid-template-columns:minmax(0,1fr) clamp(145px,11.5vw,195px)!important;gap:0!important}
 #proceso .proc-row .tdl{padding:clamp(24px,2.2vw,32px);justify-content:center}
 #proceso .proc-row .tdr{padding:22px 16px;border-left:1.5px solid var(--ink)}
@@ -1617,9 +1603,6 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 }
 @media(max-width:900px){
   #proceso .tmore{display:none!important}
-  .sv-shell{grid-template-columns:minmax(0,1fr)!important}
-  .sv-bmedia{order:-1;min-height:0!important;width:100%;background:var(--pk2)}
-  .sv-photo{position:static!important;width:100%!important;height:auto!important;max-height:460px;aspect-ratio:3/4!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.5) 88%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.5) 88%,transparent 100%)!important}
   .quiz-grid{grid-template-columns:minmax(0,1fr)!important}
   .quiz-media{min-height:0!important;order:-1;width:100%}
   .quiz-media img{position:static!important;width:100%!important;height:auto!important;max-height:460px;aspect-ratio:4/5!important;object-position:50% 25%!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)!important}
@@ -1735,15 +1718,14 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   <div>
     <div class="kick">Servicios y precios · 12 áreas</div>
     <h2>Todo el marketing y las ventas de tu negocio, <em>en un solo sitio</em></h2>
-    <p class="lead">Desde gestión de redes y SEO en Google hasta portavoz en vídeo, representación en eventos y equipo comercial. Explora cada área y añade lo que necesites a tu presupuesto.</p>
+    <p class="lead">Desde gestión de redes y SEO en Google hasta portavoz en vídeo, representación en eventos y equipo comercial. Toca un área para ver sus servicios y precios, y añade lo que necesites.</p>
   </div>
   <a class="sv-quiz" href="/metodo-voice">
     <span class="sv-qic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.2 2.1 6.8L12 16l-6.6 4 2.1-6.8L2 9h7z"/></svg></span>
     <span><small>¿Quieres delegar todo el área?</small><b>Ver Método VOICE →</b></span>
   </a>
 </div>
-<div class="sv-nav" role="tablist" id="tl" aria-label="Áreas de servicios"></div>
-<div class="sv-stage" role="tabpanel" id="tp"></div>
+<div class="sv-stage"><div class="pf" id="tl"></div></div>
 <div class="sv-dock" id="tfoot"></div>
 </div></section>
 
@@ -1928,13 +1910,15 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
     <p class="note">Precios sin IVA. La inversión publicitaria se paga directamente a Meta o Google. Desplazamientos y dietas fuera de Guadalajara y Madrid se acuerdan previamente.</p>
   </div>
 </div></section>
-<section class="nextp" data-page="metodo-voice"><div class="wrap"><div class="ctx"><h3>¿Quieres ver cómo trabajamos paso a paso?</h3><p>Descubre nuestro proceso y preguntas frecuentes, o explora nuestros 49 servicios por separado si prefieres empezar por un área concreta.</p><div class="ctx-acts"><a class="ctab" href="/como-trabajo">Ver cómo trabajamos <b>→</b></a><a class="ctab gh" href="/servicios">O ver los 49 servicios con precios</a></div></div></div></section>
+<section class="nextp" data-page="metodo-voice"><div class="wrap"><div class="ctx"><h3>¿Quieres ver cómo trabajamos paso a paso?</h3><p>Descubre nuestro proceso y preguntas frecuentes, o explora nuestros 49 servicios por separado si prefieres empezar por un área concreta.</p><div class="ctx-acts"><a class="ctab" href="/como-trabajo">Ver cómo trabajamos <b>→</b></a><a class="ctab" href="/servicios">Ver los 49 servicios con precios <b>→</b></a></div></div></div></section>
 
 <section id="proceso" data-page="como-trabajo"><div class="wrap">
 <div class="kick">Cómo trabajamos</div><h2>De la primera llamada <em>al primer informe</em></h2><p class="lead">Pulsa cada paso para ver qué pasa en él.</p>
-<div class="tline" id="tline"><i class="fill" id="tfill"></i><span class="tmore">y seguimos creciendo</span></div>
 <div class="proc-row">
+<div class="proc-main">
+<div class="tline" id="tline"><i class="fill" id="tfill"></i><span class="tmore">y seguimos creciendo</span></div>
 <div class="tdet" id="tdet" aria-live="polite"></div>
+</div>
 <div class="ed-ban ed-dark rv">
   <div class="ed-media"><img src="img/estrategia.jpg?v=2" alt="May explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy"></div>
   <div class="ed-body">
@@ -2187,18 +2171,18 @@ const ic={
   'Consultoría y formación':'<path d="M2 4h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M24 4h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
 };
 const TIMG={
-  'Estrategia':'tab-estrategia.jpg',
-  'Gestión de redes':'tab-redes.jpg',
-  'Vídeo y reels':'tab-video.jpg',
-  'Diseño gráfico':'tab-diseno.jpg',
-  'Email y newsletter':'tab-email.jpg',
-  'Publicidad y presencia local':'tab-publicidad.jpg',
-  'Eventos y acciones':'tab-eventos.jpg',
-  'SEO y web':'escritorio.jpg',
-  'Imagen y portavoz':'retrato.jpg',
-  'Representación y RR. PP.':'carpeta.jpg',
-  'Comercial y ventas':'mesa.jpg',
-  'Consultoría y formación':'estrategia.jpg'
+  'Estrategia':'cartera-01.jpg',
+  'Gestión de redes':'cartera-02.jpg',
+  'Vídeo y reels':'cartera-03.jpg',
+  'Diseño gráfico':'cartera-04.jpg',
+  'Email y newsletter':'cartera-05.jpg',
+  'Publicidad y presencia local':'cartera-06.jpg',
+  'Eventos y acciones':'cartera-07.jpg',
+  'SEO y web':'cartera-08.jpg',
+  'Imagen y portavoz':'cartera-09.jpg',
+  'Representación y RR. PP.':'cartera-10.jpg',
+  'Comercial y ventas':'cartera-11.jpg',
+  'Consultoría y formación':'cartera-12.jpg'
 };
 const all={};
 PLANS.forEach(p=>all[p.id]={n:'Plan '+p.name,p:p.price,m:1,u:'/mes'});
@@ -2206,12 +2190,17 @@ PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price,u:p.per||''});
 CATS.forEach((c,ci)=>{if(c.consult)return;c.items.forEach((it,ii)=>all[`s${ci}-${ii}`]={n:it[0],p:it[1],m:it[2]=='/mes',u:it[2]})});
 const add=id=>`<button type="button" class="add" data-id="${id}" aria-pressed="false"></button>`;
 const freqLabel=u=>u==='/mes'?'Mensual':u==='/envío'?'Por envío':u==='/página'?'Por página':'Pago único';
-$('#tl').innerHTML=CATS.map((c,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[c.name]||''}</svg><span>${c.name}</span><em class="sv-badge" data-cat="${i}" hidden>0</em></button>`).join('');
-let curCat=0;
+$('#tl').innerHTML=CATS.map((c,i)=>`<button type="button" class="pf-card" id="pf-${i}" data-i="${i}" aria-expanded="false"><span class="pf-img"><img src="img/${TIMG[c.name]}" alt="" width="760" height="1013" loading="${i<4?'eager':'lazy'}" decoding="async"><em class="sv-badge" data-cat="${i}" hidden>0</em></span><span class="pf-txt"><span class="pf-name">${c.name}</span><span class="pf-more"><span>${c.items.length} servicios</span><i aria-hidden="true"></i></span></span></button>`).join('');
+/* Cartera: el panel de precios se abre a todo el ancho justo debajo de la fila de la tarjeta */
+const pfp=document.createElement('div');pfp.className='pf-panel';pfp.id='tp';pfp.setAttribute('role','region');
+let curCat=-1;
+function closeCat(focus){if(curCat<0)return;const b=$('#pf-'+curCat);b.setAttribute('aria-expanded','false');b.removeAttribute('aria-controls');pfp.remove();curCat=-1;if(focus)b.focus()}
 function tab(i,fromUser){
-  i=((i%CATS.length)+CATS.length)%CATS.length;curCat=i;
-  $$('#tl button').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-selected',on);if(on&&fromUser)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
-  const c=CATS[i],num=String(i+1).padStart(2,'0'),tot=String(CATS.length).padStart(2,'0');
+  i=((i%CATS.length)+CATS.length)%CATS.length;
+  const card=$('#pf-'+i),y0=card.getBoundingClientRect().top;
+  if(i===curCat){closeCat();return}
+  closeCat();curCat=i;card.setAttribute('aria-expanded','true');card.setAttribute('aria-controls','tp');
+  const c=CATS[i];
   const rowsHtml=c.items.map((it,ii)=>{
     if(c.consult){
       const msg=encodeURIComponent(`Hola May, me interesa el servicio "${it[0]}" (desde ${it[1]} €${it[2]||''}). ¿Me cuentas disponibilidad y cómo lo plantearíamos para mi negocio?`);
@@ -2219,19 +2208,27 @@ function tab(i,fromUser){
     }
     return `<div class="sv-row" data-id="s${i}-${ii}"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[4]?`<small>${it[4]} </small>`:''}${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir</button></div></div>`;
   }).join('');
-  $('#tp').innerHTML=`<div class="sv-shell"><div class="sv-main"><div class="sv-binfo"><div class="sv-btop"><span class="sv-idx">${num} / ${tot} · ${c.items.length} servicios</span><div class="sv-arrows"><button type="button" class="sv-prev" aria-label="Área anterior">←</button><button type="button" class="sv-next" aria-label="Área siguiente">→</button></div></div><h3>${c.name}</h3><p>${c.text}</p></div><div class="sv-list">${rowsHtml}</div></div>${TIMG[c.name]?`<div class="sv-bmedia"><img class="sv-photo" src="img/${TIMG[c.name]}?v=3" alt="May Social Media: ${c.name}" width="768" height="1024" decoding="async"></div>`:''}</div>`;
+  pfp.setAttribute('aria-labelledby','pf-h');
+  pfp.innerHTML=`<div class="pf-ph"><div><h3 id="pf-h">${c.name}</h3><p>${c.text}</p></div><button type="button" class="pf-x" aria-label="Cerrar ${c.name}">✕</button></div><div class="pf-list">${rowsHtml}</div>`;
+  card.after(pfp);
   if(fromUser&&window.mayTrack)window.mayTrack('select_service_tab',{category:c.name});
   render();
+  if(fromUser){
+    /* la tarjeta no salta de sitio y el panel queda a la vista */
+    const jump=card.getBoundingClientRect().top-y0;if(jump)window.scrollBy({top:jump,behavior:'instant'});
+    const q=pfp.getBoundingClientRect(),head=document.querySelector('nav').offsetHeight+14,d=Math.min(q.bottom-innerHeight+90,q.top-head);
+    if(d>0)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+  }
 }
-window.__openTab=tab;
-$('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i,true)});
-$('#tp').addEventListener('click',e=>{
-  if(e.target.closest('.sv-prev')){tab(curCat-1,true);return}
-  if(e.target.closest('.sv-next')){tab(curCat+1,true);return}
+window.__openTab=(i,u)=>{if(i!==curCat)tab(i,false);if(u)setTimeout(()=>{if(curCat===i)$('#pf-'+i).scrollIntoView({block:'start'})},350)};
+$('#tl').addEventListener('click',e=>{
+  const card=e.target.closest('.pf-card');if(card){tab(+card.dataset.i,true);return}
+  if(e.target.closest('.pf-x')){const b=$('#pf-'+curCat);closeCat();b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});return}
   if(e.target.closest('.add')||e.target.closest('a'))return;
   const row=e.target.closest('.sv-row:not(.is-consult)');
   if(row){const ad=row.querySelector('.add');if(ad)ad.click()}
 });
+$('#tl').addEventListener('keydown',e=>{if(e.key==='Escape'&&curCat>=0)closeCat(true)});
 
 $('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">El que te recomiendo</span>':''}<h3 style="font-size:30px">${p.name}</h3><p class="mu" style="margin:0">${p.for}</p><div class="big">${p.price}€<small> /mes</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${add(p.id)}</div>`).join('');
 const rows=[["Redes sociales gestionadas","1","2","3"],["Publicaciones al mes","8","12","16"],["Reels editados","1","4","6"],["Stories semanales",0,1,1],["Calendario de contenidos",1,1,1],["Community management",0,1,1],["Informe de métricas","Sencillo","Con propuestas","Con reunión"],["Newsletter mensual",0,0,1],["Gestión de anuncios en Meta",0,0,1],["Plan de marketing trimestral",0,0,1]];
@@ -2479,10 +2476,10 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 $$('.rv').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const d=document.documentElement;$('#prog').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
 
-quiz();tab(0);step(0);render();
+quiz();step(0);render();
 /* fotos sin recortar: la columna de la foto se ajusta a la altura del contenido */
 
-const warm=()=>{const urls=[...Object.values(TIMG).map(f=>'img/'+f+'?v=3'),'img/edicion-video.jpg?v=2','img/carpeta.jpg','img/mesa.jpg'];urls.forEach(u=>{const i=new Image();i.decoding='async';i.src=u})};
+const warm=()=>{const urls=['img/edicion-video.jpg?v=2','img/carpeta.jpg','img/mesa.jpg'];urls.forEach(u=>{const i=new Image();i.decoding='async';i.src=u})};
 if(document.readyState==='complete')setTimeout(warm,200);else addEventListener('load',()=>setTimeout(warm,200),{once:true});
 }</script>
 <script>document.querySelectorAll('.svt button').forEach(b=>b.addEventListener('click',()=>{try{if(window.__openTab)window.__openTab(+b.dataset.t,true)}catch(e){}if(window.__goPage)window.__goPage('/servicios');else location.href='/servicios'}))</script>
