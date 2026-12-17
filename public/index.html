@@ -1223,57 +1223,30 @@ img{max-width:100%}
   .sv-add{min-width:110px;padding:0 12px;font-size:13px!important}
 }
 
-/* Servicios como plano ilustrado: tu negocio en el centro y cada área con su dibujo. Nada se amplía: los precios se abren al lado */
-.mp{margin-top:34px}
-.mp-g{--mpc:#35102c;position:relative;min-width:0}.mp-g h3{margin:0 0 12px!important;font:italic 500 clamp(21px,1.6vw,26px)/1.1 Fraunces,Georgia,serif!important;color:var(--mpc)}
-.mp-g.g1{--mpc:#c2185b}.mp-g.g2{--mpc:#d63b76}.mp-g.g3{--mpc:#8a4f7c}
-.mp-r{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.mp-r::before{content:"";position:absolute;top:calc(var(--d)/2);left:16.66%;right:16.66%;border-top:2.5px solid var(--mpc);opacity:.55}.mp-g.g3 .mp-r{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-g.g3 .mp-r::before{left:25%;right:25%}
-.mp-z{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:0 0 6px;border:0;background:none;color:var(--ink);font:700 15.5px/1.2 Figtree,sans-serif;text-align:center;cursor:pointer;outline:none}
-.mp{--d:92px}.mp-d{position:relative;display:block;width:var(--d);height:var(--d);border-radius:50%;background:var(--card);border:2px solid var(--mpc);transition:transform .22s,background .22s,box-shadow .22s}
-.mp-d svg{position:absolute;inset:8%;width:84%;height:84%}
-.mp-z.on .mp-d{background:#f9cfdd;box-shadow:0 0 0 4px var(--card),0 0 0 6.5px var(--mpc)}.mp-z.on{color:var(--acc)}
-.mp-z:focus-visible .mp-d{outline:3px solid var(--acc);outline-offset:5px}
-@media(hover:hover){.mp-z:hover .mp-d{transform:translateY(-3px);background:#fbdfe8}.mp-z:hover{color:var(--acc)}}
-.mp-n{position:absolute;top:-2px;left:calc(50% + var(--d)*.24);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--acc);color:#fff;font-size:13px;line-height:24px;z-index:1}.mp-n:empty{display:none}
-.mp-c{display:flex;align-items:center;justify-content:center;gap:0;position:relative}.mp-c .mp-z{--mpc:#35102c;width:118px;flex:none}.mp-c .mp-ln{width:34px;border-top:2.5px solid #35102c;opacity:.55;margin-bottom:26px;flex:none}
-.mp-shop{width:190px;flex:none}.mp-shop svg{display:block;width:100%;height:auto;overflow:visible}
-.mp-pan{border:0;padding:0;margin:0;background:var(--card);color:var(--ink);max-width:none;max-height:none}
-.mp-hd{position:relative;min-height:212px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(100deg,var(--card) 20%,var(--pk2))}
-.mp-hd img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:50% 14%;-webkit-mask-image:linear-gradient(to right,transparent 2%,rgba(0,0,0,.5) 24%,#000 46%),linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 18%,#000 40%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 2%,rgba(0,0,0,.5) 24%,#000 46%),linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 18%,#000 40%);mask-composite:intersect;animation:mpfoto .8s ease-out both}
-@keyframes mpfoto{from{opacity:0}to{opacity:1}}
-.mp-hd>div{position:relative;width:60%;padding:20px 0 18px 24px}.mp-hd h3{margin:0!important;font-size:clamp(25px,1.9vw,34px)!important;line-height:1.06!important}.mp-hd p{margin:7px 0 0!important;font-size:16.5px!important;line-height:1.4;color:var(--ink)!important}
-.mp-x{position:absolute;z-index:3;right:12px;top:12px;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font-size:17px;cursor:pointer}.mp-x:hover{background:var(--pink)}
-.mp-pan .sv-row{padding:14px 24px}
-.mp-nx{display:flex;justify-content:space-between;gap:14px;padding:6px 24px 10px;border-top:1.5px solid var(--ink)}.mp-nx button{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 15px/1.25 Figtree,sans-serif;text-align:left;cursor:pointer}.mp-nx button:last-child{text-align:right}.mp-nx button:hover{text-decoration:underline}
-@media(min-width:1160px){
-  .mp{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(28px,3vw,56px);align-items:start}
-  .mp-map{position:sticky;top:88px}
-  .mp-pan[open]{position:relative;inset:auto;width:100%;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
-  .mp-x{display:none}
-}
-@media(min-width:1160px){.mp{--d:clamp(68px,6.3vw,108px)}.mp-z{font-size:clamp(13.5px,1.05vw,16px)}}
-@media(min-width:1700px){.mp-z{font-size:17px}.mp-shop{width:220px}.mp-c .mp-z{width:134px}}
-@media(min-width:760px){
-  .mp-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a b" "c c" "d e";column-gap:56px;row-gap:2px}
-  .g0{grid-area:a}.g1{grid-area:b}.mp-c{grid-area:c;margin:2px 152px 8px 0}.g3{grid-area:d}.g2{grid-area:e}
-  .g1 h3,.g2 h3{text-align:right}
-  /* ramales que unen cada objetivo con tu negocio */
-  .mp-g::before{content:"";position:absolute;width:56px;border:0 solid var(--mpc);opacity:.55}
-  .g0::before,.g3::before{left:calc(100% - 16.66%);width:calc(16.66% + 12px);border-right-width:2.5px}.g3::before{left:75%;width:calc(25% + 12px)}
-  .g1::before,.g2::before{right:calc(100% - 16.66%);width:calc(16.66% + 12px);border-left-width:2.5px}
-  .g0::before,.g1::before{top:calc(var(--d)/2 + var(--h));bottom:-20px;border-top-width:2.5px}.g0::before{border-top-right-radius:20px}.g1::before{border-top-left-radius:20px}
-  .g2::before,.g3::before{top:-50px;height:calc(50px + var(--h) + var(--d)/2);border-bottom-width:2.5px}.g3::before{border-bottom-right-radius:20px}.g2::before{border-bottom-left-radius:20px}
-  .mp-g{--h:40px}.mp-g h3{height:28px;white-space:nowrap}
-}
-@media(max-width:1159px){
-  .mp-pan[open]{position:fixed;inset:auto 0 0;width:min(720px,100%);margin:0 auto;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;animation:mpsheet .35s cubic-bezier(.2,.8,.2,1) both}
-  .mp-pan::backdrop{background:rgba(53,16,44,.5)}.mp-x{position:sticky;float:right;z-index:3;margin:12px 12px -56px 0;right:12px}
-}
-@keyframes mpsheet{from{transform:translateY(60%)}to{transform:none}}
-@media(max-width:759px){.mp{--d:84px}.mp-map{display:grid;gap:26px}.mp-c{order:-1}.mp-c .mp-z{width:96px}.mp-g h3{text-align:center;margin-bottom:14px!important}.mp-z{font-size:15px}.mp-g.g3 .mp-r{max-width:270px;margin:0 auto}.mp-shop{width:170px}.mp-hd>div{width:64%;padding:18px 0 16px 18px}.mp-pan .sv-row{padding:15px 18px}.mp-nx{padding:8px 18px calc(14px + env(safe-area-inset-bottom,0px))}}
-@media(max-width:380px){.mp{--d:74px}.mp-z{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.mp-pan[open],.mp-hd img{animation:none!important}.mp-d{transition:none}}
+/* Servicios como mesa de trabajo: cada área es una pieza real (claqueta, sobre, cartel, entrada...). Al abrirla sale su hoja de precios */
+@font-face{font-family:Anton;src:url(/vendor/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Reenie;src:url(/vendor/reenie.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Shrik;src:url(/vendor/shrikhand.woff2) format("woff2");font-display:swap}
+.ms{position:relative;margin:30px 0 34px}
+.ms-p{position:relative;display:block;padding:0;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .28s cubic-bezier(.2,.8,.3,1);-webkit-tap-highlight-color:transparent}
+.ms-p svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 1px rgba(53,16,44,.22)) drop-shadow(0 7px 10px rgba(53,16,44,.15))}
+.ms-p text{user-select:none}
+.ms-p:focus-visible{outline:3px solid var(--acc);outline-offset:6px;border-radius:4px;z-index:5}
+@media(hover:hover){.ms-p:hover{transform:rotate(0deg) translateY(-7px) scale(1.025);z-index:5}}
+.ms-n{position:absolute;right:-8px;top:-10px;min-width:30px;height:30px;padding:0 8px;background:var(--acc);color:#fff;font:700 15px/30px Figtree,sans-serif;text-align:center;border-radius:3px;transform:rotate(5deg);z-index:2}.ms-n:empty{display:none}
+@media(min-width:860px){.ms{aspect-ratio:1360/900}.ms-p{position:absolute;left:calc(var(--x)/13.6*1%);top:calc(var(--y)/9*1%);width:calc(var(--w)/13.6*1%)}}
+@media(max-width:859px){.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:center;justify-items:center;max-width:600px;margin-left:auto;margin-right:auto}.ms-p{order:var(--o);width:100%}.ms-p.an{grid-column:1/-1;width:min(88%,430px)}.ms-n{right:-4px}a.ms-p.an{width:min(66%,300px)}}
+/* hoja de precios */
+.mp-pan{border:0;padding:0;background:var(--card);color:var(--ink);max-width:none;max-height:none}
+.mp-pan[open]{position:fixed;inset:0 0 0 auto;margin:0;width:min(600px,100%);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;animation:mphoja .34s cubic-bezier(.2,.8,.2,1) both}
+.mp-pan::backdrop{background:rgba(53,16,44,.42)}
+@keyframes mphoja{from{transform:translateX(50%);opacity:.3}to{transform:none;opacity:1}}
+.mp-hd{padding:44px 90px 24px 28px;background:var(--pk2);border-bottom:1.5px solid var(--ink)}.mp-hd h3{margin:0!important;font-size:clamp(32px,3vw,42px)!important;line-height:1.04!important}.mp-hd p{margin:9px 0 0!important;font-size:17px!important;line-height:1.4;color:var(--ink)!important}
+.mp-x{position:sticky;float:right;z-index:3;top:14px;margin:14px 14px -62px 0;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}.mp-x:hover{background:var(--pink)}
+.mp-nx{display:flex;justify-content:space-between;gap:14px;padding:10px 28px 22px;border-top:1.5px solid var(--ink)}.mp-nx button{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 15px/1.25 Figtree,sans-serif;text-align:left;cursor:pointer}.mp-nx button:last-child{text-align:right}.mp-nx button:hover{text-decoration:underline}
+@media(max-width:640px){.mp-pan[open]{inset:auto 0 0;height:auto;max-height:92vh;max-height:92dvh;border-radius:14px 14px 0 0;animation-name:mpsube}.mp-hd{padding:28px 76px 18px 18px}.mp-nx{padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px))}}
+@keyframes mpsube{from{transform:translateY(50%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.mp-pan[open]{animation:none}.ms-p{transition:none}}
 /* Estudio a medida (contacto) y selector de correo */
 .fobj{border:0;padding:0;margin:0;min-width:0}.fobj legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fobj small{font-weight:400;color:var(--soft)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips label{display:block;position:relative;cursor:pointer}
@@ -1698,21 +1671,13 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <section class="nextp" data-page="inicio"><div class="wrap"><div class="ctx"><h3>¿Quieres ver todo lo que podemos hacer por tu empresa?</h3><p>12 áreas con precios claros: redes, SEO, portavoz, eventos, ventas y consultoría.</p><a class="ctab" href="#servicios">Explorar los 50 servicios <b>→</b></a></div></div></section>
 
 <section id="servicios" data-page="servicios"><div class="wrap">
-<div class="sv-head">
-  <div>
+<div class="sv-head"><div>
     <div class="kick">Servicios y precios</div>
-    <h2>Este es tu territorio. <em>Haz que se oiga tu voz</em></h2>
-    <p class="lead">Doce áreas alrededor de tu negocio. Selecciona una para ver sus servicios y precios.</p>
-  </div>
-  <a class="sv-quiz" href="/metodo-voice">
-    <span class="sv-qic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.2 2.1 6.8L12 16l-6.6 4 2.1-6.8L2 9h7z"/></svg></span>
-    <span><small>¿Quieres delegar todo el área?</small><b>Ver Método VOICE →</b></span>
-  </a>
-</div>
-<div class="sv-stage mp" id="mp">
-<div class="mp-map" id="mpmap" role="group" aria-label="Áreas de servicio"></div>
-<dialog class="mp-pan" id="tp" aria-labelledby="mp-h"></dialog>
-</div>
+    <h2>Todo lo que puedo hacer <em>por tu negocio</em></h2>
+    <p class="lead">Cada pieza de la mesa es un servicio. Abre la que necesites para ver qué incluye y cuánto cuesta.</p>
+</div></div>
+<div class="sv-stage" id="mp"><div class="ms" id="mpmap" role="group" aria-label="Áreas de servicio"></div>
+<dialog class="mp-pan" id="tp" aria-labelledby="mp-h"></dialog></div>
 <div class="sv-dock" id="tfoot"></div>
 </div></section>
 
@@ -2141,41 +2106,55 @@ const add=id=>`<button type="button" class="add" data-id="${id}" aria-pressed="f
 const freqLabel=u=>u==='/mes'?'Mensual':u==='/envío'?'Por envío':u==='/página'?'Por página':'Pago único';
 /* iPhone: cuando Safari encoge su barra queda libre la esquina y el asistente baja hasta ella */
 if(/iPhone/.test(navigator.userAgent)&&!navigator.standalone){let base=innerHeight,w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;base=innerHeight}base=Math.min(base,innerHeight);document.getElementById('chatb').classList.toggle('low',innerHeight-base>30)})}
-/* Plano ilustrado de servicios: cuatro objetivos alrededor de tu negocio */
-const MAPA={t:['Que te encuentren','Que te recuerden','Que te compren','Que hablen de ti'],s:[[1,7,5],[2,3,8],[10,4,11],[9,6],[0]]};
-const DIB=(()=>{const A='fill="#f7a8c4"',B='fill="#c2185b"',W='fill="#fff"',L='fill="none" stroke="#35102c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"',R='fill="none" stroke="#c2185b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';return[
-/* 0 estrategia: plano con ruta y bandera */`<path ${W} d="M18 34l20-7 20 7 20-7v42l-20 7-20-7-20 7z"/><path ${A} d="M38 27l20 7v42l-20-7z"/><path ${L} d="M18 34l20-7 20 7 20-7v42l-20 7-20-7-20 7zM38 27v42M58 34v42"/><path ${R} stroke-dasharray="1 6" d="M25 62c8-12 15 2 23-8 4-6 8-6 14-8"/><path ${B} d="M65 13l17 6-17 7z"/><path ${L} d="M65 13v33"/>`,
-/* 1 redes: móvil con corazón */`<rect ${A} x="33" y="18" width="36" height="64" rx="7"/><rect ${W} x="28" y="14" width="36" height="64" rx="7"/><rect ${A} x="34" y="26" width="24" height="22" rx="2"/><path ${L} d="M34 56h24M34 63h15M43 20h6"/><rect ${L} x="28" y="14" width="36" height="64" rx="7"/><path ${W} d="M54 34h24a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5h-9l-8 8v-8h-7z"/><path ${L} d="M59 34h19a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5h-9l-8 8v-8h-2a5 5 0 0 1-5-5V39a5 5 0 0 1 5-5z"/><path ${B} d="M68.500 54.500c-5-3.800-8-6-8-9.200 0-4.600 5.800-5.600 8-1.800 2.200-3.800 8-2.800 8 1.800 0 3.200-3 5.400-8 9.200z"/>`,
-/* 2 vídeo: claqueta */`<rect ${A} x="22" y="43" width="60" height="38" rx="4"/><rect ${W} x="17" y="39" width="60" height="38" rx="4"/><path fill="#35102c" d="M16 28l57-12 2.500 10-57 12z"/><path ${W} d="M27 25.700l8-1.700 6 8.200-8 1.700zM45 21.900l8-1.700 6 8.200-8 1.700zM63 18.100l8-1.700 4 8.400-6 1.500z"/><path ${L} d="M16 28l57-12 2.500 10-57 12z"/><rect ${L} x="17" y="39" width="60" height="38" rx="4"/><path ${B} d="M41 48.500l16 9.500-16 9.500z"/>`,
-/* 3 diseño: lápiz, curva y muestras */`<rect ${A} x="20" y="22" width="50" height="58" rx="4"/><rect ${W} x="16" y="17" width="50" height="58" rx="4"/><rect ${L} x="16" y="17" width="50" height="58" rx="4"/><circle ${B} cx="27" cy="64" r="4.500"/><circle ${A} cx="39" cy="64" r="4.500"/><circle fill="#35102c" cx="51" cy="64" r="4.500"/><path ${R} d="M24 49c4-24 14-24 20-12"/><path ${A} d="M74 20l9 8-28 30-12 4 3-12z"/><path ${L} d="M74 20l9 8-28 30-12 4 3-12zM68 27l9 8"/>`,
-/* 4 email: sobre abierto con carta */`<path ${A} d="M20 45l33-21 33 21v37H20z"/><path ${W} d="M15 41l33-22 33 22v36H15z"/><rect ${W} x="26" y="17" width="44" height="46" rx="3"/><path ${L} d="M26 47V20a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v27"/><path ${R} d="M35 28h26M35 36h26M35 44h15"/><path ${A} d="M15 41l33 22 33-22v36H15z"/><path ${L} d="M26 33.500L15 41v36h66V41l-11-7.500M15 41l33 22 33-22M15 77l25-19M81 77L56 58"/>`,
-/* 5 publicidad local: megáfono y chincheta */`<path ${A} d="M22 46l38-18v42L22 58z"/><path ${W} d="M18 42l38-18v42L18 54z"/><path ${L} d="M18 42l38-18v42L18 54zM26 56l5 18h9l-5-15M32 35.500v22"/><path ${L} d="M18 42c-6 2-6 10 0 12"/><path ${B} d="M73 22a11 11 0 0 1 11 11c0 8-11 19-11 19S62 41 62 33a11 11 0 0 1 11-11z"/><circle ${W} cx="73" cy="33" r="4.200"/><path ${L} d="M73 22a11 11 0 0 1 11 11c0 8-11 19-11 19S62 41 62 33a11 11 0 0 1 11-11z"/><path ${R} d="M64 62l8 5M62 70l5 7"/>`,
-/* 6 eventos: calendario con estrella */`<rect ${A} x="23" y="27" width="58" height="54" rx="5"/><rect ${W} x="18" y="22" width="58" height="54" rx="5"/><path ${B} d="M18 37V27a5 5 0 0 1 5-5h48a5 5 0 0 1 5 5v10z"/><path ${L} d="M23 22h48a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5zM18 37h58M32 15v13M62 15v13"/><path ${A} d="M47 43l4.200 8.600 9.400 1.300-6.800 6.600 1.600 9.400L47 64.400l-8.400 4.500 1.600-9.400-6.800-6.600 9.400-1.300z"/><path ${L} d="M47 43l4.200 8.600 9.400 1.300-6.800 6.600 1.600 9.400L47 64.400l-8.400 4.500 1.600-9.400-6.800-6.600 9.400-1.300z"/>`,
-/* 7 SEO: navegador y lupa */`<rect ${A} x="18" y="24" width="60" height="48" rx="5"/><rect ${W} x="14" y="19" width="60" height="48" rx="5"/><path ${A} d="M14 31v-7a5 5 0 0 1 5-5h50a5 5 0 0 1 5 5v7z"/><path ${L} d="M19 19h50a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5zM14 31h60M22 25h.1M29 25h.1M36 25h.1"/><path ${R} d="M22 40h16M22 48h12M22 56h9"/><circle ${W} cx="58" cy="53" r="14"/><circle ${L} cx="58" cy="53" r="14"/><path stroke="#c2185b" stroke-width="6.500" stroke-linecap="round" d="M69.500 64.500L81 76"/><path ${L} d="M51 57l5-5 4 3 6-7"/>`,
-/* 8 portavoz: persona a cámara */`<rect ${A} x="20" y="22" width="60" height="54" rx="6"/><rect ${W} x="15" y="17" width="60" height="54" rx="6"/><path ${B} d="M27 71c0-13 8-19 18-19s18 6 18 19z"/><circle ${W} cx="45" cy="38" r="10.500"/><path fill="#35102c" d="M33.500 40c-2-12 4-17 11.500-17s13.500 5 11.500 17c-3-2-4-6-5-9-5 4-13 3-16 3-.4 2-1 4-2 6z"/><path ${L} d="M27 71c0-13 8-19 18-19s18 6 18 19M34.500 38a10.500 10.500 0 0 0 21 0M42 43.500c2 1.500 4 1.500 6 0"/><path ${L} d="M21 17h48a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6V23a6 6 0 0 1 6-6z"/><circle ${B} cx="67" cy="25" r="3.200"/><path ${R} d="M82 34c3 5 3 15 0 20M88 29c5 8 5 22 0 30"/>`,
-/* 9 representación: acreditación */`<path fill="none" stroke="#c2185b" stroke-width="6" stroke-linejoin="round" d="M30 10l18 24 18-24"/><rect ${A} x="28" y="36" width="50" height="48" rx="5"/><rect ${W} x="23" y="32" width="50" height="48" rx="5"/><rect ${L} x="23" y="32" width="50" height="48" rx="5"/><rect fill="#35102c" x="41" y="27" width="14" height="9" rx="2"/><circle ${A} cx="48" cy="48" r="7"/><path ${A} d="M36 67c0-8 5-11 12-11s12 3 12 11z"/><circle ${L} cx="48" cy="48" r="7"/><path ${L} d="M36 67c0-8 5-11 12-11s12 3 12 11zM38 73.500h20"/>`,
-/* 10 ventas: bolsa y etiqueta */`<path ${A} d="M24 36h46l5 47H24z"/><path ${W} d="M21 32h46l5 47H16z"/><path ${L} d="M21 32h46l5 47H16zM32 41V27a12 12 0 0 1 24 0v14"/><path ${B} d="M62 44l17-5 7 24-17 5-9-7z"/><path ${L} d="M62 44l17-5 7 24-17 5-9-7z"/><path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" d="M79 48c-5-2-8 0-8 5s5 7 9 4M68.500 52.500l7-2M69 56.500l7-2"/><path ${R} d="M28 60l9 8 15-17"/>`,
-/* 11 formación: pizarra con gráfica */`<rect ${A} x="20" y="21" width="62" height="44" rx="4"/><rect ${W} x="15" y="16" width="62" height="44" rx="4"/><path ${A} d="M25 53V43h8v10zM39 53V36h8v17z"/><path ${B} d="M53 53V28h8v25z"/><path ${L} d="M19 16h54a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4zM25 53V43h8v10M39 53V36h8v17M53 53V28h8v25M22 53h46M46 10v6M46 60v10M46 64L32 82M46 64l14 18"/><path ${R} d="M25 35l14-9 8 3 9-8"/>`]})();
-const TIENDA=`<svg viewBox="0 0 220 176" aria-hidden="true"><path fill="#f7a8c4" d="M30 70h172v98H30z"/><path fill="#fff" d="M22 62h172v102H22z"/><path fill="#fbdfe8" d="M38 92h66v46H38z"/><path fill="#c2185b" d="M128 88h44v76h-44z"/><path fill="#fff" d="M135 96h30v34h-30z"/><path fill="none" stroke="#35102c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M22 62v102h172V62M38 92h66v46H38zM71 92v46M128 164V88h44v76M135 96h30v34h-30zM10 164h200M34 146h74"/><circle cx="163" cy="141" r="2.600" fill="#fff"/><path fill="#fff" d="M12 62l14-32h164l14 32z"/><path fill="#c2185b" d="M12 62l14-32h23.400L41 62zM69.300 62l4.100-32h23.500L96.600 62zM123.500 62l-.4-32h23.500l4.100 32zM179 62l-8.400-32H190l14 32z"/><path fill="none" stroke="#35102c" stroke-width="3" stroke-linejoin="round" d="M12 62l14-32h164l14 32zM12 62c0 14 29 14 29 0 0 14 28.300 14 28.300 0 0 14 27.300 14 27.300 0 0 14 26.900 14 26.900 0 0 14 27.200 14 27.200 0 0 14 28.300 14 28.300 0 0 14 25 14 25 0"/><rect x="42" y="4" width="132" height="32" rx="6" fill="#35102c"/><text x="108" y="26.500" text-anchor="middle" fill="#fff" style="font:600 19px Fraunces,Georgia,serif">Tu negocio</text><path fill="none" stroke="#c2185b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M48 128l14-13 10 8 20-20"/></svg>`;
-const mpEl=$('#mp'),mpS=$('#mpmap'),pfp=$('#tp'),mpBig=matchMedia('(min-width:1160px)'),mpCalm=matchMedia('(prefers-reduced-motion:reduce)');
+/* Mesa de trabajo: [índice, x, y, ancho, giro, orden en móvil, ancha en móvil] sobre un lienzo de 1360 x 900 */
+const MESA=[[0,4,8,350,-2.2,1,1],[1,366,0,226,1.6,2,0],[7,622,18,372,-1.1,4,1],[8,1066,0,230,2.6,8,0],
+ [2,18,312,322,1.8,5,0],[3,384,352,212,-2.4,3,0],[4,632,214,344,1.5,9,1],[9,1138,300,206,-1.8,10,0],
+ [5,622,474,226,-1.4,7,0],[10,884,456,214,2,11,0],[6,2,650,352,-2.6,12,1],[11,384,664,206,2.4,6,0]];
+const PZ=(()=>{const K='#35102c',C='#c2185b',P='#f7a8c4',S='#fbd9e5',W='#fff',T=(x,y,z,f,t,c,o='')=>`<text x="${x}" y="${y}" font-family="${f}" font-size="${z}" fill="${c||K}" ${o}>${t}</text>`,
+ FR='Fraunces,Georgia,serif',FG='Figtree,sans-serif',AN='Anton,Impact,sans-serif',RE='Reenie,cursive',SH='Shrik,Georgia,serif',M='text-anchor="middle"',B='font-weight="700"';
+ const ln=(x1,y,x2,c=K,w=2,o='')=>`<path d="M${x1} ${y}H${x2}" stroke="${c}" stroke-width="${w}" ${o}/>`;return{
+/* 0 estrategia: hoja cuadriculada con el plan a mano */
+0:d=>`<svg viewBox="0 0 338 270"><path fill="${W}" d="M0 0h338v232l-40 38H0z"/><path stroke="${S}" stroke-width="1.500" d="${[...Array(12)].map((_,i)=>`M${26*(i+1)} 0V${i>10?240:270}`).join('')}${[...Array(10)].map((_,i)=>`M0 ${26*(i+1)}H${i>8?308:338}`).join('')}"/><path fill="${P}" d="M338 232h-40v38z"/>${T(24,66,54,FR,'Estrategia',K,'font-style="italic" font-weight="600"')}<path d="M26 88c60-7 150-8 226-3" stroke="${C}" stroke-width="5" fill="none" stroke-linecap="round"/>${T(28,132,36,RE,'a quién hablas')}${T(28,168,36,RE,'qué publicas y cuándo')}${T(28,204,36,RE,'qué quieres conseguir')}${T(28,248,24,FG,d,C,B)}</svg>`,
+/* 1 redes: publicación impresa */
+1:d=>`<svg viewBox="0 0 226 326"><path fill="${W}" d="M0 0h226v326H0z"/><circle cx="26" cy="25" r="13" fill="${C}"/><path stroke="${K}" stroke-width="5" stroke-linecap="round" d="M49 20h70"/><path stroke="${P}" stroke-width="5" stroke-linecap="round" d="M49 31h44"/><path fill="${K}" d="M0 48h226v170H0z"/><path fill="${C}" d="M0 218l96-170h130v56l-64 114z"/>${T(16,108,50,SH,'Hoy',W)}${T(16,154,50,SH,'abrimos',W,'textLength="192" lengthAdjust="spacingAndGlyphs"')}${T(16,200,50,SH,'a las 9',W)}<path d="M18 236h24v16H30l-7 7v-7h-5zM56 236h26l-9 22-5-11z" fill="none" stroke="${K}" stroke-width="2.800" stroke-linejoin="round"/>${T(16,288,25,FG,'Gestión de redes',K,B+' textLength="194" lengthAdjust="spacingAndGlyphs"')}${T(16,314,22,FG,d,C,B)}</svg>`,
+/* 2 vídeo: claqueta */
+2:d=>`<svg viewBox="0 0 300 246"><g transform="rotate(-9 8 62)"><path fill="${K}" d="M4 16h290v36H4z"/><path fill="${W}" d="M26 16h34l22 36H48zM98 16h34l22 36h-34zM170 16h34l22 36h-34zM242 16h34l18 30v6h-30z"/></g><path fill="${K}" d="M4 58h292v188H4z"/><path fill="${W}" d="M4 58h22l22 28H4zM66 58h34l22 28H88zM140 58h34l22 28h-34zM214 58h34l22 28h-34zM288 58h8v10z"/>${T(20,152,58,AN,'Vídeo y reels',W,'textLength="260" lengthAdjust="spacingAndGlyphs"')}<path stroke="${P}" stroke-width="2" d="M20 170h260M106 170v62M190 170v62"/>${T(20,190,17,FG,'Escena',P,B)}${T(120,190,17,FG,'Toma',P,B)}${T(204,190,17,FG,'Desde',P,B)}${T(22,228,42,RE,'1',W)}${T(122,228,42,RE,'3',W)}${T(204,224,22,FG,d.replace('desde ',''),W,B)}</svg>`,
+/* 3 diseño: cartel */
+3:d=>`<svg viewBox="0 0 212 296"><path fill="${P}" d="M0 0h212v296H0z"/><path fill="${C}" d="M0 0h212v88Q106 142 0 88z"/><path fill="${K}" d="M0 296V214l58 82z"/><path fill="${W}" d="M106 120h106v70a53 53 0 0 1-106 0z"/>${T(12,82,62,SH,'Diseño',W,'textLength="186" lengthAdjust="spacingAndGlyphs"')}${T(14,178,58,SH,'gráfico',K,'textLength="184" lengthAdjust="spacingAndGlyphs"')}${T(198,276,23,FG,d,K,B+' text-anchor="end"')}<path d="M86-9h44v22H86z" fill="#fff" opacity=".72"/></svg>`,
+/* 4 email: sobre con sello */
+4:d=>`<svg viewBox="0 0 344 222"><path fill="${W}" d="M0 0h344v222H0z"/><path fill="none" stroke="${C}" stroke-width="9" stroke-dasharray="22 14" d="M4.500 4.500h335v213h-335z"/><path fill="none" stroke="${K}" stroke-width="9" stroke-dasharray="22 14" stroke-dashoffset="18" d="M4.500 4.500h335v213h-335z" opacity=".9"/><path fill="${C}" d="M262 28h54v66h-54z"/><path fill="none" stroke="${W}" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round" d="M262 28h54v66h-54z"/>${T(289,72,30,SH,'msm',W,M+' textLength="42" lengthAdjust="spacingAndGlyphs"')}<g fill="none" stroke="${K}" stroke-width="2.200" opacity=".75"><circle cx="240" cy="66" r="25"/><circle cx="240" cy="66" r="17"/><path d="M180 54c10-6 16 6 26 0M180 66c10-6 16 6 26 0M180 78c10-6 16 6 26 0"/></g>${T(34,108,64,RE,'Email',K)}${T(34,150,64,RE,'y newsletter',K)}${ln(34,164,290,P,2.5)}${T(312,196,23,FG,d,C,B+' text-anchor="end"')}</svg>`,
+/* 5 publicidad local: anuncio con tiras para arrancar */
+5:d=>`<svg viewBox="0 0 226 330"><path fill="${W}" d="M0 0h226v262h-.5V330h-36v-68h-2v68h-35.500v-68h-40v62l-35-4v-58h-2v68H37.500v-68h-2v68H0z"/>${T(16,66,48,AN,'PUBLICIDAD',C,'textLength="194" lengthAdjust="spacingAndGlyphs"')}${T(16,122,48,AN,'Y PRESENCIA',K,'textLength="194" lengthAdjust="spacingAndGlyphs"')}${T(16,196,70,AN,'LOCAL',K,'textLength="132" lengthAdjust="spacingAndGlyphs"')}<path fill="${C}" d="M186 136c14 0 25 11 25 25 0 18-25 40-25 40s-25-22-25-40c0-14 11-25 25-25z"/><circle cx="186" cy="161" r="9" fill="${W}"/>${T(16,238,24,FG,d,C,B)}<path stroke="${K}" stroke-width="1.500" stroke-dasharray="4 4" d="M0 262h226"/>${[0,1,4,5].map(i=>`<text transform="translate(${i*38+13} 270) rotate(90)" font-family="${FG}" font-weight="700" font-size="13" fill="${K}">Llámame</text>`).join('')}<circle cx="113" cy="10" r="6" fill="${C}"/></svg>`,
+/* 6 eventos: entrada */
+6:d=>`<svg viewBox="0 0 350 168"><path fill="${C}" d="M0 0h252a12 12 0 0 0 24 0h74v168h-74a12 12 0 0 0-24 0H0z"/><path stroke="${W}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" d="M264 22v126"/><path stroke="${P}" stroke-width="2" fill="none" d="M12 12h228v144H12z"/>${T(28,44,18,FG,'Entrada n.º 0027',P,B)}${T(28,100,50,AN,'EVENTOS',W,'textLength="196" lengthAdjust="spacingAndGlyphs"')}${T(28,142,34,AN,'Y ACCIONES',W,'textLength="196" lengthAdjust="spacingAndGlyphs"')}<text transform="translate(318 152) rotate(-90)" font-family="${FG}" font-weight="700" font-size="25" fill="${W}" textLength="136" lengthAdjust="spacingAndGlyphs">${d}</text></svg>`,
+/* 7 SEO: resultado de búsqueda */
+7:d=>`<svg viewBox="0 0 372 172"><path fill="${W}" d="M0 0h372v172H0z"/><rect x="16" y="16" width="340" height="56" rx="28" fill="${W}" stroke="${K}" stroke-width="3"/><circle cx="46" cy="42" r="9.500" fill="none" stroke="${C}" stroke-width="4"/><path stroke="${C}" stroke-width="4" stroke-linecap="round" d="M53 49l8 8"/>${T(74,55,33,FG,'SEO y web',K,B+' textLength="158" lengthAdjust="spacingAndGlyphs"')}<path stroke="${C}" stroke-width="3" d="M242 30v28"/>${T(22,108,23,FR,'1.º Tu negocio',C,'font-weight="600" text-decoration="underline"')}${ln(22,124,200,P,6,'stroke-linecap="round"')}${ln(22,140,176,P,6,'stroke-linecap="round"')}${T(350,146,23,FG,d,K,B+' text-anchor="end"')}</svg>`,
+/* 8 portavoz: foto revelada */
+8:d=>`<svg viewBox="0 0 222 290"><path fill="${W}" d="M0 0h222v290H0z"/><svg x="14" y="14" width="194" height="184" viewBox="0 0 194 184" style="filter:none;overflow:hidden"><image href="img/cartera-09.jpg" width="194" height="259" y="-28" preserveAspectRatio="xMidYMin slice"/></svg>${T(111,230,39,RE,'Imagen y portavoz',K,M+' textLength="194" lengthAdjust="spacingAndGlyphs"')}${T(111,268,23,FG,d,C,B+' '+M)}<path d="M78-12h66v26H78z" fill="${P}" opacity=".85"/></svg>`,
+/* 9 representación: acreditación */
+9:d=>`<svg viewBox="0 0 206 330"><path fill="none" stroke="${C}" stroke-width="15" stroke-linejoin="round" d="M52-2l51 70 51-70"/><path fill="${K}" d="M90 60h26v24H90z"/><rect y="78" width="206" height="252" rx="12" fill="${W}"/><rect x="82" y="88" width="42" height="9" rx="4.500" fill="${S}"/><path fill="${K}" d="M0 108h206v46H0z"/>${T(103,143,32,AN,'MAY',W,M+' letter-spacing="5"')}${T(103,194,27,FR,'Representación',K,M+' font-weight="600" textLength="180" lengthAdjust="spacingAndGlyphs"')}${T(103,232,32,FR,'y RR. PP.',C,M+' font-weight="600" font-style="italic"')}<path stroke="${K}" stroke-width="3" d="M26 252v26M32 252v26M41 252v26M46 252v26M56 252v26M66 252v26M70 252v26M82 252v26M88 252v26M98 252v26M106 252v26M112 252v26M124 252v26M130 252v26M142 252v26M147 252v26M158 252v26M168 252v26M173 252v26M180 252v26"/>${T(103,312,23,FG,d,C,B+' '+M)}</svg>`,
+/* 10 ventas: tique de caja */
+10:d=>`<svg viewBox="0 0 214 340"><path fill="${W}" d="M0 0h214v328l-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12-11.900-12-11.900 12L0 328z"/>${T(107,56,44,AN,'COMERCIAL',K,M+' textLength="182" lengthAdjust="spacingAndGlyphs"')}${T(107,102,40,AN,'Y VENTAS',C,M+' textLength="182" lengthAdjust="spacingAndGlyphs"')}<path stroke="${K}" stroke-width="2" stroke-dasharray="7 6" d="M16 120h182M16 244h182"/>${[['Llamadas','12'],['Visitas','4'],['Presupuestos','3']].map((r,i)=>T(16,152+i*36,22,FG,r[0],K)+T(198,152+i*36,22,FG,r[1],K,B+' text-anchor="end"')).join('')}${T(107,290,28,FG,d,C,B+' '+M)}<path stroke="${K}" stroke-width="2" stroke-dasharray="7 6" d="M16 308h182"/></svg>`,
+/* 11 formación: nota adhesiva y lápiz */
+11:d=>`<svg viewBox="0 0 206 220"><path fill="${P}" d="M0 0h206v180l-38 34C110 206 50 208 0 214z"/><path fill="#e58bac" d="M206 180l-38 34-2-32z"/>${T(16,62,50,RE,'Consultoría',K,'textLength="172" lengthAdjust="spacingAndGlyphs"')}${T(16,106,50,RE,'y formación',K,'textLength="172" lengthAdjust="spacingAndGlyphs"')}<path d="M18 120c40-6 100-6 160-2" stroke="${C}" stroke-width="4" fill="none" stroke-linecap="round"/>${T(16,164,23,FG,d,K,B)}</svg>`,
+/* todo junto: carpeta del Método VOICE */
+v:()=>`<svg viewBox="0 0 240 250"><path fill="${W}" d="M22 6h178v60H22z" transform="rotate(-2 110 30)"/><path fill="${P}" d="M40 14h178v60H40z" transform="rotate(2 120 40)"/><path fill="#240a1e" d="M0 34h92l16 20h132v30H0z"/><path fill="${K}" d="M0 64h240v186H0z"/><path fill="${W}" d="M18 88h204v74H18z"/>${T(120,118,24,FG,'Todo el área, con el',K,M+' '+B+' textLength="184" lengthAdjust="spacingAndGlyphs"')}${T(120,150,30,FR,'Método VOICE',C,M+' font-weight="600" font-style="italic" textLength="184" lengthAdjust="spacingAndGlyphs"')}${T(20,220,26,FG,'Ver los planes →',W,B+' textLength="186" lengthAdjust="spacingAndGlyphs"')}</svg>`}})();
+const mpEl=$('#mp'),mpS=$('#mpmap'),pfp=$('#tp');
 let curCat=-1,mpOn=false;
 function mpDraw(){
-  const z=i=>`<button type="button" class="mp-z" id="mp-${i}" data-i="${i}" aria-expanded="false" aria-label="${CATS[i].name}, ${CATS[i].items.length} servicios"><span class="mp-d" aria-hidden="true"><svg viewBox="0 0 96 96">${DIB[i]}</svg></span><span>${CATS[i].name.replace('RR. PP.','RR.\u00a0PP.')}</span><span class="mp-n"></span></button>`;
-  mpS.innerHTML=MAPA.t.map((t,l)=>`<div class="mp-g g${l}"><h3>${t}</h3><div class="mp-r">${MAPA.s[l].map(z).join('')}</div></div>`).join('')+`<div class="mp-c">${z(0)}<span class="mp-ln"></span><div class="mp-shop">${TIENDA}</div></div>`;
-  mpOn=true;if(mpBig.matches)tab(0);mpPaint();
+  const desde=c=>'desde '+Math.min(...c.items.map(x=>x[1])).toString().replace(/\B(?=(\d{3})+$)/g,'.')+' €',st=m=>`--x:${m[1]};--y:${m[2]};--w:${m[3]};--r:${m[4]}deg;--o:${m[5]}`;
+  mpS.innerHTML=MESA.map(m=>{const c=CATS[m[0]],d=desde(c);return `<button type="button" class="ms-p${m[6]?' an':''}" id="mp-${m[0]}" data-i="${m[0]}" style="${st(m)}" aria-haspopup="dialog" aria-label="${c.name}, ${c.items.length} servicios, ${d}">${PZ[m[0]](d).replace('<svg ','<svg aria-hidden="true" ')}<span class="ms-n"></span></button>`}).join('')+`<a class="ms-p an" href="/metodo-voice" style="${st([0,1112,648,240,1.6,13])}" aria-label="Delegar todo el área con el Método VOICE">${PZ.v().replace('<svg ','<svg aria-hidden="true" ')}</a>`;
+  mpOn=true;mpPaint();
 }
-function mpPaint(){
-  CATS.forEach((c,i)=>{const g=$('#mp-'+i);if(!g)return;g.classList.toggle('on',i===curCat);g.setAttribute('aria-expanded',i===curCat);
-    const n=picked.filter(id=>id.startsWith('s'+i+'-')).length;g.querySelector('.mp-n').textContent=n||''});
-}
+function mpPaint(){CATS.forEach((c,i)=>{const g=$('#mp-'+i);if(!g)return;const n=picked.filter(id=>id.startsWith('s'+i+'-')).length;g.querySelector('.ms-n').textContent=n?n+' ✓':''})}
 function closeCat(focus){
   if(curCat<0)return;const i=curCat;curCat=-1;if(pfp.open)pfp.close();document.documentElement.style.overflow='';
   mpPaint();
-  if(focus)$('#mp-'+i).focus({preventScroll:true});else if(document.activeElement&&document.activeElement.closest('.mp-z'))document.activeElement.blur();
+  if(focus)$('#mp-'+i).focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur();
 }
 function tab(i,fromUser){
   i=((i%CATS.length)+CATS.length)%CATS.length;
-  if(i===curCat){if(!mpBig.matches)closeCat();return}
+  if(i===curCat)return;
   curCat=i;
   const c=CATS[i];
   const rowsHtml=c.items.map((it,ii)=>{
@@ -2185,19 +2164,15 @@ function tab(i,fromUser){
     }
     return `<div class="sv-row" data-id="s${i}-${ii}"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[4]?`<small>${it[4]} </small>`:''}${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir</button></div></div>`;
   }).join('');
-  const R=[0,...MAPA.s.slice(0,4).flat()],N=R.length,at=R.indexOf(i),pi=R[(at+N-1)%N],ni=R[(at+1)%N],pv=CATS[pi].name,nx=CATS[ni].name;
-  pfp.innerHTML=`<button type="button" class="mp-x" aria-label="Cerrar ${c.name}">✕</button><div class="mp-hd"><img src="img/${TIMG[c.name]}" alt="" width="760" height="1013" style="object-position:50% ${[30,26,24,26,22,26,25,48,20,20,18,40][i]||24}%"><div><h3 id="mp-h">${c.name}</h3><p>${c.text}</p></div></div><div class="mp-ls">${rowsHtml}</div><div class="mp-nx"><button type="button" data-go="${pi}">← ${pv}</button><button type="button" data-go="${ni}">${nx} →</button></div>`;
-  const big=mpBig.matches;
-  if(big){if(!pfp.open)pfp.show()}
-  if(big&&document.activeElement&&pfp.contains(document.activeElement)&&!fromUser)document.activeElement.blur();
-  if(!big){if(!pfp.open)pfp.showModal();document.documentElement.style.overflow='hidden';pfp.scrollTop=0}
+  const R=MESA.map(m=>m[0]),N=R.length,at=R.indexOf(i),pi=R[(at+N-1)%N],ni=R[(at+1)%N],pv=CATS[pi].name,nx=CATS[ni].name;
+  pfp.innerHTML=`<button type="button" class="mp-x" aria-label="Cerrar ${c.name}">✕</button><div class="mp-hd"><h3 id="mp-h">${c.name}</h3><p>${c.text}</p></div><div class="mp-ls">${rowsHtml}</div><div class="mp-nx"><button type="button" data-go="${pi}">← ${pv}</button><button type="button" data-go="${ni}">${nx} →</button></div>`;
+  if(!pfp.open)pfp.showModal();document.documentElement.style.overflow='hidden';pfp.scrollTop=0;
   render();
-  if(big&&fromUser){const top=mpEl.getBoundingClientRect().top,head=document.querySelector('nav').offsetHeight+18;if(top<head-30)window.scrollBy({top:top-head,behavior:mpCalm.matches?'instant':'smooth'})}
   if(fromUser&&window.mayTrack)window.mayTrack('select_service_tab',{category:c.name});
 }
 window.__openTab=(i,u)=>setTimeout(()=>{if(i!==curCat)tab(i,u)},420);
 mpEl.addEventListener('click',e=>{
-  const z=e.target.closest('.mp-z');if(z){tab(+z.dataset.i,true);return}
+  const z=e.target.closest('.ms-p[data-i]');if(z){tab(+z.dataset.i,true);return}
   if(e.target===pfp||e.target.closest('.mp-x')){closeCat(e.detail===0);return}
   const go=e.target.closest('[data-go]');if(go){tab(+go.dataset.go,true);return}
   if(e.target.closest('.add')||e.target.closest('a'))return;
@@ -2205,8 +2180,7 @@ mpEl.addEventListener('click',e=>{
   if(row){const ad=row.querySelector('.add');if(ad)ad.click()}
 });
 pfp.addEventListener('cancel',e=>{e.preventDefault();closeCat(true)});
-addEventListener('popstate',()=>{if(!mpBig.matches)closeCat()});
-mpBig.addEventListener('change',()=>{closeCat();if(mpBig.matches)tab(0)});
+addEventListener('popstate',()=>closeCat());
 
 $('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">Recomendado</span>':''}<h3 style="font-size:30px">${p.name}</h3><p class="mu" style="margin:0">${p.for}</p><div class="big">${p.from?'<small class="dsd">desde</small>':''}${p.price}€<small> /mes</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${add(p.id)}</div>`).join('');
 const rows=[["Redes sociales gestionadas","1","2","3"],["Publicaciones al mes","8","12","16"],["Reels editados","1","4","6"],["Stories semanales",0,1,1],["Calendario de contenidos",1,1,1],["Community management",0,1,1],["Informe de métricas","Sencillo","Con propuestas","Con reunión"],["Newsletter mensual",0,0,1],["Gestión de anuncios en Meta",0,0,1],["Plan de marketing trimestral",0,0,1]];
