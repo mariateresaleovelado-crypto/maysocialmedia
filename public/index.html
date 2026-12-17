@@ -1570,6 +1570,30 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .ed-ban .ed-media img{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 30%!important}
 #en-tu-negocio .ed-media img{object-position:28% 82%!important}
 
+/* En /como-trabajo: paso actual a la izquierda y banner de llamada alineado a la derecha */
+#proceso .proc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(22px,2.2vw,34px);align-items:stretch;margin-top:30px}
+#proceso .proc-row .tdet{margin-top:0!important;height:100%;border-radius:24px;grid-template-columns:minmax(0,1fr) clamp(145px,11.5vw,195px)!important;gap:0!important}
+#proceso .proc-row .tdl{padding:clamp(24px,2.2vw,32px);justify-content:center}
+#proceso .proc-row .tdr{padding:22px 16px;border-left:1.5px solid var(--ink)}
+#proceso .proc-row .tbig{font-size:clamp(62px,4.8vw,94px)!important}
+#proceso .proc-row .ed-ban{margin:0!important;height:100%;grid-template-columns:clamp(185px,15.5vw,270px) minmax(0,1fr)!important}
+#proceso .proc-row .ed-media{min-height:100%}
+#proceso .proc-row .ed-media img{object-position:50% 22%!important;-webkit-mask-image:linear-gradient(to left,transparent 0%,rgba(0,0,0,.35) 10%,rgba(0,0,0,.8) 20%,#000 32%,#000 100%)!important;mask-image:linear-gradient(to left,transparent 0%,rgba(0,0,0,.35) 10%,rgba(0,0,0,.8) 20%,#000 32%,#000 100%)!important}
+#proceso .proc-row .ed-body{padding:clamp(24px,2.2vw,34px);justify-content:center}
+@media(max-width:1180px){
+  #proceso .proc-row{grid-template-columns:minmax(0,1fr);gap:26px}
+  #proceso .proc-row .tdet{height:auto;grid-template-columns:minmax(0,1fr) minmax(180px,28%)!important}
+  #proceso .proc-row .ed-ban{height:auto;grid-template-columns:clamp(220px,28vw,320px) minmax(0,1fr)!important}
+}
+@media(max-width:900px){
+  #proceso .proc-row .ed-ban{grid-template-columns:minmax(0,1fr)!important}
+  #proceso .proc-row .ed-media img{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%)!important}
+}
+@media(max-width:700px){
+  #proceso .proc-row .tdet{grid-template-columns:minmax(0,1fr)!important}
+  #proceso .proc-row .tdr{border-left:0;border-bottom:1.5px solid var(--ink)}
+}
+
 @media(min-width:1001px){
   #sobre-mi .split.rev{grid-template-columns:clamp(300px,24vw,460px) minmax(0,1fr)!important}
 }
@@ -1891,6 +1915,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <section id="proceso" data-page="como-trabajo"><div class="wrap">
 <div class="kick">Cómo trabajamos</div><h2>De la primera llamada <em>al primer informe</em></h2><p class="lead">Pulsa cada paso para ver qué pasa en él.</p>
 <div class="tline" id="tline"><i class="fill" id="tfill"></i><span class="tmore">y seguimos creciendo</span></div>
+<div class="proc-row">
 <div class="tdet" id="tdet" aria-live="polite"></div>
 <div class="ed-ban ed-dark rv">
   <div class="ed-media"><img src="img/estrategia.jpg?v=2" alt="May explicando un plan de marketing en una pizarra" width="1200" height="1600" loading="lazy"></div>
@@ -1901,6 +1926,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
     <ul class="ed-pts"><li>Sin compromiso</li><li>Respuesta en menos de 24 h</li><li>Para negocios de toda España</li></ul>
     <div class="ed-act"><a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20me%20gustar%C3%ADa%20reservar%20la%20llamada%20gratis%20de%2030%20minutos%20para%20hablar%20de%20mi%20negocio." target="_blank" rel="noopener">Reservar llamada gratis →</a></div>
   </div>
+</div>
 </div>
 </div></section>
 
