@@ -62,8 +62,15 @@
   },
   "vars": {
     "GA4_ID": "G-9HEBK85PZL",
-    "CLARITY_ID": "ztxz1z6rg0"
+    "CLARITY_ID": "ztxz1z6rg0",
+    "AVISO_EMAIL": "hola@maysocialmedia.es"
   },
+  // Avisos de solicitudes por email (Cloudflare Email Routing). Solo llega a direcciones verificadas.
+  "send_email": [
+    {
+      "name": "AVISOS"
+    }
+  ],
   "kv_namespaces": [
     {
       "binding": "PEDIDOS",

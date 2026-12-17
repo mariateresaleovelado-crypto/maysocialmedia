@@ -348,8 +348,45 @@ function json(data, status, headers) {
   });
 }
 
+const NOMBRE_CANAL = { llamada: 'Llamada', videollamada: 'Videollamada', whatsapp: 'WhatsApp', email: 'Email' };
+
+// Avisa a May de cada solicitud. Si falla, la solicitud ya está guardada y el cliente no nota nada.
+async function avisarPedido(env, p) {
+  if (!env.AVISOS || !env.AVISO_EMAIL) return;
+  const eur = n => n.toLocaleString('es-ES') + ' €';
+  const text = [
+    `${p.nombre}${p.negocio ? ' (' + p.negocio + ')' : ''} quiere hablar contigo.`,
+    '',
+    `Contacto: ${p.contacto}`,
+    `Prefiere: ${NOMBRE_CANAL[p.canal] || p.canal}${p.dia ? ' · ' + p.dia : ''}${p.franja ? ' · ' + p.franja : ''}`,
+    p.notas ? `\nSu mensaje:\n${p.notas}` : '',
+    '',
+    'Ha elegido:',
+    ...(p.items.length ? p.items.map(i => `- ${i.name}: ${eur(i.price)}${i.monthly ? '/mes' : ''}`) : ['- Nada todavía']),
+    '',
+    p.mensual ? `Cada mes: ${eur(p.mensual)}` : '',
+    p.unico ? `Pago único: ${eur(p.unico)}` : '',
+    p.oferta ? `Oferta de Navidad: -${eur(p.descuento)} el primer mes` : '',
+    '',
+    `Referencia: ${p.id}. Le has prometido respuesta en menos de 24 h.`
+  ].filter((l, i, a) => l || a[i - 1]).join('\n');
+  const msg = {
+    to: env.AVISO_EMAIL,
+    from: { email: 'avisos@maysocialmedia.es', name: 'Web May Social Media' },
+    subject: `Nueva solicitud: ${p.nombre}${p.negocio ? ' · ' + p.negocio : ''}`.replace(/[\r\n]+/g, ' ').slice(0, 150),
+    text
+  };
+  if (/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(p.contacto)) msg.replyTo = p.contacto;
+  try {
+    await env.AVISOS.send(msg);
+    console.log(JSON.stringify({ event: 'aviso_ok', id: p.id }));
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'aviso_error', id: p.id, code: err && err.code, message: String(err && err.message || err) }));
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // Redirección canónica 301 de www.maysocialmedia.es -> maysocialmedia.es
@@ -512,6 +549,7 @@ export default {
           fecha: new Date().toISOString()
         };
         await env.PEDIDOS.put('pedido:' + id, JSON.stringify(record));
+        ctx.waitUntil(avisarPedido(env, record));
         if (countOffer) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
       }
 
