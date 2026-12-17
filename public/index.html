@@ -1720,6 +1720,28 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .ofx2 .ofb{width:auto!important;align-self:stretch}
 .ofx2::before,.ofx2::after{z-index:0}
 @media(max-width:560px){.pkrow .ofx.ofx2{grid-template-columns:minmax(0,1fr) 38%!important;min-height:300px}.ofx2 .ofc{padding:20px}.ofx2 .ofbig{font-size:64px!important}.ofx2 .ofimg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}.ofx2 .ofb{margin-right:-30%}}
+
+/* Aviso del asistente: bocadillo que sale del botón */
+.nudge{display:block!important;max-width:min(290px,calc(100vw - 20px))!important;padding:14px 40px 15px 18px!important;background:#35102c!important;color:#fff;border:1.5px solid #35102c!important;border-radius:18px!important;box-shadow:5px 5px 0 var(--acc)!important;transform-origin:var(--tx,85%) 100%}
+.nudge[hidden]{display:none!important}
+.nudge img{display:none!important}
+.nudge::after{content:"";position:absolute;left:calc(var(--tx,85%) - 9px);bottom:-9px;width:18px;height:18px;background:#35102c;border-radius:0 0 5px 0;transform:rotate(45deg);box-shadow:4px 4px 0 var(--acc)}
+.nudge b{color:#fff!important;font:400 19px/1.15 Fraunces,Georgia,serif!important}
+.nudge span{color:#f7a8c4!important;font-size:14.5px!important;margin-top:4px!important}
+.nudge .nx2{color:#fff!important;opacity:.7;top:8px!important;right:10px!important}
+.nudge.pop{animation:nbub .55s cubic-bezier(.2,1.4,.4,1)!important}
+@keyframes nbub{from{opacity:0;transform:scale(.4) translateY(14px)}to{opacity:1;transform:none}}
+@media(hover:hover){.nudge:hover{box-shadow:7px 7px 0 var(--acc)!important}}
+
+/* Texto de cada letra VOICE, más grande */
+.vq-tx{position:relative;z-index:1}
+.vq-big{position:absolute;left:-.06em;top:50%;transform:translateY(-52%);z-index:-1;font:italic 600 clamp(220px,24vw,420px)/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(247,168,196,.18);pointer-events:none;animation:vqbig .9s cubic-bezier(.2,1,.3,1) both}
+@keyframes vqbig{from{opacity:0;transform:translateY(-46%) scale(.9)}to{opacity:1;transform:translateY(-52%)}}
+.vq-n{display:block;margin-bottom:14px;color:#cfaec1;font:600 14px/1 Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vq-side .vq-k{font-size:clamp(14px,1vw,16px)!important}.vq-side .vq-k b{width:36px;height:36px;font-size:20px}
+.vq-side h3{font-size:clamp(52px,5.4vw,100px)!important;line-height:.95!important;margin:18px 0 18px!important}
+.vq-side p{font-size:clamp(19px,1.45vw,25px)!important;line-height:1.45!important;max-width:32ch!important;color:#f3d6e3!important}
+@media(max-width:600px){.vq-big{font-size:200px;left:auto;right:-10px}.vq-side h3{font-size:44px!important}.vq-side p{font-size:18px!important;max-width:none!important}.vq-n{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -2053,7 +2075,9 @@ async function send(t){t=t.trim();if(!t||busy)return;busy=true;if(window.mayTrac
  busy=false;l.scrollTop=l.scrollHeight;armIdle()}
 
 const WA="https://wa.me/34636095622?text=Hola%20Mar%C3%ADa%20Teresa%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo";const nd=document.getElementById('nudge'),ndt=document.getElementById('nudget'),nds=document.getElementById('nudges');let ndMode='chat',idleT=null,idleShown=false,waN=false;
-function nudge(t,sub,mode){if(!p.hidden&&mode==='chat')return;ndMode=mode;ndt.textContent=t;nds.textContent=sub;nd.hidden=false;nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop')}
+function nudge(t,sub,mode){if(!p.hidden&&mode==='chat')return;ndMode=mode;ndt.textContent=t;nds.textContent=sub;nd.hidden=false;colocaNd();nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop')}
+function colocaNd(){const b=document.getElementById('chatb');if(!b||b.hidden||nd.hidden)return;const br=b.getBoundingClientRect(),im=b.querySelector('img').getBoundingClientRect();nd.style.right=Math.max(8,innerWidth-br.right)+'px';nd.style.bottom=(innerHeight-br.top+14)+'px';const nr=nd.getBoundingClientRect();nd.style.setProperty('--tx',Math.min(nr.width-22,Math.max(22,im.left+im.width/2-nr.left))+'px')}
+addEventListener('resize',colocaNd);addEventListener('scroll',()=>{if(!nd.hidden)colocaNd()},{passive:true});
 nd.addEventListener('click',e=>{if(e.target.id==='nudgex'){nd.hidden=true;return}nd.hidden=true;if(ndMode==='wa'){window.open(WA,'_blank','noopener')}else abrirChat()});
 setTimeout(()=>{if(!started)nudge('¿Necesitas ayuda?','Consulta servicios, precios y planes','chat')},120000);
 function armIdle(){clearTimeout(idleT);idleShown=false;idleT=setTimeout(()=>{if(busy||idleShown)return;idleShown=true;
@@ -2259,7 +2283,7 @@ function ver(i,u){at=i;const q=PASOS[i];
  $$('#vw .vw-g').forEach((g,k)=>{g.classList.toggle('on',k===i);g.classList.toggle('hecho',k<i)});
  $('#vzs').setAttribute('aria-labelledby','vz'+i);
  const X=[0,70,28,98];
- $('#vzs').innerHTML=`<div class="vq-tx"><span class="vq-k"><b>${'VOICE'[i]}</b> ${q.w} · ${q.es}</span><h3>${q.h.split(' ').map((w,n)=>`<span style="--w:${n}">${w}</span>`).join(' ')}</h3><p>${q.p}</p></div><div class="vq-rad"><div class="vq-em" aria-hidden="true"><i></i><i></i><i></i><b>${'VOICE'[i]}</b></div><div class="vq-ch">${q.l.map((x,n)=>`<span style="--k:${n};--x:${X[n%4]}px"><b>0${n+1}</b><em>${x}</em><i aria-hidden="true"><s></s><s></s><s></s><s></s></i></span>`).join('')}</div></div>`;
+ $('#vzs').innerHTML=`<div class="vq-tx"><span class="vq-big" aria-hidden="true">${'VOICE'[i]}</span><span class="vq-n">Fase ${i+1} de 5</span><span class="vq-k"><b>${'VOICE'[i]}</b> ${q.w} · ${q.es}</span><h3>${q.h.split(' ').map((w,n)=>`<span style="--w:${n}">${w}</span>`).join(' ')}</h3><p>${q.p}</p></div><div class="vq-rad"><div class="vq-em" aria-hidden="true"><i></i><i></i><i></i><b>${'VOICE'[i]}</b></div><div class="vq-ch">${q.l.map((x,n)=>`<span style="--k:${n};--x:${X[n%4]}px"><b>0${n+1}</b><em>${x}</em><i aria-hidden="true"><s></s><s></s><s></s><s></s></i></span>`).join('')}</div></div>`;
  if(u){para();if(window.mayTrack)window.mayTrack('voice_letra',{letra:'VOICE'[i]})}}
 const VQ=$('#vq'),calma=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=6500;let viendo=false;
 VQ.style.setProperty('--dur',DUR+'ms');
