@@ -165,7 +165,7 @@
       "items": [
         ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook: configuración, creatividades y seguimiento. La inversión en anuncios va aparte."],
         ["Ficha de Google optimizada", 50, "", "Perfil de empresa en Google completo, con fotos y categorías, para salir en el mapa."],
-        ["Creación de tu web", 690, "", "Hasta 5 páginas, con estrategia, diseño y textos pensados para captar y vender. Dominio y alojamiento aparte.", "desde"],
+        ["Creación de tu web", 420, "", "Hasta 5 páginas, con estrategia y textos pensados para vender. El presupuesto se ajusta a la complejidad y al alcance de cada proyecto. Dominio y alojamiento aparte.", "desde"],
         ["Mejora o rediseño de tu web", 290, "", "Más rápida, más fácil de usar y con textos que convierten visitas en contactos.", "desde"],
         ["Campaña de anuncios en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en búsqueda de Google (inversión publicitaria aparte)."]
       ]
@@ -185,10 +185,10 @@
       "text": "Posiciona tu empresa en Google y convierte visitas en clientes. Bajo consulta con May.",
       "consult": true,
       "items": [
-        ["Auditoría SEO y estructura web", 220, "", "Análisis de palabras clave, errores técnicos, arquitectura web y hoja de ruta para subir en Google."],
-        ["SEO local completo", 240, "/mes", "Optimización continua de Google Maps, estrategia de reseñas, directorios y posicionamiento por zona."],
-        ["Posicionamiento SEO mensual + blog", 390, "/mes", "2 a 4 artículos SEO al mes, optimización on-page, enlazado interno e informe de posiciones."],
-        ["Landing page orientada a ventas", 450, "", "Diseño y textos persuasivos de una página enfocada a captar contactos o vender un servicio."]
+        ["Auditoría SEO y estructura web", 120, "", "Análisis de palabras clave, errores técnicos, arquitectura web y hoja de ruta para subir en Google."],
+        ["SEO local completo", 150, "/mes", "Optimización continua de Google Maps, estrategia de reseñas, directorios y posicionamiento por zona."],
+        ["Posicionamiento SEO mensual + blog", 250, "/mes", "Desde 2 artículos SEO al mes, optimización on-page, enlazado interno e informe de posiciones."],
+        ["Landing page orientada a ventas", 250, "", "Diseño y textos persuasivos de una página enfocada a captar contactos o vender un servicio."]
       ]
     },
     {
@@ -198,7 +198,7 @@
       "items": [
         ["Vídeo promocional como portavoz (1 reel)", 120, "", "Guion persuasivo, grabación dando la cara por tu empresa, edición profesional y uso orgánico en redes."],
         ["Pack mensual rostro de marca (4 vídeos)", 390, "/mes", "Cuatro vídeos al mes presentando tus servicios, novedades u ofertas con mi imagen y mi guion."],
-        ["Vídeo corporativo o presentación web", 350, "", "Vídeo de 1 a 3 minutos presentando tu empresa o lanzamiento para tu web o dosier comercial."],
+        ["Vídeo corporativo o presentación web", 250, "", "Vídeo de 1 a 3 minutos presentando tu empresa o lanzamiento para tu web o dosier comercial."],
         ["Cesión de imagen para anuncios", 120, "", "Derechos de uso durante 3 meses si usas mis vídeos como portavoz en publicidad de pago."]
       ]
     },
