@@ -4,6 +4,7 @@
       "id": "p-esencial",
       "name": "Esencial",
       "price": 149,
+      "from": true,
       "per": "/mes",
       "for": "Para negocios que empiezan en redes y quieren estar presentes con constancia.",
       "items": [
@@ -18,6 +19,7 @@
       "id": "p-crece",
       "name": "Crecimiento",
       "price": 299,
+      "from": true,
       "per": "/mes",
       "top": true,
       "for": "Para negocios que quieren ganar alcance y clientes con vídeo y estrategia.",
@@ -34,6 +36,7 @@
       "id": "p-360",
       "name": "Marketing 360",
       "price": 549,
+      "from": true,
       "per": "/mes",
       "for": "Tu marketing digital en marcha: redes, email, anuncios y acciones especiales.",
       "items": [
@@ -51,47 +54,50 @@
       "id": "v-direccion",
       "name": "Dirección de Marketing",
       "price": 1190,
+      "from": true,
       "per": "/mes",
-      "badge": "Marketing completo",
-      "for": "Para pymes que quieren todo su marketing en marcha: redes, Google, anuncios y portavoz, con mi dirección.",
+      "badge": "Todo tu marketing",
+      "for": "Todo tu marketing en marcha, sin que tengas que ocuparte de nada.",
       "items": [
-        "Todo lo del plan Marketing 360 (redes, reels, newsletter y Meta Ads)",
-        "Posicionamiento SEO mensual (Google Maps, web y 2 artículos SEO/mes)",
-        "Gestión de Google Ads además de Meta Ads (inversión aparte)",
-        "2 a 4 vídeos al mes en los que doy la cara como portavoz de tu marca",
-        "Reunión quincenal de dirección con los contactos y clientes captados"
+        "Plan Marketing 360: redes, reels, newsletter y anuncios en Meta",
+        "Estrategia anual, con auditorías y plan de marketing",
+        "Pack Lanzamiento completo",
+        "Creación o mejora de tu web, preparada para posicionar, y ficha de Google",
+        "Diseño de marca, Google Ads y acciones en eventos",
+        "Vídeos grabados y editados, sin portavoz en cámara"
       ]
     },
     {
       "id": "v-voice",
       "name": "Método VOICE Completo",
       "price": 1990,
+      "from": true,
       "per": "/mes",
       "top": true,
-      "badge": "Marketing + ventas",
-      "for": "Por una inversión equivalente a la de un solo empleado, cuentas con un equipo de especialistas, representante y área de ventas.",
+      "badge": "Marketing + SEO + imagen",
+      "for": "Además, tu negocio gana posiciones en Google y tiene una cara visible en vídeo.",
       "items": [
         "Todo lo del plan Dirección de Marketing",
-        "Representación de tu marca en 1–2 eventos o ferias al mes",
-        "Área comercial en el horario que acordemos: WhatsApp, llamadas, prospección, citas y reuniones",
-        "CRM para no perder ningún presupuesto",
-        "Reunión quincenal conmigo y opción de variable por ventas cerradas"
+        "SEO cada mes: artículos para tu blog y posicionamiento local en Google Maps",
+        "Auditoría SEO y landing page orientada a ventas",
+        "Vídeos cada mes con portavoz: doy la cara por tu marca",
+        "Derechos de imagen para usar esos vídeos en tus anuncios"
       ]
     },
     {
       "id": "v-dedicado",
-      "name": "Tu Representante May",
+      "name": "VOICE Representación",
       "price": 2990,
       "from": true,
       "per": "/mes",
-      "badge": "A medida",
-      "for": "Para empresas con más volumen que necesitan más dedicación y presencia cada semana.",
+      "badge": "Todo + representación y ventas",
+      "for": "Además, una persona representa a tu marca en persona y vende por ti.",
       "items": [
-        "Todo lo del Método VOICE Completo, con más dedicación",
-        "Agenda completa de representación: ferias, ponencias, eventos y visitas comerciales",
-        "Área comercial intensiva: más llamadas, citas y seguimiento",
-        "Reunión de dirección cada semana",
-        "Dedicación y objetivos por escrito en tu propuesta"
+        "Todo lo del Método VOICE Completo",
+        "Representación en eventos, ferias, ponencias y reuniones, por mí o por alguien de mi equipo",
+        "Relaciones públicas y alianzas con otras empresas",
+        "Área comercial: WhatsApp, llamadas, captación, visitas y seguimiento de presupuestos",
+        "Consultoría y formación para tu equipo"
       ]
     }
   ],

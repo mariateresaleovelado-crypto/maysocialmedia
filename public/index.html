@@ -1471,6 +1471,7 @@ footer{padding-bottom:max(84px,calc(72px + env(safe-area-inset-bottom)))!importa
 /* Planes Departamento VOICE (usados en /metodo-voice y /planes) */
 .vpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px;align-items:stretch}
 .vplan{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--pink);position:relative;transition:transform .2s,box-shadow .2s}
+.vall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:30px 0 22px;padding:20px 24px;background:var(--pk2);border:1.5px solid var(--acc);border-radius:12px}.vall b{display:block;font-size:17px}.vall span{display:block;margin-top:3px;color:var(--soft);font-size:15.5px;line-height:1.45}@media(max-width:760px){.vall{grid-template-columns:minmax(0,1fr)}}.vplan li.todo{font-weight:700}.big .dsd{margin-right:.5em;letter-spacing:0}
 .vplan:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
 .vplan.top{background:var(--deep);color:#fbe9f1;box-shadow:8px 8px 0 var(--acc);outline:1.5px solid light-dark(transparent,#ff86b2)}
 .vplan.top h3,.vplan.top .vbig{color:#fff!important}
@@ -1663,7 +1664,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Catálogo de May Social Media" hidden>
-<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf?v=65" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
+<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf?v=66" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
 <div class="book">
 <div class="flipw" id="flipw" hidden><div id="flip"></div></div><div class="pages" id="pages" tabindex="0" aria-label="Páginas del catálogo"></div>
 <div class="nav2"><button class="ar" id="prev" aria-label="Página anterior">←</button><div class="cnt" id="cnt" aria-live="polite"></div><button class="ar" id="next" aria-label="Página siguiente">→</button></div>
@@ -1691,7 +1692,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   <div class="v-letter"><span class="vl">E</span><span class="ven">Events</span><h3>Representación</h3><p>Te representamos en eventos, ferias, charlas, networking y acuerdos locales.</p></div>
 </div>
 <div class="vp-foot">
-  <span>Tu representante asignada + equipo completo + dirección estratégica de May</span>
+  <span>Equipo completo + dirección estratégica de May</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
     <a class="btn" href="/metodo-voice">Descubrir el Método VOICE →</a>
     <a class="btn ghl" href="/planes#planes-voice">Ver planes de empresa</a>
@@ -1707,7 +1708,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <div class="vsplit"><div class="vbox"><video id="proc" src="video/como-trabajo-web.mp4" poster="video/como-trabajo.jpg" width="1080" height="1350" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback autoplay preload="auto" aria-label="Vídeo animado: cómo trabajamos, desde tu primer mensaje hasta ver resultados"></video><button type="button" class="vplay" id="vplay" aria-label="Reproducir o pausar el vídeo"><span></span></button></div>
 <div class="qgrid">
   <a class="qc" href="#servicios"><span class="qnum">01</span><span class="qbody"><span class="qcat">Servicios</span><h3>Qué hacemos y cuánto cuesta</h3><p>Redes, vídeo portavoz, SEO en Google, representación en eventos y área comercial, con precios claros.</p><span class="qchips"><span>12 áreas</span><span>50 servicios</span><span>Desde 25 €</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <a class="qc" href="/metodo-voice"><span class="qnum">02</span><span class="qbody"><span class="qcat">Método VOICE</span><h3>Tu departamento externo de marketing y ventas</h3><p>Por una inversión equivalente a un solo perfil interno, cuentas con tu representante asignada, un equipo multidisciplinar y un método probado.</p><span class="qchips"><span>Desde 1.190 €/mes</span><span>Equipo completo</span><span>Plazas limitadas</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="qc" href="/metodo-voice"><span class="qnum">02</span><span class="qbody"><span class="qcat">Método VOICE</span><h3>Tu departamento externo de marketing y ventas</h3><p>Por una inversión equivalente a un solo perfil interno, cuentas con un equipo multidisciplinar, la dirección de May y un método probado.</p><span class="qchips"><span>Desde 1.190 €/mes</span><span>Equipo completo</span><span>Plazas limitadas</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="qc" href="#planes"><span class="qnum">03</span><span class="qbody"><span class="qcat">Planes</span><h3>Planes mensuales y departamento</h3><p>Desde planes de redes sin permanencia hasta dirección integral de marketing y ventas.</p><span class="qchips"><span>Redes desde 149 €</span><span>VOICE desde 1.190 €</span><span>-20 % Navidad</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="qc" href="#sobre-mi"><span class="qnum">04</span><span class="qbody"><span class="qcat">May y el equipo</span><h3>Quién está detrás</h3><p>May lleva tus redes en persona y dirige a un equipo de especialistas en el Método VOICE.</p><span class="qchips"><span>Dirección de May</span><span>Equipo propio</span><span>Toda España</span></span></span><span class="qarr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </div></div></div></section>
@@ -1761,9 +1762,9 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
 <div class="planes-voice-wrap rv" id="planes-voice">
   <div class="kick">Planes de Dirección, Ventas y Representación · Método VOICE</div>
-  <h2>Tu departamento de marketing y ventas <em>por una inversión equivalente a un solo puesto</em></h2>
-  <p class="lead">Si no tienes área de marketing y ventas, la creamos y la operamos para ti. No contratas solo a una persona: contratas a tu representante, todo un equipo detrás, la dirección de May y un método probado. Plazas limitadas bajo estudio previo.</p>
-  <div class="vpgrid" id="vplans-planes"></div>
+  <h2>Tu departamento de marketing <em>por una inversión equivalente a un solo puesto</em></h2>
+  <p class="lead">Si no tienes área de marketing, la creamos y la llevamos por ti: todo el trabajo recae en May Social Media. Cada plan incluye todo lo del anterior y suma un nivel más. Plazas limitadas bajo estudio previo.</p>
+  <div class="vpgrid" id="vplans-planes"></div><div class="vall"><div><b>Tú te dedicas a tu negocio</b><span>Todo el trabajo del área recae en May Social Media.</span></div><div><b>Con un método probado</b><span>Trabajamos con el Método VOICE, de la estrategia a la ejecución.</span></div><div><b>Compromiso con los resultados</b><span>Objetivos medibles por escrito y revisión con May cada mes.</span></div></div>
   <div class="roi-punch">
     <p><b>Mayor rentabilidad para tu empresa:</b> incorporar un perfil interno supone entre 2.000 y 2.400 €/mes (salario, Seguridad Social y pagas) y difícilmente abarca vídeo, SEO, eventos y ventas a la vez. Con nuestro modelo accedes a un departamento multidisciplinar en factura deducible, sin cargas laborales.</p>
     <a class="btn gh" href="/metodo-voice">Ver comparativa completa →</a>
@@ -1792,7 +1793,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
     <div>
       <div class="kick">Departamento externo · Método VOICE</div>
       <h1>No contrates solo a una persona. <em>Monta tu departamento</em> de marketing y ventas.</h1>
-      <p class="lead">Con una inversión equivalente a incorporar una sola persona en plantilla, no contratas únicamente a tu representante: incorporas <b>un equipo multidisciplinar, la dirección estratégica de May y un método probado</b> para atraer y cerrar clientes.</p>
+      <p class="lead">Con una inversión equivalente a incorporar una sola persona en plantilla, no sumas a una sola persona: incorporas <b>un equipo multidisciplinar, la dirección estratégica de May y un método probado</b> para atraer y cerrar clientes.</p>
       <div class="ed-act">
         <a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20solicitar%20un%20estudio%20para%20implantar%20el%20M%C3%A9todo%20VOICE%20en%20mi%20empresa." target="_blank" rel="noopener">Solicitar estudio y entrevista →</a>
         <a class="btn gh" href="#vplans-voice">Ver planes VOICE</a>
@@ -1802,7 +1803,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
       <img src="img/retrato.jpg" alt="May, directora de May Social Media y creadora del Método VOICE" width="1200" height="1600">
       <div class="mv-hero-tag">
         <b>Dirigido por May + Equipo VOICE</b>
-        <small>Tu representante asignada con todo el equipo detrás</small>
+        <small>Dirección de May con todo el equipo detrás</small>
       </div>
     </div>
   </div>
@@ -1864,9 +1865,9 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
       <div class="roi-col win">
         <span class="roi-badge">May Social Media · Método VOICE</span>
         <h3>Tu Departamento Completo Externo</h3>
-        <div class="roi-price">Desde 1.190 € / mes<small>Método VOICE Completo: 1.990 €/mes · Factura deducible, sin cargas laborales</small></div>
+        <div class="roi-price">Desde 1.190 € / mes<small>Método VOICE Completo: desde 1.990 €/mes · Factura deducible, sin cargas laborales</small></div>
         <ul class="roi-list">
-          <li><b>Tu representante + todo un equipo detrás:</b> tienes una cara visible asignada a tu empresa y especialistas de apoyo en diseño, vídeo, SEO, ads y ventas.</li>
+          <li><b>Todo un equipo detrás:</b> especialistas en diseño, vídeo, SEO y anuncios y, con VOICE Representación, una persona que representa a tu marca y vende por ti.</li>
           <li><b>Dirección estratégica de May + método probado:</b> creamos tu área de marketing y ventas desde cero y arranca produciendo desde la primera semana.</li>
           <li><b>Continuidad garantizada al 100 %:</b> ante cualquier imprevisto o baja, el equipo y May cubren el área sin que tu empresa pierda el ritmo.</li>
           <li><b>Todo incluido y medible:</b> procesos, CRM, guiones comerciales, calendario e informes claros de resultados cada mes.</li>
@@ -1874,7 +1875,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
       </div>
     </div>
     <div class="roi-punch">
-      <p><b>En resumen:</b> por una inversión similar —o incluso inferior— a la de un único empleado en plantilla, dispones de representante dedicada, equipo especializado y un departamento plenamente operativo.</p>
+      <p><b>En resumen:</b> por una inversión similar —o incluso inferior— a la de un único empleado en plantilla, dispones de un equipo especializado y un departamento de marketing plenamente operativo.</p>
       <a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20he%20visto%20la%20comparativa%20del%20M%C3%A9todo%20VOICE%20y%20me%20gustar%C3%ADa%20hablar%20para%20mi%20empresa." target="_blank" rel="noopener">Hablar con May ahora →</a>
     </div>
   </div>
@@ -1905,8 +1906,8 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   <div class="mv-block" id="vplans-voice-wrap">
     <div class="kick">Planes de Dirección y Departamento · Plazas limitadas</div>
     <h2>Elige el nivel de <em>departamento VOICE</em> que necesita tu empresa</h2>
-    <p class="lead">Trabajamos con un cupo limitado de empresas para garantizar implicación real. Todos los planes VOICE comienzan con una entrevista y un estudio previo sin compromiso.</p>
-    <div class="vpgrid" id="vplans-voice"></div>
+    <p class="lead">Cada plan incluye todo lo del anterior y suma un nivel más. Trabajamos con un cupo limitado de empresas para garantizar implicación real. Todos los planes VOICE comienzan con una entrevista y un estudio previo sin compromiso.</p>
+    <div class="vpgrid" id="vplans-voice"></div><div class="vall"><div><b>Tú te dedicas a tu negocio</b><span>Todo el trabajo del área recae en May Social Media.</span></div><div><b>Con un método probado</b><span>Trabajamos con el Método VOICE, de la estrategia a la ejecución.</span></div><div><b>Compromiso con los resultados</b><span>Objetivos medibles por escrito y revisión con May cada mes.</span></div></div>
     <p class="note">Precios sin IVA. La inversión publicitaria se paga directamente a Meta o Google. Desplazamientos y dietas fuera de Guadalajara y Madrid se acuerdan previamente.</p>
   </div>
 </div></section>
@@ -1936,7 +1937,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <div class="fwrap"><div><div class="kick">Preguntas frecuentes</div><h2>Antes de empezar</h2>
 <div class="faq">
 <details><summary>¿Hay permanencia?</summary><p>No. Los planes de redes son mensuales y puedes cancelarlos avisando con 15 días. Para ver resultados consistentes recomendamos un mínimo de 3 meses.</p></details>
-<details><summary>¿Qué es el Método VOICE y qué ventajas ofrece frente a contratar un empleado interno?</summary><p>Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Incorporar un perfil interno supone entre 2.000 y 2.400 €/mes con Seguridad Social y pagas, y una sola persona difícilmente abarca redes, SEO, vídeo, eventos y ventas a la vez. Con May Social Media dispones de tu representante asignada y de un equipo multidisciplinar dirigido por May, con factura deducible y sin cargas laborales ni rotación.</p></details>
+<details><summary>¿Qué es el Método VOICE y qué ventajas ofrece frente a contratar un empleado interno?</summary><p>Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Incorporar un perfil interno supone entre 2.000 y 2.400 €/mes con Seguridad Social y pagas, y una sola persona difícilmente abarca redes, SEO, vídeo, eventos y ventas a la vez. Con May Social Media dispones de un equipo multidisciplinar dirigido por May y, si lo necesitas, de una persona que represente a tu marca, con factura deducible y sin cargas laborales ni rotación.</p></details>
 <details><summary>¿Trabaja May sola o con equipo?</summary><p>Depende de lo que contrates. Tus redes sociales las lleva May personalmente, de principio a fin. Si contratas el área de marketing completa con el Método VOICE, May dirige la estrategia y cuenta con un equipo de especialistas (contenido, diseño, vídeo, SEO, representación y comercial).</p></details>
 <details><summary>¿También dais la cara en vídeos, eventos o llamadas comerciales?</summary><p>Sí. Además de llevar redes y SEO, podemos actuar como portavoz en vídeo, representar a tu empresa en eventos, ferias o charlas, atender leads y llamadas comerciales, concertar citas y hacer visitas de venta.</p></details>
 <details><summary>¿Quién hace las fotos y los vídeos?</summary><p>Puedes enviarnos tu material desde cualquier punto de España y lo editamos, o podemos desplazarnos a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto). También podemos grabar dando la cara como portavoz de tu marca.</p></details>
@@ -2230,14 +2231,14 @@ $('#tl').addEventListener('click',e=>{
 });
 $('#tl').addEventListener('keydown',e=>{if(e.key==='Escape'&&curCat>=0)closeCat(true)});
 
-$('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">El que te recomiendo</span>':''}<h3 style="font-size:30px">${p.name}</h3><p class="mu" style="margin:0">${p.for}</p><div class="big">${p.price}€<small> /mes</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${add(p.id)}</div>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">El que te recomiendo</span>':''}<h3 style="font-size:30px">${p.name}</h3><p class="mu" style="margin:0">${p.for}</p><div class="big">${p.from?'<small class="dsd">desde</small>':''}${p.price}€<small> /mes</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${add(p.id)}</div>`).join('');
 const rows=[["Redes sociales gestionadas","1","2","3"],["Publicaciones al mes","8","12","16"],["Reels editados","1","4","6"],["Stories semanales",0,1,1],["Calendario de contenidos",1,1,1],["Community management",0,1,1],["Informe de métricas","Sencillo","Con propuestas","Con reunión"],["Newsletter mensual",0,0,1],["Gestión de anuncios en Meta",0,0,1],["Plan de marketing trimestral",0,0,1]];
-$('#cmp').innerHTML=`<table class="cmpt"><colgroup><col class="col-feat"><col class="col-p"><col class="col-p"><col class="col-p"></colgroup><thead><tr><th class="c0"><span class="cn">Qué incluye</span><span class="csub">Comparativa mensual</span></th>${PLANS.map((p,i)=>`<th class="${i==1?'hl':''}">${i==1?'<i class="cbadge">Recomendado</i>':''}<span class="cn">${p.name}</span><span class="cp">${p.price} €<small>/mes</small></span></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="c0">${r[0]}</td>${r.slice(1).map((v,i)=>{const c=i==1?' hl':'';return v===1?`<td class="y${c}"><span class="ck">✓</span></td>`:v===0?`<td class="n${c}"><span class="no"></span></td>`:`<td class="t${c}">${v}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+$('#cmp').innerHTML=`<table class="cmpt"><colgroup><col class="col-feat"><col class="col-p"><col class="col-p"><col class="col-p"></colgroup><thead><tr><th class="c0"><span class="cn">Qué incluye</span><span class="csub">Comparativa mensual</span></th>${PLANS.map((p,i)=>`<th class="${i==1?'hl':''}">${i==1?'<i class="cbadge">Recomendado</i>':''}<span class="cn">${p.name}</span><span class="cp">${p.from?'<small>desde </small>':''}${p.price} €<small>/mes</small></span></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="c0">${r[0]}</td>${r.slice(1).map((v,i)=>{const c=i==1?' hl':'';return v===1?`<td class="y${c}"><span class="ck">✓</span></td>`:v===0?`<td class="n${c}"><span class="no"></span></td>`:`<td class="t${c}">${v}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 $('#cmpb').addEventListener('click',e=>{const o=$('#cmp').classList.toggle('op');e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Ocultar comparativa ↑':'Comparar planes de redes punto por punto ↓'});
 if(typeof VOICE_PLANS!=='undefined'&&VOICE_PLANS.length){
   const vHtml=VOICE_PLANS.map(vp=>{
     const msg=encodeURIComponent(`Hola May, me interesa el plan "${vp.name}" (${vp.from?'desde ':''}${fmt(vp.price)} €/mes) del Método VOICE. ¿Podemos agendar una entrevista y estudio para mi empresa?`);
-    return `<div class="vplan${vp.top?' top':''}"><span class="vbadge">${vp.badge||'Método VOICE'}</span><h3>${vp.name}</h3><p class="vfor">${vp.for}</p><div class="vbig">${vp.from?'<em>Desde</em>':''}${fmt(vp.price)} €<small> /mes</small></div><ul>${vp.items.map(i=>`<li>${i}</li>`).join('')}</ul><div class="vcta"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Solicitar entrevista →</a><a class="vsub" href="#contacto">O escribir por formulario</a></div></div>`;
+    return `<div class="vplan${vp.top?' top':''}"><span class="vbadge">${vp.badge||'Método VOICE'}</span><h3>${vp.name}</h3><p class="vfor">${vp.for}</p><div class="vbig">${vp.from?'<em>Desde</em>':''}${fmt(vp.price)} €<small> /mes</small></div><ul>${vp.items.map(i=>`<li${i.startsWith('Todo lo del')?' class="todo"':''}>${i}</li>`).join('')}</ul><div class="vcta"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Solicitar entrevista →</a><a class="vsub" href="#contacto">O escribir por formulario</a></div></div>`;
   }).join('');
   ['#vplans-planes','#vplans-voice'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=vHtml});
 }
@@ -2424,8 +2425,8 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 /* catálogo */
 const CP=["Portada","Sobre mí","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Planes de redes","Packs y oferta","Carta: SEO y portavoz","Carta: representación y consultoría","Carta: comercial y ventas","Método VOICE","Planes Método VOICE","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=65" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=65" alt="" decoding="async"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=66" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=66" alt="" decoding="async"></button>`).join('');
 function loadCatImgs(){document.querySelectorAll('#viewer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
@@ -2447,7 +2448,7 @@ const cro=new ResizeObserver(upd);cro.observe(pages);
 const vw=$('#viewer');let lastF;
 function initFlip(){if(pf)return;const fw=$('#flipw');
  const start=()=>{try{fw.hidden=false;pages.style.display='none';
-  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=65" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
+  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=66" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
   pf=new St.PageFlip($('#flip'),{width:560,height:793,size:'stretch',minWidth:240,maxWidth:1100,minHeight:340,maxHeight:1560,showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
   pf.loadFromHTML(fpgs);pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);setTimeout(upd,300)}catch(e){pf=null;fw.hidden=true;pages.style.display=''}};
  if(window.St&&St.PageFlip)return start();
@@ -2464,7 +2465,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')c
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=65`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
+      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=66`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}

@@ -291,7 +291,7 @@ function renderPlanCards() {
       ${p.top ? '<span class="tag">El que te recomiendo</span>' : ''}
       <h3>Plan ${esc(p.name)}</h3>
       <p style="margin:0">${esc(p.for)}</p>
-      <div class="price">${p.price} €<small>${esc(p.per)}</small></div>
+      <div class="price"><small>desde </small>${p.price} €<small>${esc(p.per)}</small></div>
       <ul>${p.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
       <div class="plan-actions">
         <button type="button" class="btn add-btn" data-cart-id="${esc(p.id)}" data-cart-name="Plan ${esc(p.name)}" data-cart-price="${p.price}" data-cart-label="+ Añadir a mi selección" aria-pressed="false">+ Añadir a mi selección</button>
@@ -650,9 +650,9 @@ const GUIDES = [
       <h2 id="rangos-precios">Rangos de precios transparentes en May Social Media</h2>
       <p>Para que tengas una referencia real y sin sorpresas, estos son mis tres planes mensuales sin permanencia (precios sin IVA):</p>
       <ul>
-        <li><strong>Plan ${esc(pEsencial.name)} (${pEsencial.price} €/mes):</strong> ${esc(pEsencial.for)} Incluye ${esc(pEsencial.items.join(', ').toLowerCase())}.</li>
-        <li><strong>Plan ${esc(pCrece.name)} (${pCrece.price} €/mes):</strong> ${esc(pCrece.for)} Incluye ${esc(pCrece.items.join(', ').toLowerCase())}.</li>
-        <li><strong>Plan ${esc(p360.name)} (${p360.price} €/mes):</strong> ${esc(p360.for)} Incluye ${esc(p360.items.join(', ').toLowerCase())}.</li>
+        <li><strong>Plan ${esc(pEsencial.name)} (desde ${pEsencial.price} €/mes):</strong> ${esc(pEsencial.for)} Incluye ${esc(pEsencial.items.join(', ').toLowerCase())}.</li>
+        <li><strong>Plan ${esc(pCrece.name)} (desde ${pCrece.price} €/mes):</strong> ${esc(pCrece.for)} Incluye ${esc(pCrece.items.join(', ').toLowerCase())}.</li>
+        <li><strong>Plan ${esc(p360.name)} (desde ${p360.price} €/mes):</strong> ${esc(p360.for)} Incluye ${esc(p360.items.join(', ').toLowerCase())}.</li>
       </ul>
 
       <div class="callout">
@@ -1042,7 +1042,7 @@ const LOCAL_PAGES = {
     faqs: [
       ['¿Cómo funciona la gestión de redes sociales online en toda España?', 'Empezamos con una videollamada gratis de 30 minutos para conocer tu negocio. En 48 h te envío propuesta cerrada; cada mes preparo estrategia, diseños, textos y reels, los apruebas y los publico y mido resultados contigo.'],
       ['¿Puedes desplazarte fuera de Madrid y Guadalajara para grabar?', 'Sí. Puedo desplazarme a cualquier punto de España para grabar contenido en tu local o cubrir un evento acordando el presupuesto de desplazamiento previamente.'],
-      ['¿Qué precios tienen los planes mensuales?', `Plan Esencial desde ${pEsencial.price} €/mes (1 red social), Plan Crecimiento ${pCrece.price} €/mes (2 redes con 4 reels editados) y Marketing 360 ${p360.price} €/mes (3 redes, 6 reels, newsletter y anuncios en Meta). Todos sin permanencia y precios sin IVA.`],
+      ['¿Qué precios tienen los planes mensuales?', `Plan Esencial desde ${pEsencial.price} €/mes (1 red social), Plan Crecimiento desde ${pCrece.price} €/mes (2 redes con 4 reels editados) y Marketing 360 desde ${p360.price} €/mes (3 redes, 6 reels, newsletter y anuncios en Meta). Todos sin permanencia y precios sin IVA.`],
       ['¿Trabajas con cualquier sector?', 'Sí: comercios, hostelería, clínicas, gimnasios, belleza, marcas personales, tiendas online y servicios profesionales en toda España.']
     ],
     cfg
@@ -1151,7 +1151,7 @@ const LOCAL_PAGES = {
     ],
     faqs: [
       ['¿Te desplazas a grabar a negocios de toda Guadalajara?', 'Sí, voy en persona a Guadalajara capital, Azuqueca de Henares, Alovera, Cabanillas del Campo, Marchamalo y alrededores del Corredor del Henares.'],
-      ['¿Cuánto cuesta llevar las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), 299 €/mes con reels editados (Plan Crecimiento) y 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 180 €.'],
+      ['¿Cuánto cuesta llevar las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), desde 299 €/mes con reels editados (Plan Crecimiento) y desde 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 180 €.'],
       ['¿Hay permanencia en los planes?', 'No. Puedes cancelar o cambiar de plan avisando con 15 días de antelación.'],
       ['¿Apruebo el contenido antes de publicarlo?', 'Siempre. Te envío el calendario y las piezas para que les des el visto bueno antes de salir en tus redes.']
     ],
@@ -1207,7 +1207,7 @@ const LOCAL_PAGES = {
     faqs: [
       ['¿En qué zonas de Madrid grabas contenido presencial?', 'Me desplazo tanto a Madrid capital como al Corredor del Henares (Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando) y municipios cercanos.'],
       ['¿Puedo contratar solo la grabación y edición de reels en Madrid?', 'Sí. El servicio de grabación en tu negocio (media jornada) con 4 reels editados cuesta 180 € (sin IVA), y si prefieres enviarme tus propios vídeos, el pack de 4 reels editados cuesta 85 €.'],
-      ['¿También gestionas campañas de anuncios en Instagram y Facebook?', 'Sí, está incluido en el Plan Marketing 360 (549 €/mes) o como servicio independiente (90 €/mes de gestión; la inversión publicitaria la pagas directamente a Meta).'],
+      ['¿También gestionas campañas de anuncios en Instagram y Facebook?', 'Sí, está incluido en el Plan Marketing 360 (desde 549 €/mes) o como servicio independiente (90 €/mes de gestión; la inversión publicitaria la pagas directamente a Meta).'],
       ['¿Cómo empezamos?', 'Hacemos una llamada gratis de 30 minutos para conocer tu negocio y en 48 horas recibes una propuesta clara con precio cerrado y sin permanencia.']
     ],
     cfg
