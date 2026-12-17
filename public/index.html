@@ -1242,11 +1242,47 @@ img{max-width:100%}
 .mp-pan::backdrop{background:rgba(53,16,44,.42)}
 @keyframes mphoja{from{transform:translateX(50%);opacity:.3}to{transform:none;opacity:1}}
 .mp-hd{padding:44px 90px 24px 28px;background:var(--pk2);border-bottom:1.5px solid var(--ink)}.mp-hd h3{margin:0!important;font-size:clamp(32px,3vw,42px)!important;line-height:1.04!important}.mp-hd p{margin:9px 0 0!important;font-size:17px!important;line-height:1.4;color:var(--ink)!important}
+.mp-ft{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%}
 .mp-x{position:sticky;float:right;z-index:3;top:14px;margin:14px 14px -62px 0;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}.mp-x:hover{background:var(--pink)}
 .mp-nx{display:flex;justify-content:space-between;gap:14px;padding:10px 28px 22px;border-top:1.5px solid var(--ink)}.mp-nx button{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 15px/1.25 Figtree,sans-serif;text-align:left;cursor:pointer}.mp-nx button:last-child{text-align:right}.mp-nx button:hover{text-decoration:underline}
 @media(max-width:640px){.mp-pan[open]{inset:auto 0 0;height:auto;max-height:92vh;max-height:92dvh;border-radius:14px 14px 0 0;animation-name:mpsube}.mp-hd{padding:28px 76px 18px 18px}.mp-nx{padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px))}}
 @keyframes mpsube{from{transform:translateY(50%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.mp-pan[open]{animation:none}.ms-p{transition:none}}
+/* Método VOICE: letras que cuentan la historia de una clienta, tareas que se delegan y comparativa que gira */
+#vz{scroll-margin-top:84px}
+.vz-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,26px);margin:30px 0 0;align-items:end}
+.vz-l button{position:relative;display:block;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.vz-l svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 1px rgba(53,16,44,.22)) drop-shadow(0 7px 10px rgba(53,16,44,.14))}
+.vz-l button[aria-selected=true]{transform:rotate(0) translateY(-8px)}
+.vz-l button::after{content:"";position:absolute;left:50%;bottom:-31px;width:30px;height:18px;margin-left:-15px;background:var(--card);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:0;transition:opacity .2s}.vz-l button[aria-selected=true]::after{opacity:1}
+@media(hover:hover){.vz-l button:not([aria-selected=true]):hover{transform:rotate(0) translateY(-5px)}}
+.vz-l button:focus-visible{outline:3px solid var(--acc);outline-offset:5px}
+.vz-s{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:22px;background:var(--card);box-shadow:0 12px 34px rgba(53,16,44,.12);border-radius:6px;overflow:hidden}
+.vz-e{background:var(--pk2)}.vz-e svg{display:block;width:100%;height:auto}
+.vz-t{padding:clamp(22px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
+.vz-t small{font:400 34px/1 Reenie,cursive!important;color:var(--acc)}.vz-t h3{font-size:clamp(32px,3.1vw,50px)!important;line-height:1.03!important;margin:8px 0 12px!important}.vz-t p{margin:0;font-size:18px;line-height:1.5}
+.vz-t ul{list-style:none;margin:20px 0 0;padding:0;border-top:1.5px solid var(--ink)}.vz-t li{padding:9px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16.5px}
+.vz-go{display:flex;gap:12px;margin-top:22px}.vz-go button{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}.vz-go .n{background:var(--ink);color:var(--bg)}.vz-go button:disabled{opacity:.35;cursor:default}
+.pop{animation:vzpop .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*.17s + .05s);transform-box:fill-box;transform-origin:50% 80%}
+@keyframes vzpop{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px;border-radius:6px;overflow:hidden;box-shadow:0 12px 34px rgba(53,16,44,.12)}
+.dl-z{padding:clamp(20px,2.4vw,38px);min-height:430px;position:relative;display:flex;flex-direction:column}.dl-z.tu{background:var(--card)}.dl-z.eq{background:#35102c;color:#fff}.dl-z h3{font-size:clamp(26px,2.2vw,34px)!important;margin:0 0 18px!important}.dl-z.eq h3{color:#f7a8c4!important}
+.dl-n{display:flex;flex-wrap:wrap;gap:14px 16px;align-content:flex-start}
+.nt{position:relative;border:0;padding:15px 18px 13px;background:#f7a8c4;color:#35102c;font:400 31px/1 Reenie,cursive;text-align:left;cursor:pointer;transform:rotate(var(--r));box-shadow:0 3px 7px rgba(53,16,44,.2)}
+.nt:nth-child(3n+2){background:#fbd9e5}.nt:nth-child(4n+3){background:#f4c3e0}.nt small{display:none;font:700 13.5px/1.2 Figtree,sans-serif!important;color:#8e1449;margin-top:5px}.dl-z.eq .nt small{display:block}
+.nt:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.dl-z.eq .nt:focus-visible{outline-color:#fff}@media(hover:hover){.nt:hover{filter:brightness(1.05);box-shadow:0 7px 14px rgba(53,16,44,.28)}}
+#metodo-voice #dlm{margin:auto 0 0;padding-top:24px;font:italic 400 clamp(21px,1.7vw,26px)/1.2 Fraunces,Georgia,serif!important;color:var(--acc)!important}#metodo-voice .fin #dlm{margin:auto 0;padding:0;font-size:clamp(30px,3.1vw,50px)!important;line-height:1.1!important;max-width:15ch}.dl-v{margin:0;color:#e6c6d6;font-size:17px;max-width:38ch}
+.dl-f{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:22px}.dl-f p{margin:0;font-weight:600;font-size:17px}
+.cp-sw{display:flex;margin-top:24px;width:fit-content;max-width:100%;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.cp-sw button{min-height:54px;padding:8px 22px;border:0;background:var(--card);color:var(--ink);font:600 16.5px/1.25 Figtree,sans-serif;cursor:pointer}.cp-sw button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#35102c)}.cp-sw button:focus-visible{outline-offset:-5px}
+.cp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px;perspective:1600px}
+.cp-c{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.8,.3,1);transition-delay:calc(var(--i)*.09s)}.cp.v .cp-c{transform:rotateY(180deg)}
+.cp-c>div{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px 22px 26px;min-height:236px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;border-radius:6px}
+.cp-a{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.cp-b{background:#c2185b;color:#fff;transform:rotateY(180deg)}
+.cp-c small{font:600 16px/1.3 Figtree,sans-serif!important;color:var(--soft)}.cp-b small{color:#ffe1ec}.cp-c b{font:400 clamp(25px,2vw,33px)/1.1 Fraunces,Georgia,serif}
+.mv-fin{margin:clamp(40px,4vw,64px) 0 8px;padding:clamp(26px,3.4vw,52px);background:#35102c;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:22px 40px;flex-wrap:wrap}.mv-fin h2{margin:0 0 8px!important;color:#fff!important;font-size:clamp(30px,3vw,48px)!important}.mv-fin h2 em{color:#f7a8c4!important}.mv-fin p{margin:0;color:#e6c6d6;font-size:18px}
+@media(max-width:1000px){.vz-s{grid-template-columns:minmax(0,1fr)}.cp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.vz-l .lb{display:none}.dl-z.fin{padding-bottom:30px}.dl{grid-template-columns:minmax(0,1fr)}.dl-z{min-height:0}.dl-z.eq{min-height:190px}.nt{font-size:27px;padding:13px 14px 11px}.dl-n{gap:11px}.dl-f .btn,.mv-fin .btn{width:100%}.cp{gap:12px}.cp-c>div{padding:18px 15px;min-height:196px;gap:18px}.cp-c small{font-size:14.5px!important}.cp-c b{font-size:22px}.cp-sw{width:100%}.cp-sw button{flex:1;padding:8px 10px;font-size:15px}.vz-go button{flex:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.cp-c,.vz-l button{transition:none}}
 /* Estudio a medida (contacto) y selector de correo */
 .fobj{border:0;padding:0;margin:0;min-width:0}.fobj legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fobj small{font-weight:400;color:var(--soft)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips label{display:block;position:relative;cursor:pointer}
@@ -1743,7 +1779,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
       <p class="lead">No sumas a una sola persona: incorporas <b>un equipo multidisciplinar, la dirección estratégica de May y un método probado</b> para atraer y cerrar clientes.</p>
       <div class="ed-act">
         <a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20solicitar%20un%20estudio%20para%20implantar%20el%20M%C3%A9todo%20VOICE%20en%20mi%20empresa." target="_blank" rel="noopener">Solicitar estudio y entrevista →</a>
-        <a class="btn gh" href="#vplans-voice">Ver planes VOICE</a>
+        <a class="btn gh" href="#vz">Descubrir el método</a>
       </div>
     </div>
     <div class="mv-hero-media">
@@ -1755,107 +1791,30 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
     </div>
   </div>
 
-  <div class="mv-block">
-    <div class="kick">Los 5 pilares del sistema</div>
-    <h2>Qué significa <em>Método VOICE</em></h2>
-    <p class="lead">Cinco engranajes conectados para que tu empresa no dependa de publicaciones puntuales, sino de un sistema completo que genera visibilidad, contactos, confianza y ventas.</p>
-    <div class="mv-letters">
-      <article class="mv-lcard">
-        <span class="vl">V</span>
-        <span class="ven">Visibility</span>
-        <h3>Visibilidad</h3>
-        <p>Redes sociales, posicionamiento SEO en Google, Google Maps, newsletter y campañas en Meta y Google Ads para que tus clientes ideales te encuentren.</p>
-      </article>
-      <article class="mv-lcard">
-        <span class="vl">O</span>
-        <span class="ven">Outreach</span>
-        <h3>Captación activa</h3>
-        <p>Búsqueda proactiva de clientes: prospección comercial B2B, atención de WhatsApp, web y teléfono comercial, filtrado de leads y agenda de citas cualificadas.</p>
-      </article>
-      <article class="mv-lcard">
-        <span class="vl">I</span>
-        <span class="ven">Image</span>
-        <h3>Imagen y portavoz</h3>
-        <p>Ponemos rostro y voz profesional a tu marca en vídeos promocionales, piezas corporativas y diseño gráfico cuidado para transmitir confianza desde el primer contacto.</p>
-      </article>
-      <article class="mv-lcard">
-        <span class="vl">C</span>
-        <span class="ven">Conversion</span>
-        <h3>Conversión y cierre</h3>
-        <p>Visitas comerciales presenciales u online, guiones persuasivos, seguimiento estructurado de presupuestos y CRM para aprovechar cada oportunidad de venta.</p>
-      </article>
-      <article class="mv-lcard">
-        <span class="vl">E</span>
-        <span class="ven">Events</span>
-        <h3>Eventos y RR. PP.</h3>
-        <p>Representamos a tu empresa en ferias, congresos, charlas, ponencias, networking y acuerdos con otros negocios como parte real de tu equipo.</p>
-      </article>
-    </div>
-  </div>
-
-  <div class="mv-block roi-sec">
-    <div class="kick">Qué ganas</div>
-    <h2>Un equipo entero <em>te lleva más lejos</em> que una sola persona</h2>
-    <p class="lead">Si todavía no cuentas con área de marketing y ventas, crearla internamente requiere meses de selección y formación, y una sola persona difícilmente domina todas las disciplinas.</p>
-    <div class="roi-grid">
-      <div class="roi-col old">
-        <span class="roi-badge">Opción tradicional</span>
-        <h3>Crear el área internamente</h3>
-        <ul class="roi-list">
-          <li><b>1 sola persona para todo:</b> es casi imposible encontrar a alguien que domine a la vez SEO, edición de vídeo, diseño, anuncios, eventos y cierre comercial.</li>
-          <li><b>Tienes que formarle y dirigirle tú:</b> requiere meses de formación y supervisión, sin un método definido.</li>
-          <li><b>Parones:</b> si hay una baja, vacaciones o se marcha, tu marketing se detiene y hay que empezar de nuevo.</li>
-          <li><b>Costes ocultos:</b> herramientas de pago, equipo, selección y tiempo de gestión.</li>
-        </ul>
-      </div>
-      <div class="roi-col win">
-        <span class="roi-badge">May Social Media · Método VOICE</span>
-        <h3>Tu Departamento Completo Externo</h3>
-        <div class="roi-price">Desde 990 € / mes<small>Método VOICE Completo: desde 1.990 €/mes · VOICE Representación: desde 2.990 €/mes</small></div>
-        <ul class="roi-list">
-          <li><b>Un equipo especializado:</b> especialistas en diseño, vídeo, SEO y anuncios y, con VOICE Representación, una persona que representa a tu marca y gestiona tu área comercial.</li>
-          <li><b>Dirección estratégica de May + método probado:</b> creamos tu área de marketing y ventas y empezamos a trabajar desde la primera semana.</li>
-          <li><b>Continuidad del servicio:</b> ante cualquier imprevisto o baja, el equipo y May cubren el área para que la actividad no se detenga.</li>
-          <li><b>Todo incluido y medible:</b> procesos, CRM, guiones comerciales, calendario e informes claros de resultados cada mes.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="roi-punch">
-      <p><b>En resumen:</b> sin procesos de selección, formación ni interrupciones, dispones de un equipo especializado y un departamento de marketing plenamente operativo.</p>
-      <a class="btn" href="https://wa.me/34636095622?text=Hola%20May%2C%20he%20visto%20la%20comparativa%20del%20M%C3%A9todo%20VOICE%20y%20me%20gustar%C3%ADa%20hablar%20para%20mi%20empresa." target="_blank" rel="noopener">Hablar con May ahora →</a>
-    </div>
+  <div class="mv-block" id="vz">
+    <h2>Cinco letras, <em>un cliente más</em></h2>
+    <p class="lead">Laura necesita un servicio como el tuyo. Pulsa cada letra y acompáñala hasta que se convierte en clienta.</p>
+    <div class="vz-l" id="vzl" role="tablist" aria-label="Las cinco letras del Método VOICE"></div>
+    <div class="vz-s" id="vzs" role="tabpanel" aria-live="polite"></div>
   </div>
 
   <div class="mv-block">
-    <div class="kick">Cómo funciona nuestro equipo</div>
-    <h2>Una cara visible para tu empresa, <em>respaldada por todo un equipo</em></h2>
-    <p class="lead">La cercanía de una persona de contacto dedicada, con la organización y los recursos de una agencia dirigida por May.</p>
-    <div class="team-steps">
-      <div class="tstep">
-        <b>01</b>
-        <h3>May diseña tu sistema VOICE</h3>
-        <p>Analizamos tu negocio, tus márgenes, tu cliente ideal y tus objetivos. Creamos la hoja de ruta de marketing, imagen, eventos y ventas adaptada a ti.</p>
-      </div>
-      <div class="tstep">
-        <b>02</b>
-        <h3>Asignamos tu representante y equipo</h3>
-        <p>Dependiendo del volumen, May lidera directamente o asigna a tu representante dedicada formada en el Método VOICE, apoyada por el equipo de edición, diseño, SEO y campañas.</p>
-      </div>
-      <div class="tstep">
-        <b>03</b>
-        <h3>Ejecución continua con dirección de May</h3>
-        <p>Cada semana se ejecuta, se atiende a clientes y se representa tu marca; cada mes revisas junto a May las métricas reales de alcance, contactos y ventas.</p>
-      </div>
+    <h2>¿Qué te gustaría <em>dejar de hacer?</em></h2>
+    <p class="lead">El Método VOICE sustituye a un área propia de marketing y ventas. Pulsa las tareas que quieras delegar.</p>
+    <div class="dl" id="dl">
+      <div class="dl-z tu"><h3>Tu mesa</h3><div class="dl-n" id="dla"></div><p class="dl-m" id="dlm"></p></div>
+      <div class="dl-z eq"><h3>El equipo VOICE</h3><div class="dl-n" id="dlb"></div><p class="dl-v" id="dlv">Las tareas que delegues aparecerán aquí, con el especialista que se ocupa de cada una.</p></div>
     </div>
+    <div class="dl-f"><p id="dlt" role="status"></p><button type="button" class="btn" id="dlall">Delegar todo el área</button></div>
   </div>
 
-  <div class="mv-block" id="vplans-voice-wrap">
-    <div class="kick">Planes de Dirección y Departamento · Plazas limitadas</div>
-    <h2>¿Qué nivel de servicio <em>necesita tu empresa?</em></h2>
-    <p class="lead vlead">Nos ocupamos de toda el área, de la estrategia a la ejecución, con objetivos por escrito y una revisión con May cada mes. Trabajamos con pocas empresas a la vez y siempre empezamos con una entrevista sin compromiso.</p>
-    <div class="vpgrid" id="vplans-voice"></div>
-    <p class="note"><b>Permanencia:</b> los planes VOICE tienen un mínimo de 3 meses y después siguen mes a mes. Precios sin IVA. La inversión publicitaria se paga directamente a Meta o Google. Desplazamientos y dietas fuera de Guadalajara y Madrid se acuerdan previamente.</p>
+  <div class="mv-block">
+    <h2>Un área propia <em>o un área externa</em></h2>
+    <div class="cp-sw" role="group" aria-label="Elegir qué comparar"><button type="button" data-c="0" aria-pressed="true">Crear el área por tu cuenta</button><button type="button" data-c="1" aria-pressed="false">Contar con el Método VOICE</button></div>
+    <div class="cp" id="cp"></div>
   </div>
+
+  <div class="mv-fin"><div><h2>El método es el mismo. <em>Tú eliges hasta dónde.</em></h2><p>Tres planes mensuales, según las áreas que quieras delegar.</p></div><a class="btn pink" href="/planes#planes-voice">Ver los planes VOICE →</a></div>
 </div></section>
 <section class="nextp" data-page="metodo-voice"><div class="wrap"><div class="ctx"><h3>¿Quieres ver cómo trabajamos paso a paso?</h3><p>Descubre nuestro proceso y preguntas frecuentes, o explora nuestros 50 servicios por separado si prefieres empezar por un área concreta.</p><div class="ctx-acts"><a class="ctab" href="/como-trabajo">Ver cómo trabajamos <b>→</b></a><a class="ctab" href="/servicios">Ver los 50 servicios con precios <b>→</b></a></div></div></div></section>
 
@@ -2084,20 +2043,8 @@ const ic={
   'Comercial y ventas':'<path d="M23 17.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 4.09 6.18 2 2 0 0 1 6.07 4h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L10 11.9a16 16 0 0 0 4.1 4.1l1.26-1.32a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 23 17.92z"/>',
   'Consultoría y formación':'<path d="M2 4h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M24 4h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
 };
-const TIMG={
-  'Estrategia':'cartera-01.jpg',
-  'Gestión de redes':'cartera-02.jpg',
-  'Vídeo y reels':'cartera-03.jpg',
-  'Diseño gráfico':'cartera-04.jpg',
-  'Email y newsletter':'cartera-05.jpg',
-  'Publicidad y presencia local':'cartera-06.jpg',
-  'Eventos y acciones':'cartera-07.jpg',
-  'SEO y web':'cartera-08.jpg',
-  'Imagen y portavoz':'cartera-09.jpg',
-  'Representación y RR. PP.':'cartera-10.jpg',
-  'Comercial y ventas':'cartera-11.jpg',
-  'Consultoría y formación':'cartera-12.jpg'
-};
+/* Fotos de la hoja de precios de cada área: basta con añadir aquí 'Nombre del área':'archivo.jpg' (en /img) */
+const FOTOS={};
 const all={};
 PLANS.forEach(p=>all[p.id]={n:'Plan '+p.name,p:p.price,m:1,u:'/mes'});
 PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price,u:p.per||''});
@@ -2130,7 +2077,7 @@ const PZ=(()=>{const K='#35102c',C='#c2185b',P='#f7a8c4',S='#fbd9e5',W='#fff',T=
 /* 7 SEO: resultado de búsqueda */
 7:d=>`<svg viewBox="0 0 372 172"><path fill="${W}" d="M0 0h372v172H0z"/><rect x="16" y="16" width="340" height="56" rx="28" fill="${W}" stroke="${K}" stroke-width="3"/><circle cx="46" cy="42" r="9.500" fill="none" stroke="${C}" stroke-width="4"/><path stroke="${C}" stroke-width="4" stroke-linecap="round" d="M53 49l8 8"/>${T(74,55,33,FG,'SEO y web',K,B+' textLength="158" lengthAdjust="spacingAndGlyphs"')}<path stroke="${C}" stroke-width="3" d="M242 30v28"/>${T(22,108,23,FR,'1.º Tu negocio',C,'font-weight="600" text-decoration="underline"')}${ln(22,124,200,P,6,'stroke-linecap="round"')}${ln(22,140,176,P,6,'stroke-linecap="round"')}${T(350,146,23,FG,d,K,B+' text-anchor="end"')}</svg>`,
 /* 8 portavoz: foto revelada */
-8:d=>`<svg viewBox="0 0 222 290"><path fill="${W}" d="M0 0h222v290H0z"/><svg x="14" y="14" width="194" height="184" viewBox="0 0 194 184" style="filter:none;overflow:hidden"><image href="img/cartera-09.jpg" width="194" height="259" y="-28" preserveAspectRatio="xMidYMin slice"/></svg>${T(111,230,39,RE,'Imagen y portavoz',K,M+' textLength="194" lengthAdjust="spacingAndGlyphs"')}${T(111,268,23,FG,d,C,B+' '+M)}<path d="M78-12h66v26H78z" fill="${P}" opacity=".85"/></svg>`,
+8:d=>`<svg viewBox="0 0 222 290"><path fill="${W}" d="M0 0h222v290H0z"/><svg x="14" y="14" width="194" height="184" viewBox="0 0 194 184" style="filter:none;overflow:hidden"><image href="img/retrato.jpg" width="194" height="259" y="-18" preserveAspectRatio="xMidYMin slice"/></svg>${T(111,230,39,RE,'Imagen y portavoz',K,M+' textLength="194" lengthAdjust="spacingAndGlyphs"')}${T(111,268,23,FG,d,C,B+' '+M)}<path d="M78-12h66v26H78z" fill="${P}" opacity=".85"/></svg>`,
 /* 9 representación: acreditación */
 9:d=>`<svg viewBox="0 0 206 330"><path fill="none" stroke="${C}" stroke-width="15" stroke-linejoin="round" d="M52-2l51 70 51-70"/><path fill="${K}" d="M90 60h26v24H90z"/><rect y="78" width="206" height="252" rx="12" fill="${W}"/><rect x="82" y="88" width="42" height="9" rx="4.500" fill="${S}"/><path fill="${K}" d="M0 108h206v46H0z"/>${T(103,143,32,AN,'MAY',W,M+' letter-spacing="5"')}${T(103,194,27,FR,'Representación',K,M+' font-weight="600" textLength="180" lengthAdjust="spacingAndGlyphs"')}${T(103,232,32,FR,'y RR. PP.',C,M+' font-weight="600" font-style="italic"')}<path stroke="${K}" stroke-width="3" d="M26 252v26M32 252v26M41 252v26M46 252v26M56 252v26M66 252v26M70 252v26M82 252v26M88 252v26M98 252v26M106 252v26M112 252v26M124 252v26M130 252v26M142 252v26M147 252v26M158 252v26M168 252v26M173 252v26M180 252v26"/>${T(103,312,23,FG,d,C,B+' '+M)}</svg>`,
 /* 10 ventas: tique de caja */
@@ -2165,7 +2112,7 @@ function tab(i,fromUser){
     return `<div class="sv-row" data-id="s${i}-${ii}"><div class="sv-info"><div class="sv-ntop"><h4 class="sv-name">${it[0]}</h4><span class="sv-tag">${freqLabel(it[2])}</span></div><p class="sv-desc">${it[3]}</p></div><div class="sv-act"><div class="sv-price">${it[4]?`<small>${it[4]} </small>`:''}${it[1]} €${it[2]?`<small>${it[2]}</small>`:''}</div><button type="button" class="add sv-add" data-id="s${i}-${ii}" aria-pressed="false">+ Añadir</button></div></div>`;
   }).join('');
   const R=MESA.map(m=>m[0]),N=R.length,at=R.indexOf(i),pi=R[(at+N-1)%N],ni=R[(at+1)%N],pv=CATS[pi].name,nx=CATS[ni].name;
-  pfp.innerHTML=`<button type="button" class="mp-x" aria-label="Cerrar ${c.name}">✕</button><div class="mp-hd"><h3 id="mp-h">${c.name}</h3><p>${c.text}</p></div><div class="mp-ls">${rowsHtml}</div><div class="mp-nx"><button type="button" data-go="${pi}">← ${pv}</button><button type="button" data-go="${ni}">${nx} →</button></div>`;
+  pfp.innerHTML=`<button type="button" class="mp-x" aria-label="Cerrar ${c.name}">✕</button>${FOTOS[c.name]?`<img class="mp-ft" src="img/${FOTOS[c.name]}" alt="">`:''}<div class="mp-hd"><h3 id="mp-h">${c.name}</h3><p>${c.text}</p></div><div class="mp-ls">${rowsHtml}</div><div class="mp-nx"><button type="button" data-go="${pi}">← ${pv}</button><button type="button" data-go="${ni}">${nx} →</button></div>`;
   if(!pfp.open)pfp.showModal();document.documentElement.style.overflow='hidden';pfp.scrollTop=0;
   render();
   if(fromUser&&window.mayTrack)window.mayTrack('select_service_tab',{category:c.name});
@@ -2191,9 +2138,71 @@ if(typeof VOICE_PLANS!=='undefined'&&VOICE_PLANS.length){
     const msg=encodeURIComponent(`Hola May, me interesa el plan "${vp.name}" (${vp.from?'desde ':''}${fmt(vp.price)} €/mes) del Método VOICE. ¿Podemos agendar una entrevista y estudio para mi empresa?`);
     return `<div class="vplan${vp.top?' top':''}"><span class="vbadge">${vp.badge||'Método VOICE'}</span><h3>${vp.name}</h3><p class="vfor">${vp.for}</p><div class="vbig">${vp.from?'<em>Desde</em>':''}${fmt(vp.price)} €<small> /mes · mínimo 3 meses</small></div><ul>${vp.items.map(i=>`<li${i.startsWith('Todo lo del')?' class="todo"':''}>${i}</li>`).join('')}</ul><div class="vcta"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Solicitar entrevista →</a><a class="vsub" href="#contacto">O escribir por formulario</a></div></div>`;
   }).join('');
-  ['#vplans-planes','#vplans-voice'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=vHtml});
+  ['#vplans-planes'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=vHtml});
 }
 $('#packs').innerHTML=PACKS.map(p=>`<div class="pack"><div class="row1"><h3 style="margin:0;font-size:26px">${p.name}</h3><span class="big">${p.price}€${p.per?`<small> ${p.per}</small>`:''}</span></div><p>${p.text}</p>${add(p.id)}</div>`).join('');
+
+/* ===== Método VOICE: historia por letras, tareas que se delegan y comparativa ===== */
+(()=>{const L=$('#vzl');if(!L)return;
+const K='#35102c',C='#c2185b',P='#f7a8c4',S='#fbd9e5',W='#fff',FG='font-family="Figtree,sans-serif"',AN='font-family="Anton,Impact,sans-serif"',RE='font-family="Reenie,cursive"',SH='font-family="Shrik,Georgia,serif"',FR='font-family="Fraunces,Georgia,serif"',B='font-weight="700"',MD='text-anchor="middle"';
+const t=(x,y,z,f,c,tx,o='')=>`<text x="${x}" y="${y}" font-size="${z}" ${f} fill="${c}" ${o}>${tx}</text>`,g=(i,h)=>`<g class="pop" style="--i:${i}">${h}</g>`,fit=w=>`textLength="${w}" lengthAdjust="spacingAndGlyphs"`;
+/* letras: cada una con su papel */
+const LT=[
+`<path fill="${C}" d="M0 0h200v250H0z"/>${t(100,178,200,SH,W,'V',MD)}${t(100,226,27,FG,W,'Visibilidad',MD+' '+B+' class=\"lb\"')}`,
+`<path fill="${W}" d="M0 0h200v198h-96l-34 38v-38H0z"/>${t(100,150,158,AN,K,'O',MD)}${t(100,184,27,FG,C,'Captación',MD+' '+B+' class=\"lb\"')}`,
+`<path fill="${W}" d="M0 0h200v250H0z"/><path fill="${P}" d="M14 14h172v176H14z"/><path d="M68-12h64v25H68z" fill="${C}" opacity=".55"/>${t(100,168,178,FR,K,'I',MD+' font-weight="600" font-style="italic"')}${t(100,229,27,FG,K,'Imagen',MD+' '+B+' class=\"lb\"')}`,
+`<path fill="${W}" d="M0 0h200v238l-12.500 12-12.500-12-12.500 12-12.500-12-12.500 12-12.500-12-12.500 12-12.500-12-12.500 12-12.500-12-12.500 12-12.500-12-12.500 12-12.500-12-12.500 12L0 238z"/>${t(100,158,158,AN,C,'C',MD)}<path stroke="${K}" stroke-width="2" stroke-dasharray="7 6" d="M16 180h168"/>${t(100,214,27,FG,K,'Cierre',MD+' '+B+' class=\"lb\"')}`,
+`<path fill="${K}" d="M0 0h200v178a12 12 0 0 0 0 24v48H0v-48a12 12 0 0 0 0-24z"/><path stroke="${P}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" d="M22 190h156"/>${t(100,162,178,SH,P,'E',MD)}${t(100,230,27,FG,W,'Eventos',MD+' '+B+' class=\"lb\"')}`];
+/* escenas: lienzo 760 x 480 */
+const sc=h=>`<svg viewBox="0 0 760 480" aria-hidden="true">${h}</svg>`,bub=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${f}"/>`;
+const PASOS=[
+{w:'Visibility',h:'Te encuentra',p:'Laura busca cerca de casa y descubre tu negocio.',l:['Redes sociales','SEO y Google Maps','Newsletter','Anuncios en Meta y Google'],
+ e:sc(g(0,`<path fill="${W}" d="M60 44h430v86H60z"/><rect x="78" y="60" width="394" height="54" rx="27" fill="none" stroke="${K}" stroke-width="3"/><circle cx="110" cy="85" r="10" fill="none" stroke="${C}" stroke-width="4.500"/><path stroke="${C}" stroke-width="4.500" stroke-linecap="round" d="M118 93l8 8"/>${t(142,96,28,FG,K,'peluquería cerca de mí',B+' '+fit(306))}`)+
+ g(1,`<path fill="${C}" d="M60 152h430v122H60z"/>${t(84,206,40,FR,W,'Tu negocio','font-weight="600"')}${t(84,246,25,FG,'#ffe1ec','Abierto ahora, a 400 m')}`)+
+ g(2,`<path fill="${W}" d="M60 292h430v56H60zM60 364h430v56H60z"/><path stroke="${S}" stroke-width="13" stroke-linecap="round" d="M86 320h210M86 392h160"/>`)+
+ g(3,`<path fill="${W}" d="M530 96h190v330H530z"/><path fill="${P}" d="M544 110h162v236H544z"/><path stroke="${W}" stroke-width="10" d="M544 190l162 40M610 110l-30 236M706 290l-140 56"/><path fill="${C}" d="M632 150c26 0 46 20 46 46 0 33-46 76-46 76s-46-43-46-76c0-26 20-46 46-46z"/><circle cx="632" cy="196" r="17" fill="${W}"/>${t(625,396,36,RE,K,'aquí mismo',MD)}`))},
+{w:'Outreach',h:'Habla contigo',p:'Escribe, recibe respuesta y sale con una cita. También contactamos con empresas que encajan contigo.',l:['Atención de WhatsApp y web','Atención telefónica','Captación de empresas','Agenda de citas'],
+ e:sc(g(0,bub(54,48,420,92,W)+`<path fill="${W}" d="M54 100v62l36-28z"/>${t(80,88,26,FG,K,'Hola, ¿tenéis cita')}${t(80,120,26,FG,K,'esta semana?')}`)+
+ g(2,bub(250,180,456,92,C)+`<path fill="${C}" d="M706 232v62l-36-28z"/>${t(276,220,26,FG,W,'Buenas tardes, Laura.')}${t(276,252,26,FG,W,'¿Te viene bien el jueves a las 17:00?',fit(404))}`)+
+ g(4,bub(54,312,210,62,W)+`<path fill="${W}" d="M54 338v58l34-26z"/>${t(80,352,26,FG,K,'Perfecto, gracias',fit(160))}`)+
+ g(6,`<g transform="rotate(4 560 380)"><path fill="${W}" d="M470 300h190v144H470z"/><path fill="${K}" d="M470 300h190v44H470z"/>${t(565,332,27,AN,W,'JUEVES',MD+' letter-spacing="2"')}${t(565,398,50,AN,C,'17:00',MD)}${t(565,432,32,RE,K,'Laura',MD)}</g>`))},
+{w:'Image',h:'Confía en ti',p:'Conoce a las personas que hay detrás de la marca antes de decidirse.',l:['Portavoz en vídeo','Diseño gráfico','Fotografía y piezas de marca'],
+ e:sc(g(0,`<path fill="${K}" d="M54 40h440v400H54z"/><svg x="70" y="56" width="408" height="318" viewBox="0 0 408 318"><image href="img/maria-teresa.jpg" width="408" height="544" y="-40" preserveAspectRatio="xMidYMin slice"/></svg><path fill="${P}" d="M78 394l24 14-24 14z"/><path stroke="#6d4562" stroke-width="7" stroke-linecap="round" d="M124 408h340"/><path stroke="${P}" stroke-width="7" stroke-linecap="round" d="M124 408h130"/><circle cx="254" cy="408" r="10" fill="${W}"/>`)+
+ g(1,`<path fill="${C}" d="M92 308h364v46H92z"/>${t(274,340,27,FG,W,'Te cuento cómo trabajamos',MD+' '+B+' '+fit(330))}`)+
+ g(2,`<g transform="rotate(4 620 150)"><path fill="${P}" d="M530 52h180v206H530z"/><path fill="${C}" d="M530 52h180v84q-90 46-180 0z"/>${t(620,120,46,SH,W,'Nuevo',MD+' '+fit(150))}${t(620,212,42,SH,K,'salón',MD)}</g>`)+
+ g(3,`<g transform="rotate(-5 620 350)"><path fill="${W}" d="M524 294h196v112H524z"/>${t(542,342,33,FR,K,'Tu negocio','font-weight="600" font-style="italic"')}<path stroke="${P}" stroke-width="7" stroke-linecap="round" d="M544 366h110M544 384h76"/></g>`))},
+{w:'Conversion',h:'Se decide',p:'Preparamos la propuesta y hacemos seguimiento hasta tener una respuesta.',l:['Visitas comerciales','Guiones de venta','Seguimiento de presupuestos'],
+ e:sc(g(0,`<g transform="rotate(-3 230 240)"><path fill="${W}" d="M70 36h330v410H70z"/>${t(100,96,42,FR,K,'Presupuesto','font-weight="600"')}<path stroke="${K}" stroke-width="2.500" d="M100 120h270"/>${[['Corte y color',168],['Tratamiento',212],['Cita de repaso',256]].map(q=>t(100,q[1],25,FG,K,q[0])+`<path stroke="${P}" stroke-width="10" stroke-linecap="round" d="M326 ${q[1]-8}h40"/>`).join('')}<path stroke="${K}" stroke-width="2.500" stroke-dasharray="8 6" d="M100 284h270"/>${t(100,330,28,FG,K,'Total',B)}<path stroke="${K}" stroke-width="12" stroke-linecap="round" d="M304 321h60"/></g>`)+
+ g(3,`<g transform="rotate(-13 280 372)"><rect x="132" y="336" width="300" height="84" rx="8" fill="${W}" fill-opacity=".86" stroke="${C}" stroke-width="7"/>${t(282,398,58,AN,C,'ACEPTADO',MD+' letter-spacing="3" '+fit(262))}</g>`)+
+ g(1,`<g transform="rotate(3 580 190)"><path fill="${P}" d="M470 92h226v180l-34 32H470z"/><path fill="#e58bac" d="M696 272l-34 32-2-30z"/>${t(492,146,42,RE,K,'Llamar a Laura',fit(184))}${t(492,190,42,RE,K,'el lunes')}<path d="M490 236l16 16 34-38" fill="none" stroke="${C}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${t(556,252,32,FG,K,'Hecho',B)}</g>`))},
+{w:'Events',h:'Habla de ti',p:'Laura te recomienda, y representamos a tu marca donde están tus próximos clientes.',l:['Ferias y congresos','Ponencias y charlas','Alianzas con otros negocios'],
+ e:sc(g(0,`<path fill="${K}" d="M92 130h12v200H92zM444 130h12v200h-12z"/><path fill="${W}" d="M64 60h420l22 74H42z"/><path fill="${C}" d="M64 60h84l-13 74H42zM232 60h84l9 74H223zM400 60h84l22 74H413z"/><path fill="${C}" d="M42 134h93a46.500 26 0 0 1-93 0zM223 134h102a51 26 0 0 1-102 0zM413 134h93a46.500 26 0 0 1-93 0z"/><path fill="${W}" d="M135 134h88a44 26 0 0 1-88 0zM325 134h88a44 26 0 0 1-88 0z"/>`)+
+ g(1,`<path fill="${W}" d="M70 296h410v144H70z"/><path fill="${K}" d="M60 284h430v18H60z"/>${t(275,390,60,FR,C,'Tu negocio',MD+' font-weight="600" font-style="italic"')}`)+
+ g(2,`<path fill="${P}" d="M134 206h136v78H134z"/>${t(202,256,32,RE,K,'catálogos',MD+' '+fit(112))}<path fill="${W}" d="M310 226h112v58H310z"/>${t(366,264,28,RE,K,'tarjetas',MD)}`)+
+ g(3,`<g transform="rotate(5 622 160)"><path fill="none" stroke="${C}" stroke-width="13" d="M584 22l38 54 38-54"/><rect x="540" y="78" width="166" height="186" rx="10" fill="${W}"/><path fill="${K}" d="M540 104h166v48H540z"/>${t(623,141,34,AN,W,'FERIA',MD+' letter-spacing="3"')}${t(623,196,30,FR,K,'Tu marca',MD+' font-weight="600"')}${t(623,238,34,RE,C,'estuvimos allí',MD+' '+fit(136))}</g>`)+
+ g(5,bub(528,312,198,108,C)+`<path fill="${C}" d="M548 406v44l36-32z"/>${t(548,356,26,FG,W,'Te lo',B)}${t(548,392,26,FG,W,'recomiendo',B)}`))}];
+let at=0;
+L.innerHTML=LT.map((h,i)=>`<button type="button" role="tab" id="vz${i}" data-i="${i}" aria-controls="vzs" aria-label="${['V, visibilidad','O, captación','I, imagen','C, cierre','E, eventos'][i]}" style="--r:${[-2.5,1.8,-1.5,2.2,-2][i]}deg"><svg viewBox="0 0 200 250" aria-hidden="true">${h}</svg></button>`).join('');
+function ver(i,u){at=i;const q=PASOS[i];$$('#vzl button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});$('#vzs').setAttribute('aria-labelledby','vz'+i);
+ $('#vzs').innerHTML=`<div class="vz-e">${q.e}</div><div class="vz-t"><small>${'VOICE'[i]} de ${q.w}: ${['visibilidad','captación','imagen','cierre','eventos'][i]}</small><h3>${q.h}</h3><p>${q.p}</p><ul>${q.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="vz-go"><button type="button" data-d="-1"${i?'':' disabled'}>Anterior</button><button type="button" class="n" data-d="1">${i<4?'Siguiente':'Volver a empezar'}</button></div></div>`;
+ if(u&&window.mayTrack)window.mayTrack('voice_letra',{letra:'VOICE'[i]})}
+L.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.i,true)});
+L.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();ver((at+d+5)%5,true);$('#vz'+at).focus()}});
+$('#vzs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;ver((at+ +b.dataset.d+5)%5,true);const top=L.getBoundingClientRect().top;if(top<60)L.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('#vzs .n').focus({preventScroll:true})});
+ver(0);
+/* tareas */
+const N=[['Publicar en redes','Redes sociales'],['Responder mensajes','Atención al cliente'],['Grabar y editar vídeos','Vídeo'],['Diseñar carteles','Diseño gráfico'],['Aparecer en Google','SEO y web'],['Buscar clientes nuevos','Comercial'],['Seguir los presupuestos','Comercial'],['Asistir a ferias','Representación']],A=$('#dla'),Bz=$('#dlb'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+A.innerHTML=N.map((n,i)=>`<button type="button" class="nt" data-n="${i}" style="--r:${[-2,1.5,-1,2.2,1,-2.2,1.8,-1.4][i]}deg">${n[0]}<small>${n[1]}</small></button>`).join('');
+const est=()=>{const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===8);$('#dlt').textContent=n===8?'Las 8 tareas están en manos del equipo VOICE.':n?`${n} de 8 tareas delegadas`:'Pulsa una tarea para delegarla';$('#dlm').textContent=n===8?'Solo queda lo importante: dirigir tu negocio y aprobar cada paso.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===8?'Volver a empezar':'Delegar todo el área'};
+function mueve(bs,a){const all=$$('.nt'),de=new Map(all.map(x=>[x,x.getBoundingClientRect()]));bs.forEach(x=>a.append(x));est();if(calm.matches)return;
+ all.forEach(x=>{const o=de.get(x),d=x.getBoundingClientRect(),dx=o.left-d.left,dy=o.top-d.top;if(!dx&&!dy)return;const r=getComputedStyle(x).getPropertyValue('--r');x.style.zIndex=bs.includes(x)?3:1;x.animate([{transform:`translate(${dx}px,${dy}px) rotate(${r})`},{transform:`rotate(${r})`}],{duration:bs.includes(x)?520:300,delay:bs.length>1?bs.indexOf(x)*55:0,fill:'backwards',easing:'cubic-bezier(.3,.9,.3,1)'}).onfinish=()=>{x.style.zIndex=''}})}
+$('#dl').addEventListener('click',e=>{const x=e.target.closest('.nt');if(x){mueve([x],x.parentNode===A?Bz:A);x.focus({preventScroll:true})}});
+$('#dlall').onclick=()=>{const q=A.children.length;mueve(q?[...A.children]:[...Bz.children].sort((a,b)=>a.dataset.n-b.dataset.n),q?Bz:A)};est();
+/* comparativa */
+$('#cp').innerHTML=[['¿Quién lo hace?','Una persona para todo','Un equipo de especialistas'],['¿Quién lo dirige?','Tú, además de tu negocio','May, con objetivos por escrito'],['¿Y si alguien falta?','El trabajo se detiene','El equipo cubre la ausencia'],['¿Cuándo empieza?','Tras seleccionar y formar','La primera semana']].map((c,i)=>`<div class="cp-c" style="--i:${i}"><div class="cp-a"><small>${c[0]}</small><b>${c[1]}</b></div><div class="cp-b" aria-hidden="true"><small>${c[0]}</small><b>${c[2]}</b></div></div>`).join('');
+const gira=v=>{$('#cp').classList.toggle('v',v);$$('.cp-sw button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.c==='1')===v));$$('.cp-a').forEach(x=>x.setAttribute('aria-hidden',v));$$('.cp-b').forEach(x=>x.setAttribute('aria-hidden',!v))};
+document.querySelector('.cp-sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gira(b.dataset.c==='1')});$('#cp').addEventListener('click',()=>gira(!$('#cp').classList.contains('v')));
+})();
 
 /* proceso */
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu aprobación."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
