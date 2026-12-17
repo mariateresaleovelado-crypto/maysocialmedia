@@ -1743,6 +1743,20 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .vq-side p{font-size:clamp(19px,1.45vw,25px)!important;line-height:1.45!important;max-width:32ch!important;color:#f3d6e3!important}
 @media(max-width:600px){.vq-tx{padding-left:0}.vq-big{font-size:240px;left:auto;right:-10px}.vq-side h3{font-size:44px!important}.vq-side p{font-size:18px!important;max-width:none!important}.vq-n{font-size:12.5px}}
 
+
+/* Cómo trabajamos: toque moderno, con la franja del número en su rosa original */
+#proceso .tline::before{height:3px!important;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+#proceso .tline .fill{height:3px!important;border-radius:3px;background:linear-gradient(90deg,#f7a8c4,#ff4f93,var(--acc))!important;box-shadow:0 0 12px rgba(255,79,147,.55)}
+#proceso .tline button b{border-radius:13px!important;border-width:1.5px!important;transition:transform .3s,box-shadow .3s,background .3s}
+#proceso .tline button[aria-pressed=true] b{background:linear-gradient(135deg,#ff4f93,var(--acc))!important;box-shadow:0 0 0 5px rgba(255,79,147,.15),0 6px 18px rgba(194,24,91,.35)}
+@media(hover:hover){#proceso .tline button:hover b{transform:translateY(-3px)}}
+#proceso .tdl{background-image:radial-gradient(rgba(194,24,91,.13) 1px,transparent 1.4px);background-size:18px 18px;animation:prin .5s cubic-bezier(.2,1,.3,1)}
+@keyframes prin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#proceso .tdl h3{font-size:clamp(30px,2.4vw,40px)!important}
+#proceso .tchip{background:linear-gradient(135deg,#ff4f93,var(--acc))!important;color:#fff!important;border:0!important}
+#proceso .tdl ul{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px!important}
+#proceso .tdl ul li{width:auto!important;flex:none!important;display:inline-flex!important;align-items:center;gap:8px;padding:7px 14px 7px 10px!important;border-radius:99px;background:#fbd9e5;border:1px solid #f7a8c4;font-size:15.5px}
+@media(prefers-reduced-motion:reduce){#proceso .tdl{animation:none!important}}
 </style>
 </head>
 <body>
