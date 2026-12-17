@@ -182,10 +182,10 @@
       "name": "Eventos y acciones",
       "text": "Momentos que hacen ruido.",
       "items": [
-        ["Sorteo o concurso en redes", 60, "", "Bases, diseño, publicación y elección del ganador."],
-        ["Evento: estrategia y material", 90, "", "Plan de qué contenido sacar para tu marketing y diseño del material: cartelería, folletos y stand. Impresión y montaje aparte."],
-        ["Evento completo, con asistencia", 150, "", "Estrategia y material, y además voy al evento: historias y directos en tus redes y contenido grabado allí. Hasta 3 horas, ampliables."],
-        ["Colaboración con influencers locales", 80, "", "Busco perfiles afines, contacto con ellos y coordino la acción."]
+        ["Sorteo o concurso en redes", 60, "", "Redacción de las bases, diseño, publicación y selección del ganador."],
+        ["Evento: estrategia y material", 90, "", "Plan de comunicación del evento y diseño de los materiales: cartelería, folletos y stand. Impresión y montaje no incluidos."],
+        ["Evento completo, con asistencia", 150, "", "Incluye estrategia, materiales y cobertura presencial: historias y directos en tus redes y grabación de contenido. Hasta 3 horas, ampliables."],
+        ["Colaboración con influencers locales", 80, "", "Selección de perfiles afines a tu marca, contacto y coordinación de la colaboración."]
       ]
     },
     {
