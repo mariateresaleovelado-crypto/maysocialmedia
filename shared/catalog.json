@@ -57,7 +57,7 @@
       "from": true,
       "per": "/mes",
       "badge": "Todo tu marketing",
-      "for": "Todo tu marketing en marcha, sin que tengas que ocuparte de nada.",
+      "for": "Gestión integral de tu marketing, de la estrategia a la ejecución.",
       "items": [
         "Plan Marketing 360: redes, reels, newsletter y anuncios en Meta",
         "Estrategia anual, con auditorías y plan de marketing",
@@ -80,7 +80,7 @@
         "Todo lo del plan Dirección de Marketing",
         "SEO cada mes: artículos para tu blog y posicionamiento local en Google Maps",
         "Auditoría SEO y landing page orientada a ventas",
-        "Vídeos cada mes con portavoz: doy la cara por tu marca",
+        "Vídeos mensuales con portavoz de marca",
         "Derechos de imagen para usar esos vídeos en tus anuncios"
       ]
     },
@@ -91,10 +91,10 @@
       "from": true,
       "per": "/mes",
       "badge": "Todo + representación y ventas",
-      "for": "Además, una persona representa a tu marca en persona y vende por ti.",
+      "for": "Además, una persona representa a tu marca de forma presencial y gestiona tu área comercial.",
       "items": [
         "Todo lo del Método VOICE Completo",
-        "1 representación al mes en evento, feria, ponencia o reunión, por mí o por alguien de mi equipo. Ampliable: si quieres más, te hago precio",
+        "1 representación al mes en evento, feria, ponencia o reunión, a cargo de May o de su equipo. Posibilidad de ampliación con presupuesto personalizado",
         "Relaciones públicas y alianzas con otras empresas",
         "Área comercial con objetivos acordados contigo: WhatsApp, llamadas, captación, visitas y seguimiento de presupuestos",
         "Consultoría y formación para tu equipo"
@@ -106,20 +106,20 @@
       "id": "k-arranque",
       "name": "Pack Arranque",
       "price": 199,
-      "text": "Auditoría de tus redes, estrategia de contenidos con presentación, bio y perfil optimizados, 10 plantillas de diseño y calendario del primer mes. Ideal para lanzarte o empezar de cero."
+      "text": "Auditoría de tus redes, estrategia de contenidos con presentación, bio y perfil optimizados, 10 plantillas de diseño y calendario del primer mes. Ideal para iniciar tu presencia en redes."
     },
     {
       "id": "k-lanza",
       "name": "Pack Lanzamiento",
       "price": 390,
-      "text": "Para abrir un negocio o sacar un producto: plan de comunicación, 6 piezas de diseño, 3 reels, campaña de anuncios de 2 semanas (inversión aparte) y sorteo de lanzamiento."
+      "text": "Para la apertura de un negocio o el lanzamiento de un producto: plan de comunicación, 6 piezas de diseño, 3 reels, campaña de anuncios de 2 semanas (inversión aparte) y sorteo de lanzamiento."
     },
     {
       "id": "k-anual",
       "name": "Pack Estrategia Anual",
       "price": 229,
       "per": "/año",
-      "text": "Para quien lleva sus propias redes y quiere un guía todo el año: auditoría y estrategia explicada en una presentación al empezar, segunda auditoría y ajustes a los 6 meses, y auditoría final con comparativa a los 12. Renovación con la estrategia del año siguiente: 199 €/año."
+      "text": "Para quien gestiona sus propias redes y busca acompañamiento profesional durante todo el año: auditoría y estrategia explicada en una presentación al empezar, segunda auditoría y ajustes a los 6 meses, y auditoría final con comparativa a los 12. Renovación con la estrategia del año siguiente: 199 €/año."
     }
   ],
   "cats": [
@@ -127,8 +127,8 @@
       "name": "Estrategia",
       "text": "Antes de publicar, pensar.",
       "items": [
-        ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con qué funciona, qué no y qué cambiar. Recomendable repetirla cada 6-12 meses."],
-        ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos. Te la explico en una presentación para que la entiendas y puedas aplicarla."],
+        ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con los puntos fuertes, los puntos débiles y las mejoras recomendadas. Recomendable repetirla cada 6-12 meses."],
+        ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos. Te la entrego en una presentación clara y lista para aplicar."],
         ["Plan de marketing completo", 290, "", "Análisis del negocio y la competencia, DAFO, objetivos, canales y plan de acciones a 6 meses."],
         ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."]
       ]
@@ -137,7 +137,7 @@
       "name": "Gestión de redes",
       "text": "Me encargo del día a día.",
       "items": [
-        ["Gestión de una red social", 130, "/mes", "Tú me pasas las fotos y los vídeos y yo escribo los textos, elijo los hashtags y programo 12 publicaciones al mes. El diseño no está incluido."],
+        ["Gestión de una red social", 130, "/mes", "Con tus fotos y vídeos, redacto los textos, selecciono los hashtags y programo 12 publicaciones al mes. El diseño no está incluido."],
         ["Red social adicional", 70, "/mes", "Añade otra red a tu gestión o a tu plan."],
         ["Community management", 60, "/mes", "Respondo comentarios y mensajes directos con el tono de tu marca."]
       ]
@@ -156,9 +156,9 @@
       "name": "Diseño gráfico",
       "text": "Que tu marca se reconozca.",
       "items": [
-        ["Diseño de logotipo", 25, "", "A tu gusto, con todos los cambios que necesites hasta que lo veas tuyo."],
+        ["Diseño de logotipo", 25, "", "Diseño personalizado, con las revisiones necesarias hasta tu aprobación final."],
         ["Identidad visual básica", 100, "", "Logo, paleta de colores, tipografías y guía de uso."],
-        ["10 plantillas editables en Canva", 90, "", "Para que puedas publicar tú también con coherencia."],
+        ["10 plantillas editables en Canva", 90, "", "Para publicar de forma autónoma manteniendo la coherencia de tu marca."],
         ["Flyer, cartel o tarjeta", 30, "", "Diseño digital, preparado también para imprenta. La impresión va aparte."],
         ["Catálogo para tu empresa", 120, "", "Diseño digital de hasta 12 páginas con tus productos o servicios. La impresión va aparte.", "desde"]
       ]
@@ -169,7 +169,7 @@
       "items": [
         ["Puesta en marcha de newsletter", 90, "", "Configuro Mailchimp o Brevo, plantilla y formulario de alta."],
         ["Newsletter mensual", 50, "/envío", "Redacción, diseño y envío a tu lista."],
-        ["Emails automáticos de bienvenida", 110, "", "Quien se apunta o te compra recibe 3 emails que le animan a volver. Te los dejo escritos, diseñados y funcionando en Mailchimp o Brevo."],
+        ["Emails automáticos de bienvenida", 110, "", "Secuencia de 3 emails para nuevos suscriptores o clientes. Incluye redacción, diseño y configuración en Mailchimp o Brevo."],
         ["Newsletter + emails de bienvenida", 170, "", "La puesta en marcha y los 3 emails juntos. Por separado: 200 €."]
       ]
     },
@@ -178,9 +178,9 @@
       "text": "Que te encuentren.",
       "items": [
         ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook, con diseño y seguimiento. Inversión aparte."],
-        ["Ficha de Google optimizada", 50, "", "Perfil completo, con fotos y categorías, para salir en el mapa."],
+        ["Ficha de Google optimizada", 50, "", "Perfil completo, con fotos y categorías, para aparecer en Google Maps."],
         ["Creación de tu web", 420, "", "Hasta 5 páginas, con estrategia y textos pensados para vender. El presupuesto se ajusta a la complejidad y al alcance de cada proyecto. Dominio y alojamiento aparte.", "desde"],
-        ["Mejora o rediseño de tu web", 290, "", "Más rápida, fácil de usar y con textos que consiguen contactos.", "desde"],
+        ["Mejora o rediseño de tu web", 290, "", "Más rápida, fácil de usar y con textos orientados a generar contactos.", "desde"],
         ["Campaña en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en el buscador. Inversión aparte."]
       ]
     },
@@ -199,7 +199,7 @@
       "text": "Posiciona tu empresa en Google y convierte visitas en clientes. Bajo consulta con May.",
       "consult": true,
       "items": [
-        ["Auditoría SEO y estructura web", 120, "", "Análisis de palabras clave, errores técnicos, arquitectura web y hoja de ruta para subir en Google."],
+        ["Auditoría SEO y estructura web", 120, "", "Análisis de palabras clave, errores técnicos, arquitectura web y hoja de ruta para mejorar tu posición en Google."],
         ["SEO local completo", 150, "/mes", "Optimización continua de Google Maps, estrategia de reseñas, directorios y posicionamiento por zona."],
         ["Posicionamiento SEO mensual + blog", 250, "/mes", "Desde 2 artículos SEO al mes, optimización on-page, enlazado interno e informe de posiciones."],
         ["Landing page orientada a ventas", 250, "", "Diseño y textos persuasivos de una página enfocada a captar contactos o vender un servicio."]
@@ -207,10 +207,10 @@
     },
     {
       "name": "Imagen y portavoz",
-      "text": "Doy la cara por tu marca en vídeo. Precios orientativos bajo consulta con May.",
+      "text": "Una portavoz profesional para tu marca en vídeo. Precios orientativos bajo consulta con May.",
       "consult": true,
       "items": [
-        ["Vídeo promocional como portavoz (1 reel)", 120, "", "Guion persuasivo, grabación dando la cara por tu empresa, edición profesional y uso orgánico en redes."],
+        ["Vídeo promocional como portavoz (1 reel)", 120, "", "Guion persuasivo, grabación como portavoz de tu empresa, edición profesional y uso orgánico en redes."],
         ["Pack mensual rostro de marca (4 vídeos)", 390, "/mes", "Cuatro vídeos al mes presentando tus servicios, novedades u ofertas con mi imagen y mi guion."],
         ["Vídeo corporativo o presentación web", 250, "", "Vídeo de 1 a 3 minutos presentando tu empresa o lanzamiento para tu web o dosier comercial."],
         ["Cesión de imagen para anuncios", 120, "", "Derechos de uso durante 3 meses si usas mis vídeos como portavoz en publicidad de pago."]
@@ -221,7 +221,7 @@
       "text": "Tu marca presente donde se hacen los negocios. Se valora disponibilidad y desplazamiento con May.",
       "consult": true,
       "items": [
-        ["Representación en evento o networking", 240, "", "Voy en nombre de tu empresa (media jornada), presento tu marca, recojo contactos y te informo."],
+        ["Representación en evento o networking", 240, "", "Asistencia en nombre de tu empresa (media jornada): presentación de la marca, recogida de contactos e informe posterior."],
         ["Representación en feria o congreso", 450, "", "Jornada completa en stand o agenda de reuniones, captación de clientes y seguimiento (desplazamientos aparte)."],
         ["Ponencia, charla o presentación de marca", 390, "", "Preparación de guion/presentación y exposición ante público o clientes en charlas o inauguraciones."],
         ["Organización de evento o inauguración", 590, "", "Concepto, coordinación de espacio y proveedores, invitaciones, protocolo y difusión completa."],
@@ -246,7 +246,7 @@
       "consult": true,
       "items": [
         ["Sesión estratégica de marketing y ventas (1:1)", 120, "", "90 minutos de consultoría directa conmigo y hoja de ruta accionable a 90 días."],
-        ["Auditoría comercial", 180, "", "Reviso cómo atiendes llamadas, WhatsApp y presupuestos y te entrego un plan para cerrar más."],
+        ["Auditoría comercial", 180, "", "Reviso cómo atiendes llamadas, WhatsApp y presupuestos y te entrego un plan para mejorar el cierre de ventas."],
         ["Formación práctica para tu equipo", 450, "", "Taller presencial u online (3–4 h) para que tu equipo venda mejor, atienda a los interesados y cree contenido."]
       ]
     }

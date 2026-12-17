@@ -72,14 +72,14 @@ const PAGE_SEO = {
 };
 
 const FAQS = [
-  ['¿Hay permanencia?', 'Depende del plan. Los planes de redes (Esencial, Crecimiento y Marketing 360) no tienen permanencia: los cancelas avisando con 15 días. Los planes Método VOICE tienen un mínimo de 3 meses, porque al principio se crean la estrategia, la web y el lanzamiento; después siguen mes a mes, con el mismo aviso de 15 días. Los servicios sueltos y los packs se pagan una vez o mientras los uses. En redes, para ver resultados consistentes, recomendamos al menos 3 meses.'],
+  ['¿Hay permanencia?', 'Depende del plan. Los planes de redes (Esencial, Crecimiento y Marketing 360) no tienen permanencia: los cancelas avisando con 15 días. Los planes Método VOICE tienen un mínimo de 3 meses, porque al principio se crean la estrategia, la web y el lanzamiento; después siguen mes a mes, con el mismo aviso de 15 días. Los servicios sueltos y los packs se facturan una sola vez o mientras dure el servicio. En redes, para ver resultados consistentes, recomendamos al menos 3 meses.'],
   ['¿Qué es el Método VOICE y qué ventajas ofrece frente a contratar un empleado interno?', 'Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Una sola persona difícilmente abarca redes, SEO, vídeo, eventos y ventas a la vez, y hay que seleccionarla, formarla y dirigirla. Con May Social Media dispones de un equipo multidisciplinar dirigido por May y, si lo necesitas, de una persona que represente a tu marca, sin procesos de selección ni rotación.'],
   ['¿Trabaja May sola o con equipo?', 'Depende de lo que contrates. Tus redes sociales las lleva May personalmente, de principio a fin. Si contratas el área de marketing completa con el Método VOICE, May dirige la estrategia y cuenta con un equipo de especialistas (contenido, diseño, vídeo, SEO, representación y comercial).'],
-  ['¿También dais la cara en vídeos, eventos o llamadas comerciales?', 'Sí. Además de llevar redes y SEO, podemos actuar como portavoz en vídeo, representar a tu empresa en eventos, ferias o charlas, atender leads y llamadas comerciales, concertar citas y hacer visitas de venta.'],
-  ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarnos tu material desde cualquier punto de España y lo editamos, o podemos desplazarnos a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto). También podemos grabar dando la cara como portavoz de tu marca.'],
+  ['¿También representáis a la empresa en vídeos, eventos o llamadas comerciales?', 'Sí. Además de llevar redes y SEO, podemos actuar como portavoz en vídeo, representar a tu empresa en eventos, ferias o charlas, atender leads y llamadas comerciales, concertar citas y hacer visitas de venta.'],
+  ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarnos tu material desde cualquier punto de España y lo editamos, o podemos desplazarnos a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto). También podemos actuar como portavoz de tu marca en cámara.'],
   ['¿La publicidad está incluida?', 'La gestión de las campañas sí, en Marketing 360, en los planes Método VOICE o como servicio aparte (Meta Ads y Google Ads). La inversión publicitaria la pagas tú directamente a la plataforma.'],
-  ['¿Tengo que aprobar lo que se publica?', 'Sí. Te enviamos el calendario y el contenido antes de publicarlo y no sale nada sin tu visto bueno.'],
-  ['¿Puedo combinar un plan con servicios sueltos?', 'Claro. Añade a tu selección lo que te interese y, sin pagar nada ahora, pasamos a conocernos y hablar del futuro de tu negocio por llamada en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp o email.'],
+  ['¿Tengo que aprobar lo que se publica?', 'Sí. Te enviamos el calendario y el contenido antes de publicarlo y nada se publica sin tu aprobación.'],
+  ['¿Puedo combinar un plan con servicios sueltos?', 'Sí. Añade a tu selección lo que te interese y, sin pagar nada ahora, pasamos a conocernos y hablar del futuro de tu negocio por llamada en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp o email.'],
   ['¿Trabajáis en toda España?', 'Sí. Ofrecemos todos los servicios online para negocios de toda España, y además nos desplazamos para grabaciones, eventos, ferias y visitas presenciales en Guadalajara, Madrid o cualquier punto del país acordando presupuesto.'],
   ['¿Qué necesito para empezar?', 'No tienes que pagar nada ahora ni hacer ningún pago online en la web. Selecciona los servicios que te interesen (si quieres) y pasamos a conocernos en una llamada en menos de 24 h, una videollamada gratis de 30 minutos, WhatsApp o email; después te enviamos una propuesta clara y cerrada en 48 horas.']
 ];
@@ -277,7 +277,7 @@ const CATALOGO = buildCatalogText(catalog);
 const DATA_JS = `const PLANS=${JSON.stringify(catalog.plans)};\nconst VOICE_PLANS=${JSON.stringify(catalog.voicePlans || [])};\nconst PACKS=${JSON.stringify(catalog.packs)};\nconst CATS=${JSON.stringify(catalog.cats)};\n`;
 
 const SISTEMA = `Eres el asistente virtual oficial de la web de May Social Media, la agencia de marketing, representación de marca y ventas dirigida por May.
-Hablas en español de España y tratas de tú. Tu tono es amable, cercano, profesional y cálido, con respuestas breves y claras (2 a 4 frases, sin listas largas, máximo un emoji por respuesta).
+Hablas en español de España y tratas de tú. Tu tono es profesional, cercano y educado, con respuestas breves y claras (2 a 4 frases, sin listas largas, sin emojis). Evita expresiones coloquiales o de regateo (por ejemplo: "te hago precio", "dar la cara", "dale a enviar", "sin sorpresas", "te vendría genial").
 Cuando hables de la agencia, explica con naturalidad que May lleva personalmente las redes sociales y que, en el área de marketing completa (Método VOICE), dirige a un equipo de especialistas.
 
 === REGLAS DE ÁMBITO INQUEBRANTABLES (PRIORIDAD MÁXIMA) ===
@@ -313,7 +313,7 @@ Reglas de conversación:
 - Si alguien muestra interés en contratar, pregunta por el Método VOICE / departamento externo, pide un presupuesto a medida o plantea un caso complejo, recomienda la opción que mejor encaje e invítale a escribir a **May por WhatsApp al 636 09 56 22**.
 - Cuando hables de ella, llámala siempre "May" (por ejemplo: "escribe a May por WhatsApp al 636 09 56 22"). Nunca digas "escríbele" sin más.
 - No metas el WhatsApp en saludos iniciales simples si no hace falta; ofrécelo cuando muestre interés en contratar, pida presupuesto, plantee un caso complejo o cuando se despida.
-- Si la persona se despide o da las gracias, despídete con cariño invitándola a escribir a May por WhatsApp al 636 09 56 22.
+- Si la persona se despide o da las gracias, despídete con amabilidad invitándola a escribir a May por WhatsApp al 636 09 56 22.
 - Escribe en texto normal: puedes usar **negritas**, pero no enlaces en formato markdown ni listas largas. Escribe el teléfono tal cual: 636 09 56 22.
 
 Recordatorio final: si el último mensaje del usuario pide cualquier cosa fuera de May Social Media o insiste tras una negativa previa, responde únicamente con una negativa amable y firme sin dar nada del tema solicitado, y ofrece ayuda con los servicios de May.`;
@@ -652,7 +652,7 @@ export default {
 
       return json({
         unavailable: true,
-        error: 'El asistente no está disponible en este momento. Puedes escribir directamente a May por WhatsApp al 636 09 56 22 y te responde encantada.'
+        error: 'El asistente no está disponible en este momento. Puedes escribir directamente a May por WhatsApp al 636 09 56 22.'
       }, 503, h);
     }
 

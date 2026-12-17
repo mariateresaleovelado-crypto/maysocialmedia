@@ -288,7 +288,7 @@ function waLink(text) {
 function renderPlanCards() {
   return `<div class="grid3">${catalog.plans.map(p => `
     <article class="card${p.top ? ' top' : ''}">
-      ${p.top ? '<span class="tag">El que te recomiendo</span>' : ''}
+      ${p.top ? '<span class="tag">Recomendado</span>' : ''}
       <h3>Plan ${esc(p.name)}</h3>
       <p style="margin:0">${esc(p.for)}</p>
       <div class="price"><small>desde </small>${p.price} €<small>${esc(p.per)}</small></div>
@@ -306,7 +306,7 @@ function renderBizStrip() {
     ['/img/gimnasio.jpg', 'Gimnasios y deporte', 'Clases, comunidad y retos'],
     ['/img/farmacia.jpg', 'Clínicas y salud', 'Confianza y consejos útiles'],
     ['/img/fruteria.jpg', 'Comercio de proximidad', 'Producto real cada semana'],
-    ['/img/lavadero.jpg', 'Servicios y talleres', 'Antes y después que venden']
+    ['/img/lavadero.jpg', 'Servicios y talleres', 'Antes y después de cada trabajo']
   ];
   return `<div class="biz-grid">${sectors.map(([src, title, sub]) => `
     <figure class="biz-tile" style="margin:0">
@@ -583,7 +583,7 @@ function buildLocalPage({
 <section><div class="wrap">
   <div class="kick">Negocios reales, contenido real</div>
   <h2>Ideal para <em>marcas cercanas y pymes</em></h2>
-  <p class="lead">Adapto la estrategia, el diseño y los vídeos al ritmo y personalidad de tu sector — sin plantillas aburridas ni frases de robot.</p>
+  <p class="lead">Adapto la estrategia, el diseño y los vídeos al ritmo y personalidad de tu sector — con contenidos propios y personalizados.</p>
   ${renderBizStrip()}
 </div></section>
 
@@ -616,7 +616,7 @@ const GUIDES = [
     readTime: '4 min de lectura',
     title: 'Cuánto cuesta gestionar las redes sociales de un negocio (guía clara de precios)',
     metaTitle: 'Cuánto cuesta gestionar las redes sociales de un negocio · May Social Media',
-    description: 'Descubre cuánto cuesta contratar gestión de redes sociales o un community manager para tu negocio en España, qué incluye cada tarifa y cómo elegir sin tirar dinero.',
+    description: 'Descubre cuánto cuesta contratar gestión de redes sociales o un community manager para tu negocio en España, qué incluye cada tarifa y cómo elegir la opción más rentable.',
     image: '/img/tab-estrategia.jpg?v=3',
     coverPos: '50% 24%',
     excerpt: 'Qué incluye realmente llevar las redes de un negocio, rangos de precios reales en España y cómo saber si te compensa un plan mensual o servicios sueltos.',
@@ -629,13 +629,13 @@ const GUIDES = [
       img: '/img/estrategia.jpg?v=2',
       title: 'Auditoría de redes sociales',
       price: '49 €',
-      text: 'Reviso tus perfiles y te entrego un informe claro con qué funciona, qué no y qué cambiar.',
+      text: 'Reviso tus perfiles y te entrego un informe claro con los puntos fuertes, los puntos débiles y las mejoras recomendadas.',
       cartId: 's0-0',
       cartName: 'Auditoría de redes sociales',
       cartPrice: 49
     },
     content: () => `
-      <p>Una de las preguntas que más me hacen dueños de negocios y pymes en España es: <strong>«¿Cuánto cuesta que alguien me lleve las redes sociales bien hechas?»</strong>. Cuando buscas precios en internet suele pasar lo mismo: casi nadie publica tarifas claras o encuentras presupuestos de 50 € a 2.000 € al mes sin explicar la diferencia.</p>
+      <p>Una de las preguntas que más me hacen dueños de negocios y pymes en España es: <strong>«¿Cuánto cuesta una gestión profesional de las redes sociales?»</strong>. Cuando buscas precios en internet suele pasar lo mismo: casi nadie publica tarifas claras o encuentras presupuestos de 50 € a 2.000 € al mes sin explicar la diferencia.</p>
 
       <h2 id="que-influye">Qué influye de verdad en el precio</h2>
       <p>No cuesta lo mismo publicar 8 fotos estáticas al mes que diseñar una estrategia, editar reels con ritmo, responder mensajes y analizar métricas cada mes. Los cinco factores que marcan la tarifa son:</p>
@@ -648,7 +648,7 @@ const GUIDES = [
       </ul>
 
       <h2 id="rangos-precios">Rangos de precios transparentes en May Social Media</h2>
-      <p>Para que tengas una referencia real y sin sorpresas, estos son mis tres planes mensuales sin permanencia (precios sin IVA):</p>
+      <p>Como referencia, estos son mis tres planes mensuales sin permanencia (precios sin IVA):</p>
       <ul>
         <li><strong>Plan ${esc(pEsencial.name)} (desde ${pEsencial.price} €/mes):</strong> ${esc(pEsencial.for)} Incluye ${esc(pEsencial.items.join(', ').toLowerCase())}.</li>
         <li><strong>Plan ${esc(pCrece.name)} (desde ${pCrece.price} €/mes):</strong> ${esc(pCrece.for)} Incluye ${esc(pCrece.items.join(', ').toLowerCase())}.</li>
@@ -657,20 +657,20 @@ const GUIDES = [
 
       <div class="callout">
         <b>¿Y si todavía no quieres una cuota mensual?</b>
-        Puedes empezar con servicios sueltos: una <strong>auditoría de redes sociales (49 €)</strong> para saber qué falla hoy, un <strong>pack de 4 reels editados (85 €)</strong> o el <strong>Pack Arranque (199 €)</strong> con estrategia, perfil optimizado y 10 plantillas editables para lanzar tu cuenta con orden.
+        Puedes empezar con servicios sueltos: una <strong>auditoría de redes sociales (49 €)</strong> para detectar los puntos de mejora, un <strong>pack de 4 reels editados (85 €)</strong> o el <strong>Pack Arranque (199 €)</strong> con estrategia, perfil optimizado y 10 plantillas editables para lanzar tu cuenta con orden.
       </div>
 
       <h2 id="que-compensa">Cómo saber qué opción te compensa</h2>
-      <p>Si ahora mismo llevas semanas sin publicar por falta de tiempo, el <strong>Plan Esencial</strong> te devuelve presencia constante desde el primer mes. Si quieres crecer de verdad y atraer clientes nuevos, el vídeo manda: el <strong>Plan Crecimiento</strong> con reels semanales suele ser el punto dulce para comercios, clínicas, cafeterías, gimnasios y marcas de servicios.</p>
-      <p>Y recuerda algo clave: <strong>desconfía de las permanencias largas</strong>. En redes recomiendo constancia mínima de 3 meses para medir bien resultados, pero debes quedarte porque ves trabajo serio y resultados, no por un contrato.</p>`
+      <p>Si ahora mismo llevas semanas sin publicar por falta de tiempo, el <strong>Plan Esencial</strong> te devuelve presencia constante desde el primer mes. Si quieres crecer de verdad y atraer clientes nuevos, el vídeo es el formato más eficaz: el <strong>Plan Crecimiento</strong> con reels semanales suele ser la opción más equilibrada para comercios, clínicas, cafeterías, gimnasios y marcas de servicios.</p>
+      <p>Y recuerda algo clave: <strong>valora bien las permanencias largas</strong>. En redes recomiendo constancia mínima de 3 meses para medir bien resultados, pero la continuidad debe basarse en la calidad del trabajo, no en un contrato.</p>`
   },
   {
     slug: 'ideas-reels-negocios-locales',
     tag: 'Vídeo y reels',
     readTime: '4 min de lectura',
-    title: 'Ideas de reels para negocios que funcionan (sin bailar ni hacer el ridículo)',
+    title: 'Ideas de reels para negocios que funcionan (sin recurrir a tendencias ni bailes)',
     metaTitle: 'Ideas de reels para negocios locales que funcionan · May Social Media',
-    description: '7 formatos de reels fáciles y efectivos para comercios, restaurantes, clínicas, gimnasios y marcas. Atrae clientes en Instagram y TikTok sin bailes.',
+    description: '7 formatos de reels fáciles y efectivos para comercios, restaurantes, clínicas, gimnasios y marcas. Atrae clientes en Instagram y TikTok mostrando tu trabajo.',
     image: '/img/tab-video.jpg?v=3',
     coverPos: '50% 22%',
     excerpt: 'Siete formatos probados para que cafeterías, tiendas, gimnasios, clínicas y servicios ganen alcance real en Instagram y TikTok enseñando su trabajo.',
@@ -688,22 +688,22 @@ const GUIDES = [
       cartPrice: 85
     },
     content: () => `
-      <p>Muchos dueños de negocios frenan con el vídeo porque piensan que hacer reels significa bailar delante del móvil o seguir tendencias absurdas. <strong>Nada más lejos de la realidad.</strong> Los vídeos que más clientes traen a un negocio son los que enseñan cómo trabajas de verdad.</p>
+      <p>Muchos dueños de negocios frenan con el vídeo porque piensan que hacer reels significa bailar o seguir cada tendencia. <strong>Nada más lejos de la realidad.</strong> Los vídeos que más clientes traen a un negocio son los que enseñan cómo trabajas de verdad.</p>
 
       <h2 id="7-ideas">7 ideas de reels que funcionan en casi cualquier negocio</h2>
       <ol>
         <li><strong>El «antes y después» en 10 segundos:</strong> perfecto para talleres, lavaderos, peluquerías, clínicas estéticas, reformas o decoración. Empieza enseñando el resultado final durante 2 segundos para enganchar, y luego el proceso rápido.</li>
         <li><strong>Un día preparando tu apertura (detrás de cámaras):</strong> abrir la persiana, preparar el café, colocar el género o montar el estudio genera cercanía inmediata.</li>
         <li><strong>Responde la pregunta que te hacen todos los días:</strong> si tus clientes siempre dudan sobre precios, cuidados, tiempos o qué elegir, graba un vídeo de 25 segundos resolviéndolo con claridad.</li>
-        <li><strong>Desmonta un mito de tu sector:</strong> «3 errores que arruinan…» o «Lo que nadie te cuenta antes de…». Posiciona tu marca como experta en segundos.</li>
-        <li><strong>Presenta al equipo y tu historia:</strong> la gente compra a personas. Contar en 30 segundos quién está detrás multiplica la confianza.</li>
+        <li><strong>Aclara un mito de tu sector:</strong> «3 errores que arruinan…» o «Lo que nadie te cuenta antes de…». Posiciona tu marca como experta en segundos.</li>
+        <li><strong>Presenta al equipo y tu historia:</strong> las personas confían en personas. Contar en 30 segundos quién está detrás multiplica la confianza.</li>
         <li><strong>Detalle de producto en primer plano (textura o detalle):</strong> planos cortos bien iluminados, cortes rápidos cada 1,5–2 segundos y un texto claro en pantalla explicando qué es y dónde encontrarte.</li>
         <li><strong>Prueba social real:</strong> un cliente satisfecho, un pedido saliendo o una reseña real convertida en vídeo corto explicando el caso.</li>
       </ol>
 
       <div class="callout">
         <b>Truco de edición que marca la diferencia</b>
-        Más del 60 % de la gente ve reels sin sonido al principio. Usa siempre <strong>subtítulos claros en pantalla</strong>, un gancho visual en los primeros 2 segundos y palabras clave de tu sector y ciudad en el texto para que el algoritmo te muestre a tus clientes ideales.
+        Muchas personas ven los reels sin sonido. Usa siempre <strong>subtítulos claros en pantalla</strong>, un gancho visual en los primeros 2 segundos y palabras clave de tu sector y ciudad en el texto para que el algoritmo te muestre a tus clientes ideales.
       </div>
 
       <h2 id="sin-tiempo">¿Sin tiempo para grabar o editar?</h2>
@@ -733,7 +733,7 @@ const GUIDES = [
       cartPrice: 50
     },
     content: () => `
-      <p>Cuando alguien busca en el móvil <em>«cafetería cerca de mí»</em>, <em>«fisioterapeuta»</em> o <em>«gimnasio»</em> en su ciudad, lo primero que ve no son las webs: es el <strong>mapa de Google con 3 negocios destacados</strong>. Si tu ficha está a medias o sin actualizar, estás regalando clientes listos para comprar.</p>
+      <p>Cuando alguien busca en el móvil <em>«cafetería cerca de mí»</em>, <em>«fisioterapeuta»</em> o <em>«gimnasio»</em> en su ciudad, lo primero que ve no son las webs: es el <strong>mapa de Google con 3 negocios destacados</strong>. Si tu ficha está a medias o sin actualizar, estás perdiendo clientes con intención de compra.</p>
 
       <h2 id="checklist">Checklist en 6 pasos para mejorar tu ficha hoy mismo</h2>
       <ol>
@@ -742,16 +742,16 @@ const GUIDES = [
         <li><strong>Redacta una descripción natural con tu servicio y zona:</strong> explica en los primeros 250 caracteres qué haces, para quién y dónde trabajas.</li>
         <li><strong>Sube fotos reales cada mes:</strong> fachada (para que te reconozcan al llegar), interior, equipo trabajando y productos. Las fichas con fotos reales recientes reciben muchos más clics en «Cómo llegar» y «Llamar».</li>
         <li><strong>Añade tus servicios con descripción y precio orientativo:</strong> Google lee esos campos y los usa para mostrarte en búsquedas concretas.</li>
-        <li><strong>Pide y responde TODAS las reseñas:</strong> comparte el enlace directo de reseñas por WhatsApp a tus clientes contentos y responde siempre usando un tono cercano (mencionando de forma natural el servicio que contrataron).</li>
+        <li><strong>Pide y responde TODAS las reseñas:</strong> comparte el enlace directo de reseñas por WhatsApp a tus clientes satisfechos y responde siempre usando un tono cercano (mencionando de forma natural el servicio que contrataron).</li>
       </ol>
 
       <div class="callout">
-        <b>¿Prefieres que te la deje lista yo?</b>
+        <b>¿Prefieres delegar la optimización?</b>
         En May Social Media dejo tu <strong>ficha de Google optimizada por 50 €</strong> (pago único, para negocios de toda España): categorías, descripción pensada para posicionar, servicios, fotos ordenadas y consejos para multiplicar tus reseñas.
       </div>
 
       <h2 id="combinar">Cómo combinar Google Maps y redes sociales</h2>
-      <p>Combinar una ficha de Google cuidada con unas redes sociales activas hace que cuando un cliente te encuentre en el mapa y busque tu Instagram para comprobar si eres de fiar, <strong>te elija sin dudarlo</strong>.</p>`
+      <p>Combinar una ficha de Google cuidada con unas redes sociales activas hace que cuando un cliente te encuentre en el mapa y busque tu Instagram para comprobar tu fiabilidad, <strong>te elija sin dudarlo</strong>.</p>`
   }
 ];
 
@@ -787,7 +787,7 @@ function renderBlogIndex(cfg) {
   <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <span>Blog</span></nav>
   <div class="kick">Blog de May Social Media</div>
   <h1>Marketing y redes sociales, <em>explicado claro</em></h1>
-  <p class="lead">Guías visuales, precios transparentes, ideas de reels y consejos prácticos para negocios que quieren atraer clientes sin perder horas.</p>
+  <p class="lead">Guías visuales, precios transparentes, ideas de reels y consejos prácticos para negocios que quieren atraer clientes de forma eficiente.</p>
   <a class="bspot" href="/blog/${featured.slug}">
     <div class="bspot-media">
       <img src="${featured.image}" alt="${esc(featured.title)}" width="768" height="1024">
@@ -956,7 +956,7 @@ function renderBlogArticle(g, cfg) {
     <img class="cta-av" src="/img/avatar.jpg" alt="May" width="76" height="76" loading="lazy">
     <div>
       <h2>¿Quieres que lo apliquemos a tu negocio?</h2>
-      <p>Cuéntame a qué te dedicas en una primera llamada gratis de 30 minutos y en 48 h te paso una propuesta clara con precio cerrado.</p>
+      <p>Cuéntame a qué te dedicas en una primera llamada gratis de 30 minutos y en 48 h te envío una propuesta clara con precio cerrado.</p>
     </div>
     <a class="btn" href="${waLink('Hola May, acabo de leer tu artículo en el blog y me gustaría hablar de mi negocio.')}" target="_blank" rel="noopener">Hablar con May →</a>
   </div>
@@ -1002,7 +1002,7 @@ const LOCAL_PAGES = {
     title: 'Gestión de redes sociales para negocios en toda España · May Social Media',
     description: 'Gestión profesional de redes sociales, community manager y marketing digital para negocios y pymes en toda España. Online y con desplazamiento presencial bajo presupuesto. Desde 149 €/mes sin permanencia.',
     h1Html: 'Gestión de redes sociales para negocios en <em>toda España</em>',
-    intro: 'Llevo el marketing y las redes sociales de negocios, marcas y pymes de cualquier punto de España: estrategia, diseño, edición de reels, anuncios y trato directo conmigo. Online cada mes, y también me desplazo a grabar a tu ciudad acordando presupuesto.',
+    intro: 'Gestiono el marketing y las redes sociales de negocios, marcas y pymes de cualquier punto de España: estrategia, diseño, edición de reels, anuncios y trato directo conmigo. Online cada mes, y también me desplazo a grabar a tu ciudad acordando presupuesto.',
     localText: 'No importa en qué ciudad esté tu negocio: trabajamos con una metodología ágil 100 % online (llamada inicial, calendario mensual para tu aprobación, edición de tus vídeos e informe de métricas), y si necesitas una jornada de grabación presencial en tu local o evento, me desplazo a cualquier punto de España con presupuesto cerrado.',
     photo: '/img/tab-estrategia.jpg?v=3',
     photoAlt: 'May Social Media diseñando estrategias de redes sociales para negocios en toda España',
@@ -1057,8 +1057,8 @@ const LOCAL_PAGES = {
     title: 'Edición y grabación de reels para empresas y marcas en España · May Social Media',
     description: 'Servicio de edición de reels y vídeos cortos para Instagram y TikTok en toda España (desde 25 €/reel o pack de 4 por 85 €). También grabación presencial con desplazamiento.',
     h1Html: 'Edición y grabación de <em>reels para empresas</em> en toda España',
-    intro: 'Convierto los clips de tu móvil o grabo directamente en tu negocio para crear reels con ritmo, subtítulos, música y portada que multiplican tu alcance en Instagram y TikTok.',
-    localText: 'El vídeo vertical es el formato que más clientes nuevos atrae hoy, pero editar quita horas que no tienes. Me envías tus clips desde cualquier punto de España por Drive o WhatsApp y recibes tus reels listos para publicar — o pactamos una jornada de grabación presencial en tu empresa en cualquier ciudad.',
+    intro: 'Convierto los clips de tu móvil o grabo directamente en tu negocio para crear reels con ritmo, subtítulos, música y portada orientados a ampliar tu alcance en Instagram y TikTok.',
+    localText: 'El vídeo vertical es el formato que más clientes nuevos atrae hoy, pero la edición requiere tiempo y experiencia. Me envías tus clips desde cualquier punto de España por Drive o WhatsApp y recibes tus reels listos para publicar — o pactamos una jornada de grabación presencial en tu empresa en cualquier ciudad.',
     photo: '/img/tab-video.jpg?v=3',
     photoAlt: 'May Social Media editando y produciendo reels para empresas en España',
     waMsg: 'Hola May, me interesa el servicio de edición o grabación de reels para mi negocio.',
@@ -1068,7 +1068,7 @@ const LOCAL_PAGES = {
         pos: '50% 25%',
         priceLabel: '25 € / reel',
         title: 'Edición de reel con tu material',
-        text: 'Me pasas tus clips grabados con el móvil y los transformo en un reel con ritmo, cortes limpios, subtítulos llamativos, música y portada.',
+        text: 'A partir de tus clips grabados con el móvil, creo en un reel con ritmo, cortes limpios, subtítulos cuidados, música y portada.',
         cartId: 's2-0',
         cartName: 'Edición de reel',
         cartPrice: 25
@@ -1078,7 +1078,7 @@ const LOCAL_PAGES = {
         pos: '50% 22%',
         priceLabel: 'Pack 4 · 85 €',
         title: 'Pack mensual de 4 reels',
-        text: 'Cuatro reels editados al mes para mantener tu cuenta de Instagram y TikTok viva y constante cada semana sin pasar horas editando.',
+        text: 'Cuatro reels editados al mes para mantener tu cuenta de Instagram y TikTok activa y constante cada semana.',
         cartId: 's2-1',
         cartName: 'Pack de 4 reels',
         cartPrice: 85
@@ -1096,7 +1096,7 @@ const LOCAL_PAGES = {
     ],
     faqs: [
       ['¿Cuánto cuesta editar reels para mi empresa?', 'Un reel suelto editado con tu material cuesta 25 € (cortes, subtítulos, música y portada), y el pack de 4 reels al mes cuesta 85 €. Para vídeo largo (YouTube o web, hasta 15 min) son 60 €. Precios sin IVA.'],
-      ['¿Cómo te envío mis vídeos si estoy en otra ciudad de España?', 'Muy fácil: creamos una carpeta compartida en Google Drive (o por WhatsApp/WeTransfer) donde subes tus clips sin editar y yo te devuelvo los reels listos con guion de portada y copy sugerido.'],
+      ['¿Cómo te envío mis vídeos si estoy en otra ciudad de España?', 'Creamos una carpeta compartida en Google Drive (o por WhatsApp/WeTransfer) donde subes tus clips sin editar y yo te devuelvo los reels listos con guion de portada y copy sugerido.'],
       ['¿También puedes venir a grabar a mi empresa?', 'Sí. En Guadalajara y Madrid media jornada de grabación + 4 reels editados cuesta 180 €, y puedo desplazarme a cualquier otra ciudad de España acordando un presupuesto cerrado.'],
       ['¿Me ayudas con las ideas y qué grabar?', 'Sí, antes de grabar te doy indicaciones sencillas de qué planos hacer con tu móvil (luz, encuadre y frases clave) para que el resultado quede profesional sin perder tiempo.']
     ],
@@ -1112,8 +1112,8 @@ const LOCAL_PAGES = {
     title: 'Gestión de redes sociales y marketing en Guadalajara · May Social Media',
     description: 'Community manager y gestión de redes sociales en Guadalajara sin permanencia. Grabación de reels en tu negocio, estrategia, diseño y anuncios desde 149 €/mes.',
     h1Html: 'Gestión de redes sociales y marketing en <em>Guadalajara</em>',
-    intro: 'Ayudo a comercios, restaurantes, clínicas, gimnasios y profesionales de Guadalajara y el Corredor del Henares a tener redes vivas, vídeos reales grabados en tu local y clientes nuevos cada mes.',
-    localText: 'No hace falta contratar una gran agencia impersonal donde nadie pisa tu negocio. Con May Social Media hablas directamente conmigo: voy a tu local en Guadalajara a grabar tu día a día, preparo el calendario y me encargo de publicar, responder y medir resultados.',
+    intro: 'Ayudo a comercios, restaurantes, clínicas, gimnasios y profesionales de Guadalajara y el Corredor del Henares a tener redes activas, vídeos grabados en su local y clientes nuevos cada mes.',
+    localText: 'Con May Social Media tratas directamente conmigo: me desplazo a tu local en Guadalajara para grabar tu actividad, preparo el calendario y me encargo de publicar, responder y medir resultados.',
     photo: '/img/tab-redes.jpg?v=3',
     photoAlt: 'May Social Media gestionando redes sociales para negocios en Guadalajara',
     waMsg: 'Hola May, tengo un negocio en Guadalajara y me gustaría información sobre gestión de redes sociales.',
@@ -1150,10 +1150,10 @@ const LOCAL_PAGES = {
       }
     ],
     faqs: [
-      ['¿Te desplazas a grabar a negocios de toda Guadalajara?', 'Sí, voy en persona a Guadalajara capital, Azuqueca de Henares, Alovera, Cabanillas del Campo, Marchamalo y alrededores del Corredor del Henares.'],
-      ['¿Cuánto cuesta llevar las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), desde 299 €/mes con reels editados (Plan Crecimiento) y desde 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 180 €.'],
+      ['¿Te desplazas a grabar a negocios de toda Guadalajara?', 'Sí, me desplazo a Guadalajara capital, Azuqueca de Henares, Alovera, Cabanillas del Campo, Marchamalo y alrededores del Corredor del Henares.'],
+      ['¿Cuánto cuesta la gestión de las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), desde 299 €/mes con reels editados (Plan Crecimiento) y desde 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 180 €.'],
       ['¿Hay permanencia en los planes?', 'En los planes de redes, no: puedes cancelar o cambiar de plan avisando con 15 días de antelación.'],
-      ['¿Apruebo el contenido antes de publicarlo?', 'Siempre. Te envío el calendario y las piezas para que les des el visto bueno antes de salir en tus redes.']
+      ['¿Apruebo el contenido antes de publicarlo?', 'Siempre. Te envío el calendario y las piezas para tu aprobación antes de publicarlas.']
     ],
     cfg
   }),
@@ -1167,8 +1167,8 @@ const LOCAL_PAGES = {
     title: 'Gestión de redes sociales y grabación de reels en Madrid · May Social Media',
     description: 'Gestión de redes sociales, community manager y grabación de reels en tu local en Madrid y Corredor del Henares. Planes desde 149 €/mes sin permanencia.',
     h1Html: 'Gestión de redes sociales y reels en <em>Madrid</em>',
-    intro: 'Llevo las redes sociales y el marketing de pymes y negocios locales en Madrid y el Corredor del Henares: estrategia clara, edición profesional y grabación presencial en tu local.',
-    localText: 'En un mercado tan competitivo como Madrid, publicar por publicar no basta. Trabajo con pocos negocios a la vez para conocer bien tu marca, grabar contenido auténtico en tu espacio y convertir tus perfiles de Instagram y TikTok en un escaparate que atraiga reservas y clientes.',
+    intro: 'Gestiono las redes sociales y el marketing de pymes y negocios locales en Madrid y el Corredor del Henares: estrategia clara, edición profesional y grabación presencial en tu local.',
+    localText: 'En un mercado tan competitivo como Madrid, publicar sin una estrategia no es suficiente. Trabajo con pocos negocios a la vez para conocer bien tu marca, grabar contenido auténtico en tu espacio y convertir tus perfiles de Instagram y TikTok en un escaparate que atraiga reservas y clientes.',
     photo: '/img/tab-video.jpg?v=3',
     photoAlt: 'May Social Media grabando y editando reels para negocios en Madrid',
     waMsg: 'Hola May, tengo un negocio en Madrid y me gustaría hablar sobre gestión de redes sociales y reels.',
