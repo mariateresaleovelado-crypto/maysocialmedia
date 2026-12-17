@@ -1751,7 +1751,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   </div>
 </div>
 <h3 style="margin-top:56px;font-size:34px">Packs sin cuota mensual</h3>
-<div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx"><span class="ofp">Oferta de Navidad 🎄</span><div class="ofm"><div class="ofl"><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>En planes mensuales de redes para los 5 primeros negocios que se animen a impulsar su marca. Hasta el 31 de enero de 2027.</p><span class="ofd" aria-label="5 plazas"><i></i><i></i><i></i><i></i><i></i><em class="plz">5 plazas</em></span></div><img class="ofimg" src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"></div><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">La quiero →</a></div></div>
+<div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx"><span class="ofp">Oferta de Navidad 🎄</span><div class="ofm"><div class="ofl"><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>En todos los planes mensuales de redes, para que empieces el año con tu marca en marcha.</p></div><img class="ofimg" src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"></div><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">La quiero →</a></div></div>
 
 <p class="note"><b>Permanencia:</b> los planes de redes no tienen. Los planes VOICE, un mínimo de 3 meses y después mes a mes. Precios sin IVA. La inversión en anuncios la pagas directamente a Meta o Google. En desplazamientos fuera de Guadalajara y Madrid se presupuestan dietas y kilometraje aparte.</p>
 </div></section>
@@ -2231,24 +2231,23 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* presupuesto y conocernos */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel3')||'[]').filter(i=>all[i])}catch(e){}
 function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length;const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu selección orientativa</small><b>${n} ${n>1?'servicios':'servicio'} · ${pt.join(' + ')}</b></div></div><a class="btn" href="#carrito">Ver mi selección →</a>`:`<div class="tfa">${ic}<div><small>Tu selección</small><b>Añade lo que te interese y lo hablamos</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
-const API='/api';window.OFERTA={plazas:5,quedan:null};
+const API='/api';window.OFERTA={activa:true};
 const escHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;paintOferta();render()}).catch(()=>{});
-function paintOferta(){const q=window.OFERTA.quedan;document.querySelectorAll('.plz').forEach(el=>el.textContent=q===null?'5 plazas':q>0?`Quedan ${q} plaza${q>1?'s':''}`:'Plazas agotadas');document.querySelectorAll('.ofd').forEach(d=>{const i=[...d.querySelectorAll('i')];i.forEach((x,k)=>x.style.opacity=q===null||k<q?1:.25)})}
+fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;render()}).catch(()=>{});
 const ICT={p:'<path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/>',k:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/>',s:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
 const kind=i=>i.startsWith('p-')?'p':all[i].m===undefined||!i.startsWith('s')?'k':'s';
-function calc(){const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const q=window.OFERTA.quedan;const of=mon>0&&(q===null||q>0);return{one,mon,of,dis:of?Math.round(mon*.2):0}}
+function calc(){const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const of=mon>0&&window.OFERTA.activa!==false;return{one,mon,of,dis:of?Math.round(mon*.2):0}}
 function renderCart(){const L=document.getElementById('clist');if(!L)return;const n=picked.length;document.querySelectorAll('#carrito .cmed').forEach(e=>e.classList.toggle('off',!n));document.querySelectorAll('#carrito .csteps').forEach(e=>e.style.display=n?'':'none');const cc=document.getElementById('ccount');if(+cc.textContent!==n){const up=n>+cc.textContent;cc.textContent=n;const nc=document.querySelector('.ncart');nc.classList.remove('bump');void nc.offsetWidth;nc.classList.add('bump');if(up&&window.__cartReady){const t=document.getElementById('ctoast');t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}}window.__cartReady=true;document.querySelector('.ncart').classList.toggle('has',n>0);
  document.getElementById('cnum').textContent=n?`${n} ${n>1?'servicios':'servicio'}`:'';
  if(!n){L.innerHTML='<div class="cempty"><span class="ceic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><b>Tu selección está vacía</b><p>Añade servicios, packs o un plan. También puedes escribirme sin elegir nada.</p><a class="btn" href="#servicios">Ver servicios</a> <a class="btn gh" href="#planes">Ver planes</a> <a class="btn gh" href="#contacto">Hablemos</a></div>';document.getElementById('ctot').innerHTML='<p class="cnote">Aún no has añadido nada a tu selección. </p>';document.getElementById('cbox').hidden=true;return}
  document.getElementById('cbox').hidden=false;
  L.innerHTML=picked.map(i=>{const k=kind(i);return `<div class="citem"><span class="cic c${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICT[k]}</svg></span><div><b>${all[i].n}</b><small>${k==='p'?'Plan mensual':k==='k'?(all[i].u==='/año'?'Pack · cada año':'Pack · pago único'):all[i].m?'Servicio · cada mes':'Servicio · pago único'}</small></div><span class="cpr">${eur(all[i].p)}${all[i].m?'<small>/mes</small>':''}</span><button type="button" class="crm" data-rm="${i}" aria-label="Quitar ${all[i].n}">✕</button></div>`}).join('');
- const c=calc(),q=window.OFERTA.quedan;
+ const c=calc();
  document.getElementById('ctot').innerHTML=(c.mon?`<div class="crow2"><span>Cada mes</span><b>${eur(c.mon)}</b></div>`:'')+(c.one?`<div class="crow2"><span>Pago único</span><b>${eur(c.one)}</b></div>`:'')+
-  (c.of?`<div class="cxmas"><div><b>🎄 Oferta de Navidad</b><span>-20 % el primer mes</span></div><em>-${eur(c.dis)}</em></div><div class="cplz"><span class="ofd">${'<i></i>'.repeat(5)}</span><span class="plz"></span></div>`:(c.mon&&q===0?`<p class="cnote">La oferta de Navidad ya está completa.</p>`:''))+
+  (c.of?`<div class="cxmas"><div><b>🎄 Oferta de Navidad</b><span>-20 % el primer mes</span></div><em>-${eur(c.dis)}</em></div>`:'')+
   `<div class="ctotal"><span>Presupuesto orientativo</span><b>${eur(c.mon-c.dis+c.one)}</b></div>`+
   `<p class="cnote">${c.mon?`Después, ${eur(c.mon)} al mes. `:''}No pagas nada ahora.</p>`;
- paintOferta();
+
 }
 document.addEventListener('click',e=>{const r=e.target.closest('.crm');if(!r)return;const id=r.dataset.rm;if(window.mayTrack&&all[id])window.mayTrack('remove_from_cart',{item_id:id,item_name:all[id].n,value:all[id].p,currency:'EUR'});picked=picked.filter(i=>i!==id);render()});
 /* Hablemos: mismo formulario con o sin selección previa */
@@ -2269,7 +2268,7 @@ function hUI(){
   $('#hd').innerHTML=o.join('')})();
 function hSel(){
   const n=picked.length,c=calc();$('#hsel').hidden=!n;$('#hno').hidden=n>0;$('#hobj').hidden=n>0;
-  if(n)$('#hsel').innerHTML=`<h3>Vienes con esto elegido</h3><ul>${picked.map(i=>`<li><span>${all[i].n}</span><b>${eur(all[i].p)}${all[i].u||''}</b></li>`).join('')}${c.of?`<li class="hof"><span>Oferta de Navidad, -20 % el primer mes</span><b>-${eur(c.dis)}</b></li>`:''}</ul><div class="hto"><span>Presupuesto orientativo</span><b>${eur(c.mon-c.dis+c.one)}</b></div><p>${c.mon?`Después, ${eur(c.mon)} al mes. `:''}<a href="/carrito">Cambiar mi selección</a></p>`;
+  if(n)$('#hsel').innerHTML=`<h3>Vienes con esto elegido</h3><ul>${picked.map(i=>`<li><span>${all[i].n}</span><b>${eur(all[i].p)}${all[i].u||''}</b></li>`).join('')}${c.of?`<li class="hof"><span>Oferta de Navidad, -20 % el primer mes</span><b>-${eur(c.dis)}</b></li>`:''}</ul><div class="hto"><span>Presupuesto orientativo</span><b>${eur(c.mon-c.dis+c.one)}</b></div><p>${c.mon?`Después, ${eur(c.mon)} al mes. `:''}<a href="/servicios">Cambiar mi selección</a></p>`;
 }
 function hMsg(x){
   const c=calc(),L=[`Hola May, soy ${x.nombre}${x.negocio?' ('+x.negocio+')':''}. `+(picked.length?'He elegido esto en tu web y me gustaría que lo hablemos:':'He visto tu web y me gustaría que hablemos.')];
@@ -2293,10 +2292,10 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();
   /* la ventana se abre antes de esperar al servidor, para que el navegador no la bloquee */
   if(k==='whatsapp')window.open(wa,'_blank','noopener');
   const btn=$('#hgo');btn.disabled=true;if(h.cita)btn.textContent='Enviando…';
-  const env=fetch(API+'/pedido',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({prev:window.__ped||'',itemIds:picked,nombre:x.nombre,negocio:x.negocio,contacto:x.contacto,canal:k,dia,fecha,franja,notas:[x.objs.length?'Le gustaría: '+x.objs.join('; '):'',x.notas].filter(Boolean).join('\n')})}).then(async r=>({s:r.status,d:await r.json().catch(()=>null)})).catch(()=>null);
+  const env=fetch(API+'/pedido',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({itemIds:picked,nombre:x.nombre,negocio:x.negocio,contacto:x.contacto,canal:k,dia,fecha,franja,notas:[x.objs.length?'Le gustaría: '+x.objs.join('; '):'',x.notas].filter(Boolean).join('\n')})}).then(async r=>({s:r.status,d:await r.json().catch(()=>null)})).catch(()=>null);
   let ok=true;
   if(h.cita){const q=await env;if(q&&q.s>=400&&q.s<500){btn.disabled=false;btn.textContent=h.go;return err((q.d&&q.d.error)||'Revisa tus datos e inténtalo de nuevo.','#c')}ok=!!(q&&q.d&&q.d.ok&&q.d.avisado)}
-  env.then(q=>{if(q&&q.d&&q.d.ok&&q.d.id&&(q.d.oferta||!window.__ped))window.__ped=q.d.id;if(q&&q.d&&'quedan' in q.d){window.OFERTA.quedan=q.d.quedan;paintOferta()}});
+  
   btn.disabled=false;btn.textContent=h.go;
   const nom=escHtml(x.nombre.split(' ')[0]),con=escHtml(x.contacto),cu=escHtml(x.cuando),Wa=`<a class="btn" href="${wa}" target="_blank" rel="noopener">`,Ml=`<a class="btn" href="${escHtml(ml)}">`;
   const T={whatsapp:[`Sigue en WhatsApp, ${nom}`,`<p>Se ha abierto con tu mensaje escrito. Dale a enviar y te respondo en menos de 24 horas.</p><div class="hbt">${Wa}Abrir WhatsApp otra vez</a></div>`],
@@ -2345,8 +2344,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)ret
 /* catálogo */
 const CP=["Portada","Sobre mí","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Planes de redes","Packs y oferta","Carta: SEO y portavoz","Carta: representación y consultoría","Carta: comercial y ventas","Método VOICE","Planes Método VOICE","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=70" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=70" alt="" decoding="async"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=72" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=72" alt="" decoding="async"></button>`).join('');
 function loadCatImgs(){document.querySelectorAll('#viewer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
@@ -2368,7 +2367,7 @@ const cro=new ResizeObserver(upd);cro.observe(pages);
 const vw=$('#viewer');let lastF;
 function initFlip(){if(pf)return;const fw=$('#flipw');
  const start=()=>{try{fw.hidden=false;pages.style.display='none';
-  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=70" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
+  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=72" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
   pf=new St.PageFlip($('#flip'),{width:560,height:793,size:'stretch',minWidth:240,maxWidth:1100,minHeight:340,maxHeight:1560,showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
   pf.loadFromHTML(fpgs);pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);setTimeout(upd,300)}catch(e){pf=null;fw.hidden=true;pages.style.display=''}};
  if(window.St&&St.PageFlip)return start();
@@ -2385,7 +2384,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')c
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=70`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
+      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=72`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}

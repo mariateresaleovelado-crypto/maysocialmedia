@@ -576,7 +576,7 @@ function buildLocalPage({
     </div>
     <a class="btn gh sm-btn" href="/carrito">Ver mi selección →</a>
   </div>
-  <p class="lead">Añade tu plan o combínalo con servicios sueltos sin pagar nada ahora y pasamos a conocernos para hablar del futuro de tu negocio. Precios sin IVA y 20 % dto. el primer mes con la oferta de Navidad (5 plazas).</p>
+  <p class="lead">Añade tu plan o combínalo con servicios sueltos sin pagar nada ahora y pasamos a conocernos para hablar del futuro de tu negocio. Precios sin IVA y 20 % dto. el primer mes con la oferta de Navidad.</p>
   ${renderPlanCards()}
 </div></section>
 

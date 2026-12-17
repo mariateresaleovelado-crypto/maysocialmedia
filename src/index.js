@@ -299,7 +299,7 @@ Datos clave de May Social Media:
 - Todos los precios de los planes mensuales son "desde": se adaptan a cada cliente.
 - Nada se publica sin la aprobación del cliente.
 - La inversión en anuncios la paga el cliente directamente a Meta o Google; la gestión la hace May Social Media.
-- Oferta de Navidad: 20 % de descuento el primer mes en planes mensuales de redes para los 5 primeros negocios, hasta el 31 de enero de 2027.
+- Oferta de Navidad: 20 % de descuento el primer mes en todos los planes mensuales de redes. Está activa ahora, sin límite de plazas; no des fecha de fin.
 - Precios sin IVA. No digas que la agencia es nueva ni que está empezando.
 - Contacto: WhatsApp y teléfono 636 09 56 22, email hola@maysocialmedia.es.
 
@@ -474,20 +474,15 @@ export default {
       });
     }
 
-    const PLAZAS = 5;
+    // Oferta de Navidad: activa hasta que May diga. Para quitarla, poner false y borrar el bloque .ofx de /planes
+    const OFERTA_ACTIVA = true;
     const CANALES = new Set(['llamada', 'videollamada', 'whatsapp', 'email']);
-    const usadas = async () => {
-      if (!env.PEDIDOS) return 0;
-      const n = parseInt((await env.PEDIDOS.get('oferta-navidad')) || '0', 10);
-      return Number.isFinite(n) && n > 0 ? n : 0;
-    };
     const makeOrderId = () => 'MAY-' + Date.now().toString(36).slice(-5).toUpperCase();
     const cleanText = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
     const cleanMultiline = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
     if ((url.pathname === '/api/oferta' || url.pathname === '/oferta') && request.method === 'GET') {
-      const u = await usadas();
-      return json({ plazas: PLAZAS, quedan: Math.max(0, PLAZAS - u) }, 200, { ...h, 'Cache-Control': 'no-store' });
+      return json({ activa: OFERTA_ACTIVA }, 200, { ...h, 'Cache-Control': 'no-store' });
     }
 
     if ((url.pathname === '/api/pedido' || url.pathname === '/pedido') && request.method === 'POST') {
@@ -537,15 +532,9 @@ export default {
 
       const mensual = items.filter(it => it.monthly).reduce((sum, it) => sum + it.price, 0);
       const unico = items.filter(it => !it.monthly).reduce((sum, it) => sum + it.price, 0);
-      const u = await usadas();
-      // Si el mismo cliente cambia algo y reenvía, conserva su plaza y no gasta otra
-      const prev = /^MAY-[A-Z0-9]{3,12}$/.test(b.prev) && env.PEDIDOS ? await env.PEDIDOS.get('pedido:' + b.prev, 'json').catch(() => null) : null;
-      const yaTiene = !!(prev && prev.oferta);
-      const aplica = mensual > 0 && (u < PLAZAS || yaTiene);
+      const aplica = OFERTA_ACTIVA && mensual > 0;
       const descuento = aplica ? Math.round(mensual * 0.2) : 0;
       const totalPrimero = mensual - descuento + unico;
-      const countOffer = aplica && items.length > 0 && !yaTiene;
-      const quedan = Math.max(0, PLAZAS - u - (countOffer ? 1 : 0));
       const id = makeOrderId();
 
       let avisado = false;
@@ -575,7 +564,6 @@ export default {
         // En llamada y videollamada todo depende de que May se entere: se espera a saber si el aviso ha salido
         if (canal === 'llamada' || canal === 'videollamada') avisado = await aviso;
         else ctx.waitUntil(aviso);
-        if (countOffer) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
       }
 
       return json({
@@ -587,8 +575,7 @@ export default {
         unico,
         oferta: aplica,
         descuento,
-        totalPrimero,
-        quedan
+        totalPrimero
       }, 200, { ...h, 'Cache-Control': 'no-store' });
     }
 
