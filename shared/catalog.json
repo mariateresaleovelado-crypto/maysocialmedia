@@ -107,6 +107,13 @@
       "name": "Pack Lanzamiento",
       "price": 390,
       "text": "Para abrir un negocio o sacar un producto: plan de comunicación, 6 piezas de diseño, 3 reels, campaña de anuncios de 2 semanas (inversión aparte) y sorteo de lanzamiento."
+    },
+    {
+      "id": "k-anual",
+      "name": "Pack Estrategia Anual",
+      "price": 229,
+      "per": "/año",
+      "text": "Para quien lleva sus propias redes y quiere un guía todo el año: auditoría y estrategia explicada en una presentación al empezar, segunda auditoría y ajustes a los 6 meses, y auditoría final con comparativa a los 12. Renovación con la estrategia del año siguiente: 199 €/año."
     }
   ],
   "cats": [
@@ -114,7 +121,7 @@
       "name": "Estrategia",
       "text": "Antes de publicar, pensar.",
       "items": [
-        ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con qué funciona, qué no y qué cambiar."],
+        ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con qué funciona, qué no y qué cambiar. Recomendable repetirla cada 6-12 meses."],
         ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos. Te la explico en una presentación para que la entiendas y puedas aplicarla."],
         ["Plan de marketing completo", 290, "", "Análisis del negocio y la competencia, DAFO, objetivos, canales y plan de acciones a 6 meses."],
         ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."]

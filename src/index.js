@@ -111,7 +111,7 @@ function buildOfferCatalog({ plans, voicePlans = [], packs, cats }) {
       },
       {
         '@type': 'OfferCatalog',
-        name: 'Packs de pago único',
+        name: 'Packs sin cuota mensual',
         itemListElement: packs.map(p => ({
           '@type': 'Offer',
           priceCurrency: 'EUR',
@@ -265,12 +265,12 @@ function buildCatalogText({ plans, voicePlans = [], packs, cats }) {
     .map(p => `- ${p.name}: ${p.from ? 'desde ' : ''}${p.price} €${p.per} (${p.badge}). ${p.for} Incluye: ${p.items.join('; ')}.`)
     .join('\n');
   const packsTxt = packs
-    .map(p => `- ${p.name}: ${p.price} €. ${p.text}`)
+    .map(p => `- ${p.name}: ${p.price} €${p.per || ' (pago único)'}. ${p.text}`)
     .join('\n');
   const catsTxt = cats
     .map(c => `${c.name}:\n` + c.items.map(([n, pr, u, d, from]) => `  - ${n}: ${c.consult || from ? 'desde ' : ''}${pr} €${u ? ' ' + u : ''}. ${d}`).join('\n'))
     .join('\n');
-  return `PLANES MENSUALES DE REDES Y CONTENIDO (sin permanencia):\n${planesTxt}\n\nPLANES DE DIRECCIÓN, VENTAS Y DEPARTAMENTO · MÉTODO VOICE (plazas limitadas, bajo entrevista previa):\n${voiceTxt}\n\nPACKS DE PAGO ÚNICO:\n${packsTxt}\n\nSERVICIOS SUELTOS:\n${catsTxt}`;
+  return `PLANES MENSUALES DE REDES Y CONTENIDO (sin permanencia):\n${planesTxt}\n\nPLANES DE DIRECCIÓN, VENTAS Y DEPARTAMENTO · MÉTODO VOICE (plazas limitadas, bajo entrevista previa):\n${voiceTxt}\n\nPACKS SIN CUOTA MENSUAL:\n${packsTxt}\n\nSERVICIOS SUELTOS:\n${catsTxt}`;
 }
 
 const CATALOGO = buildCatalogText(catalog);

@@ -301,7 +301,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 #servicios .tabs{margin-top:32px}
 #planes .pgrid{margin-top:32px}
 .pkrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:28px;align-items:stretch}
-.pkrow .packs{margin-top:0}
+.pkrow .packs{margin-top:0}.packs .pack:last-child:nth-child(odd){grid-column:1/-1}
 .pkrow .offer{margin-top:0;flex-direction:column;align-items:flex-start;justify-content:center;flex-wrap:nowrap;text-align:left}
 .pkrow .offer span{flex:none}
 #proceso .tdet{margin-top:28px;display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -1667,7 +1667,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Catálogo de May Social Media" hidden>
-<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf?v=60" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
+<div class="vtop"><span class="vt"><img src="msm.png" alt="" height="26">Catálogo 2027</span><div class="vact"><a class="vb" id="dl2" href="cat/catalogo-may-social-media.pdf?v=61" download="Catalogo May Social Media.pdf">Descargar PDF</a><button type="button" class="vb" id="vshare">Compartir</button><button type="button" class="vb x" id="vclose" aria-label="Cerrar catálogo">✕</button></div></div>
 <div class="book">
 <div class="flipw" id="flipw" hidden><div id="flip"></div></div><div class="pages" id="pages" tabindex="0" aria-label="Páginas del catálogo"></div>
 <div class="nav2"><button class="ar" id="prev" aria-label="Página anterior">←</button><div class="cnt" id="cnt" aria-live="polite"></div><button class="ar" id="next" aria-label="Página siguiente">→</button></div>
@@ -1785,7 +1785,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
     <div class="ed-act"><a class="btn" href="#test">Hacer el test →</a><a class="btn gh" href="https://wa.me/34636095622?text=Hola%20May%2C%20estoy%20viendo%20los%20planes%20y%20me%20gustar%C3%ADa%20saber%20cu%C3%A1l%20encaja%20mejor%20con%20mi%20negocio." target="_blank" rel="noopener">Preguntar a May por WhatsApp</a></div>
   </div>
 </div>
-<h3 style="margin-top:56px;font-size:34px">Packs de pago único</h3>
+<h3 style="margin-top:56px;font-size:34px">Packs sin cuota mensual</h3>
 <div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx"><span class="ofp">Oferta de Navidad 🎄</span><div class="ofm"><div class="ofl"><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>En planes mensuales de redes para los 5 primeros negocios que se animen a impulsar su marca. Hasta el 31 de enero de 2027.</p><span class="ofd" aria-label="5 plazas"><i></i><i></i><i></i><i></i><i></i><em class="plz">5 plazas</em></span></div><img class="ofimg" src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"></div><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">La quiero →</a></div></div>
 
 <p class="note">Precios sin IVA. La inversión en anuncios la pagas directamente a Meta o Google. En desplazamientos fuera de Guadalajara y Madrid se presupuestan dietas y kilometraje aparte.</p>
@@ -2176,7 +2176,7 @@ const TIMG={
 };
 const all={};
 PLANS.forEach(p=>all[p.id]={n:'Plan '+p.name,p:p.price,m:1,u:'/mes'});
-PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price});
+PACKS.forEach(p=>all[p.id]={n:p.name,p:p.price,u:p.per||''});
 CATS.forEach((c,ci)=>{if(c.consult)return;c.items.forEach((it,ii)=>all[`s${ci}-${ii}`]={n:it[0],p:it[1],m:it[2]=='/mes',u:it[2]})});
 const add=id=>`<button type="button" class="add" data-id="${id}" aria-pressed="false"></button>`;
 const freqLabel=u=>u==='/mes'?'Mensual':u==='/envío'?'Por envío':u==='/página'?'Por página':'Pago único';
@@ -2218,7 +2218,7 @@ if(typeof VOICE_PLANS!=='undefined'&&VOICE_PLANS.length){
   }).join('');
   ['#vplans-planes','#vplans-voice'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=vHtml});
 }
-$('#packs').innerHTML=PACKS.map(p=>`<div class="pack"><div class="row1"><h3 style="margin:0;font-size:26px">${p.name}</h3><span class="big">${p.price}€</span></div><p>${p.text}</p>${add(p.id)}</div>`).join('');
+$('#packs').innerHTML=PACKS.map(p=>`<div class="pack"><div class="row1"><h3 style="margin:0;font-size:26px">${p.name}</h3><span class="big">${p.price}€${p.per?`<small> ${p.per}</small>`:''}</span></div><p>${p.text}</p>${add(p.id)}</div>`).join('');
 
 /* proceso */
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado. Sin sorpresas."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu visto bueno."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
@@ -2271,7 +2271,7 @@ function renderCart(){const L=document.getElementById('clist');if(!L)return;cons
  document.getElementById('cnum').textContent=n?`${n} ${n>1?'servicios':'servicio'}`:'';
  if(!n){L.innerHTML='<div class="cempty"><span class="ceic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><b>Tu selección está vacía</b><p>Añade servicios, packs o un plan y pasamos a conocernos sin compromiso ni pago por adelantado.</p><a class="btn" href="#servicios">Ver servicios</a> <a class="btn gh" href="#planes">Ver planes</a></div>';document.getElementById('ctot').innerHTML='<p class="cnote">Aún no has añadido nada a tu selección. Puedes elegir servicios o escribirnos directamente aquí abajo.</p>';document.getElementById('cform').hidden=true;syncDirectLinks();return}
  if(document.getElementById('cok').hidden)document.getElementById('cform').hidden=false;
- L.innerHTML=picked.map(i=>{const k=kind(i);return `<div class="citem"><span class="cic c${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICT[k]}</svg></span><div><b>${all[i].n}</b><small>${k==='p'?'Plan mensual':k==='k'?'Pack · pago único':all[i].m?'Servicio · cada mes':'Servicio · pago único'}</small></div><span class="cpr">${eur(all[i].p)}${all[i].m?'<small>/mes</small>':''}</span><button type="button" class="crm" data-rm="${i}" aria-label="Quitar ${all[i].n}">✕</button></div>`}).join('');
+ L.innerHTML=picked.map(i=>{const k=kind(i);return `<div class="citem"><span class="cic c${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICT[k]}</svg></span><div><b>${all[i].n}</b><small>${k==='p'?'Plan mensual':k==='k'?(all[i].u==='/año'?'Pack · cada año':'Pack · pago único'):all[i].m?'Servicio · cada mes':'Servicio · pago único'}</small></div><span class="cpr">${eur(all[i].p)}${all[i].m?'<small>/mes</small>':''}</span><button type="button" class="crm" data-rm="${i}" aria-label="Quitar ${all[i].n}">✕</button></div>`}).join('');
  const c=calc(),q=window.OFERTA.quedan;
  document.getElementById('ctot').innerHTML=(c.mon?`<div class="crow2"><span>Cada mes</span><b>${eur(c.mon)}</b></div>`:'')+(c.one?`<div class="crow2"><span>Pago único</span><b>${eur(c.one)}</b></div>`:'')+
   (c.of?`<div class="cxmas"><div><b>🎄 Oferta de Navidad</b><span>-20 % el primer mes</span></div><em>-${eur(c.dis)}</em></div><div class="cplz"><span class="ofd">${'<i></i>'.repeat(5)}</span><span class="plz"></span></div>`:(c.mon&&q===0?`<p class="cnote">La oferta de Navidad ya está completa.</p>`:''))+
@@ -2384,8 +2384,8 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 /* catálogo */
 const CP=["Portada","Sobre mí","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Planes de redes","Packs y oferta","Carta: SEO y portavoz","Carta: representación y consultoría","Carta: comercial y ventas","Método VOICE","Planes Método VOICE","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=60" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=60" alt="" decoding="async"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=61" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=61" alt="" decoding="async"></button>`).join('');
 function loadCatImgs(){document.querySelectorAll('#viewer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
@@ -2407,7 +2407,7 @@ const cro=new ResizeObserver(upd);cro.observe(pages);
 const vw=$('#viewer');let lastF;
 function initFlip(){if(pf)return;const fw=$('#flipw');
  const start=()=>{try{fw.hidden=false;pages.style.display='none';
-  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=60" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
+  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=61" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
   pf=new St.PageFlip($('#flip'),{width:560,height:793,size:'stretch',minWidth:240,maxWidth:1100,minHeight:340,maxHeight:1560,showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
   pf.loadFromHTML(fpgs);pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);setTimeout(upd,300)}catch(e){pf=null;fw.hidden=true;pages.style.display=''}};
  if(window.St&&St.PageFlip)return start();
@@ -2424,7 +2424,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')c
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=60`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
+      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=61`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}
