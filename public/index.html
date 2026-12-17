@@ -2344,8 +2344,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)ret
 /* catálogo */
 const CP=["Portada","Sobre mí","Carta: estrategia, redes y vídeo","Carta: diseño, email, anuncios y eventos","Planes de redes","Packs y oferta","Carta: SEO y portavoz","Carta: representación y consultoría","Carta: comercial y ventas","Método VOICE","Planes Método VOICE","Contacto"];
 const pages=$('#pages');
-pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=72" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
-$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=72" alt="" decoding="async"></button>`).join('');
+pages.innerHTML=CP.map((t,i)=>`<div class="pg" data-i="${i}"><img data-src="cat/p-${i+1}.jpg?v=73" alt="Catálogo, página ${i+1}: ${t}" decoding="async"></div>`).join('');
+$('#thumbs').innerHTML=CP.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${t}"><img data-src="cat/p-${i+1}.jpg?v=73" alt="" decoding="async"></button>`).join('');
 function loadCatImgs(){document.querySelectorAll('#viewer img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})}
 const pgs=$$('#pages .pg');let cur=0;
 const per=()=>pages.clientWidth>0&&pgs[0].clientWidth<pages.clientWidth*.6?2:1;
@@ -2367,7 +2367,7 @@ const cro=new ResizeObserver(upd);cro.observe(pages);
 const vw=$('#viewer');let lastF;
 function initFlip(){if(pf)return;const fw=$('#flipw');
  const start=()=>{try{fw.hidden=false;pages.style.display='none';
-  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=72" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
+  $('#flip').innerHTML=CP.map((t,i)=>`<div class="fpg"><img src="cat/p-${i+1}.jpg?v=73" alt="Catálogo, página ${i+1}: ${t}" draggable="false"></div>`).join('');const fpgs=document.querySelectorAll('#flip .fpg');
   pf=new St.PageFlip($('#flip'),{width:560,height:793,size:'stretch',minWidth:240,maxWidth:1100,minHeight:340,maxHeight:1560,showCover:true,usePortrait:true,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
   pf.loadFromHTML(fpgs);pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);setTimeout(upd,300)}catch(e){pf=null;fw.hidden=true;pages.style.display=''}};
  if(window.St&&St.PageFlip)return start();
@@ -2384,7 +2384,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key=='Escape')c
   async function makePdf(btn){const t=btn.textContent,msg={set textContent(v){btn.title=v}};btn.disabled=true;btn.textContent='Preparando…';
     try{if(!window.jspdf)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
       const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
-      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=72`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
+      for(let i=0;i<CP.length;i++){const r=await fetch(`cat/p-${i+1}.jpg?v=73`);const b=new Uint8Array(await r.arrayBuffer());if(i)doc.addPage();doc.addImage(b,'JPEG',0,0,210,297)}
       await dlx.save({filename:'Catalogo May Social Media.pdf',data:doc.output('blob')});btn.textContent='Guardado ✓';await new Promise(r=>setTimeout(r,1500))}
     catch(e){btn.textContent='No se pudo descargar';await new Promise(r=>setTimeout(r,1500))}
     btn.disabled=false;btn.textContent=t}
