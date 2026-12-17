@@ -146,7 +146,8 @@
         ["Diseño de logotipo", 25, "", "A tu gusto, con todos los cambios que necesites hasta que lo veas tuyo."],
         ["Identidad visual básica", 100, "", "Logo, paleta de colores, tipografías y guía de uso."],
         ["10 plantillas editables en Canva", 90, "", "Para que puedas publicar tú también con coherencia."],
-        ["Flyer, cartel o tarjeta", 30, "", "Impresión o digital, listo para usar."]
+        ["Flyer, cartel o tarjeta", 30, "", "Diseño digital, preparado también para imprenta. La impresión va aparte."],
+        ["Catálogo para tu empresa", 120, "", "Diseño digital de hasta 12 páginas con tus productos o servicios. La impresión va aparte.", "desde"]
       ]
     },
     {
@@ -164,7 +165,8 @@
       "items": [
         ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook: configuración, creatividades y seguimiento. La inversión en anuncios va aparte."],
         ["Ficha de Google optimizada", 50, "", "Perfil de empresa en Google completo, con fotos y categorías, para salir en el mapa."],
-        ["Textos para tu web", 25, "/página", "Textos claros y pensados para vender y posicionar en buscadores."],
+        ["Creación de tu web", 690, "", "Hasta 5 páginas, con estrategia, diseño y textos pensados para captar y vender. Dominio y alojamiento aparte.", "desde"],
+        ["Mejora o rediseño de tu web", 290, "", "Más rápida, más fácil de usar y con textos que convierten visitas en contactos.", "desde"],
         ["Campaña de anuncios en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en búsqueda de Google (inversión publicitaria aparte)."]
       ]
     },
@@ -173,8 +175,8 @@
       "text": "Momentos que hacen ruido.",
       "items": [
         ["Sorteo o concurso en redes", 60, "", "Bases, diseño, publicación y elección del ganador."],
-        ["Comunicación de evento o inauguración", 150, "", "Plan antes, durante y después del evento."],
-        ["Cobertura de evento en directo", 90, "", "Stories y contenido en el momento, hasta 3 horas."],
+        ["Evento: estrategia y material", 90, "", "Plan de qué contenido sacar para tu marketing y diseño del material: cartelería, folletos y stand. Impresión y montaje aparte."],
+        ["Evento completo, con asistencia", 150, "", "Estrategia y material, y además voy al evento: historias y directos en tus redes y contenido grabado allí. Hasta 3 horas, ampliables."],
         ["Colaboración con influencers locales", 80, "", "Busco perfiles afines, contacto con ellos y coordino la acción."]
       ]
     },

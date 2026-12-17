@@ -401,8 +401,8 @@ ${showProgress ? '<div class="rprog" id="rprog" aria-hidden="true"></div>' : ''}
   if(b&&l)b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 
   var nc=document.getElementById('ncart'),cc=document.getElementById('ccount'),toast=document.getElementById('ctoast'),tmsg=document.getElementById('ctoast-msg'),tt;
-  function getCart(){try{var a=JSON.parse(localStorage.getItem('may-sel2')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-  function setCart(a){try{localStorage.setItem('may-sel2',JSON.stringify(a))}catch(e){}}
+  function getCart(){try{var a=JSON.parse(localStorage.getItem('may-sel3')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function setCart(a){try{localStorage.setItem('may-sel3',JSON.stringify(a))}catch(e){}}
   function syncCartUI(animate){
     var sel=getCart();
     if(cc)cc.textContent=sel.length;
@@ -546,7 +546,7 @@ function buildLocalPage({
       <div class="kick">Qué hago por negocios en ${esc(city)}</div>
       <h2>Marketing pensado para <em>atraer clientes reales</em></h2>
     </div>
-    <a class="btn gh sm-btn" href="/servicios">Ver los 47 servicios →</a>
+    <a class="btn gh sm-btn" href="/servicios">Ver los 49 servicios →</a>
   </div>
   <p class="lead">${esc(localText)}</p>
   <div class="grid3">
