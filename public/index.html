@@ -1708,6 +1708,18 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   .roi-sec{padding:22px 16px;box-shadow:6px 6px 0 var(--pink)}
   .cbox{box-shadow:5px 5px 0 var(--acc)}
 }
+
+/* Oferta de Navidad v2: foto a sangre a la derecha, sin huecos */
+.pkrow .ofx.ofx2{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;padding:0!important;gap:0!important;min-height:340px;align-items:stretch!important}
+.ofx2 .ofimg{grid-area:1/2;width:100%!important;height:100%!important;min-height:100%;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 12%;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%);position:relative;z-index:1}
+.ofx2 .ofc{grid-area:1/1;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:clamp(22px,2.6vw,32px)}
+.ofx2 .ofl{flex:1;justify-content:center;gap:8px}
+.ofx2 .ofbig{font:700 clamp(76px,6.4vw,112px)/.85 Fraunces,serif!important;text-shadow:0 6px 24px rgba(53,16,44,.25)}
+.ofx2 .ofs{font-size:clamp(19px,1.5vw,23px)!important}
+.ofx2 p{font-size:clamp(15.5px,1.1vw,17px)!important;max-width:30ch}
+.ofx2 .ofb{width:auto!important;align-self:stretch}
+.ofx2::before,.ofx2::after{z-index:0}
+@media(max-width:560px){.pkrow .ofx.ofx2{grid-template-columns:minmax(0,1fr) 38%!important;min-height:300px}.ofx2 .ofc{padding:20px}.ofx2 .ofbig{font-size:64px!important}.ofx2 .ofimg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}.ofx2 .ofb{margin-right:-30%}}
 </style>
 </head>
 <body>
@@ -1849,7 +1861,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   </div>
 </div>
 <h3 style="margin-top:56px;font-size:34px">Packs sin cuota mensual</h3>
-<div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx"><span class="ofp">Oferta de Navidad 🎄</span><div class="ofm"><div class="ofl"><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>En todos los planes mensuales de redes, para empezar el año impulsando tu marca.</p></div><img class="ofimg" src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"></div><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">Solicitar la oferta →</a></div></div>
+<div class="pkrow"><div class="packs" id="packs"></div><div class="offer ofx ofx2"><img class="ofimg" src="img/carpeta.jpg" alt="May con una carpeta de propuestas" width="1200" height="1600" loading="lazy"><div class="ofc"><span class="ofp">Oferta de Navidad 🎄</span><div class="ofl"><span class="ofbig">-20<small>%</small></span><span class="ofs">el primer mes</span><p>En todos los planes mensuales de redes, para empezar el año impulsando tu marca.</p></div><a class="ofb" href="https://wa.me/34636095622?text=Hola%20May%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad%20del%2020%20%25%20el%20primer%20mes%20para%20impulsar%20mi%20negocio.%20%C2%BFQu%C3%A9%20necesitas%20para%20empezar%3F" target="_blank" rel="noopener">Solicitar la oferta →</a></div></div></div>
 
 <p class="note"><b>Permanencia:</b> los planes de redes no tienen. Los planes VOICE, un mínimo de 3 meses y después mes a mes. Precios sin IVA. La inversión en anuncios la pagas directamente a Meta o Google. En desplazamientos fuera de Guadalajara y Madrid se presupuestan dietas y kilometraje aparte.</p>
 </div></section>
