@@ -1250,43 +1250,40 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){.mp-pan[open]{animation:none}.ms-p{transition:none}}
 /* Método VOICE: letras que cuentan la historia de una clienta, tareas que se delegan y comparativa que gira */
 #vz{scroll-margin-top:84px}
-.vq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,72px);align-items:center;margin-top:30px;padding:clamp(26px,4vw,64px);border:1.5px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--acc);overflow:hidden;color:#fff;
- background:radial-gradient(60% 70% at 22% 40%,rgba(255,79,147,.32),transparent 70%),radial-gradient(50% 60% at 95% 100%,rgba(194,24,91,.35),transparent 70%),#2a0b22}
-.vq::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(70% 80% at 30% 45%,#000,transparent);mask-image:radial-gradient(70% 80% at 30% 45%,#000,transparent);pointer-events:none}
-.vq-dial{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto;container-type:inline-size}
-.vq-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.vq-bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:3}.vq-in{fill:rgba(255,255,255,.04);stroke:rgba(247,168,196,.22);stroke-width:1;stroke-dasharray:2 6}
-.vq-arc{fill:none;stroke:url(#vqg);stroke-width:7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:80;filter:drop-shadow(0 0 7px #ff4f93);transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1)}
-.vq-core{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
-.vq-av{flex:none;display:grid;place-items:center;width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);border-radius:50%;background:linear-gradient(135deg,#f7a8c4,#c2185b);font:italic 600 clamp(20px,2vw,28px) Fraunces,serif;margin-bottom:6px;box-shadow:0 0 0 5px rgba(255,255,255,.08)}
-.vq-core b{font:600 17px Figtree,sans-serif}.vq-core small{color:#f7a8c4;font-weight:600;font-size:13.5px!important}
-.vq-core strong{margin-top:8px;font:600 clamp(30px,3.4vw,48px)/1 Fraunces,Georgia,serif;background:linear-gradient(90deg,#fff,#f7a8c4);-webkit-background-clip:text;background-clip:text;color:transparent;animation:vqin .6s cubic-bezier(.2,1,.3,1)}.vq-mt{color:#cfaec1;font-size:13px}
-@keyframes vqin{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
-.vz-l{position:absolute;inset:0}
-.vz-l button{position:absolute;left:50%;top:50%;width:clamp(54px,5.2vw,74px);height:clamp(54px,5.2vw,74px);margin:calc(clamp(54px,5.2vw,74px)/-2) 0 0 calc(clamp(54px,5.2vw,74px)/-2);transform:rotate(var(--a)) translate(42.5cqw) rotate(calc(var(--a)*-1));padding:0;border:1.5px solid rgba(247,168,196,.4);border-radius:18px;background:#3a1131;color:#f7a8c4;cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s,color .35s}
+.vq{position:relative;margin-top:30px;padding:clamp(24px,3.6vw,56px);border:1.5px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--acc);overflow:hidden;color:#fff;background:radial-gradient(70% 90% at 50% 0%,rgba(255,79,147,.16),transparent 70%),#2a0b22}
+.vw{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.4vw,22px);height:clamp(130px,17vw,220px);cursor:pointer}
+.vw-g{display:flex;justify-content:space-between;align-items:stretch;position:relative}
+.vw-g::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(247,168,196,.22) 0 6px,transparent 6px 11px)}
+.vw-c{position:relative;flex:0 0 clamp(5px,1vw,14px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(3px,.5vw,7px)}
+.vw-c i{display:block;width:100%;height:var(--h);border-radius:99px;background:#4a1a3e;transition:background .5s,transform .5s;transform-origin:center}
+.vw-c i.pt{height:auto;aspect-ratio:1;flex:none}
+.vw-g.hecho .vw-c i{background:#7a3866}
+.vw-g.on .vw-c i{background:var(--c,#f7a8c4);box-shadow:0 0 14px color-mix(in srgb,var(--c,#f7a8c4) 55%,transparent)}
+.vw-g.on .vw-c i:not(.pt){animation:vwb 1.3s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.vw-g.on .vw-c i.pt{background:#f7a8c4}
+@keyframes vwb{from{transform:scaleY(.55)}to{transform:scaleY(1.06)}}
+@media(hover:hover){.vw-g:not(.on):hover .vw-c i{background:#8e4478}}
+.vz-l{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.4vw,22px);margin-top:18px}
+.vz-l button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px;border:0;border-radius:12px;background:none;color:#cfaec1;cursor:pointer;transition:background .3s,color .3s}
 .vz-l em{font:italic 600 clamp(26px,2.6vw,38px)/1 Fraunces,Georgia,serif}
-.vz-l small{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);white-space:nowrap;color:#cfaec1;font:600 12.5px/1 Figtree,sans-serif!important;letter-spacing:.03em;transition:color .3s}
-.vz-l button.hecho{background:#5c2149;color:#fff;border-color:#f7a8c4}
-.vz-l button[aria-selected=true]{background:linear-gradient(135deg,#ff4f93,#c2185b);color:#fff;border-color:#ffb3cf;box-shadow:0 0 0 7px rgba(255,79,147,.2),0 0 34px rgba(255,79,147,.7)}.vz-l button[aria-selected=true] small{color:#fff}
-@media(hover:hover){.vz-l button:not([aria-selected=true]):hover{border-color:#fff;color:#fff}}
-.vz-l button:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.vq-side{position:relative;min-width:0}
-.vq-k{display:inline-block;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(247,168,196,.35);color:#f7a8c4;font:700 12.5px/1.2 Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.vq-side h3{color:#fff!important;font-size:clamp(38px,4vw,64px)!important;line-height:1!important;margin:14px 0 12px!important;animation:vqin .55s cubic-bezier(.2,1,.3,1)}
-.vq-side p{margin:0;color:#e6c6d6;font-size:18px;line-height:1.5;max-width:44ch}
-.vq-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.vq-ch span{padding:7px 13px;border-radius:99px;background:#fff;color:#35102c;font:600 14px/1.2 Figtree,sans-serif}
-.vq-log{list-style:none;margin:22px 0 0;padding:0 0 0 18px;display:grid;gap:9px;border-left:1.5px dashed rgba(247,168,196,.35)}
-.vq-log li{position:relative;display:flex;align-items:center;gap:10px;font-size:15px;color:#fff}.vq-log li::before{content:"";position:absolute;left:-23.5px;width:9px;height:9px;border-radius:50%;background:#ff4f93;box-shadow:0 0 10px #ff4f93}
-.vq-log li.viejo{color:#a98a9e}.vq-log li.viejo::before{background:#6d3d61;box-shadow:none}
-.vq-log li b{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:7px;background:rgba(255,255,255,.12);font:italic 600 14px Fraunces,serif;color:#f7a8c4}
-.vq-log li.nv{animation:crmin .5s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--d)*.18s + .15s)}
-@keyframes crmin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.vq .vz-go{display:flex;gap:10px;margin-top:24px}.vq .vz-go button{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}.vq .vz-go .n{background:#fff;color:#35102c;border-color:#fff}.vq .vz-go button:disabled{opacity:.3;cursor:default}
+.vz-l small{font:600 14px/1.1 Figtree,sans-serif!important}
+.vz-l button.hecho{color:#f7a8c4}
+.vz-l button[aria-selected=true]{background:#fbd9e5;color:#35102c}
+@media(hover:hover){.vz-l button:not([aria-selected=true]):hover{color:#fff;background:rgba(255,255,255,.07)}}
+.vz-l button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vq-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(24px,3vw,40px);padding-top:clamp(22px,3vw,36px);border-top:1px solid rgba(247,168,196,.2)}
+.vq-k{display:inline-flex;align-items:center;gap:9px;color:#f7a8c4;font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.vq-k b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#ff4f93,#c2185b);color:#fff;font:italic 600 17px Fraunces,serif;letter-spacing:0;text-transform:none}
+.vq-side h3{color:#fff!important;font-size:clamp(36px,4vw,60px)!important;line-height:1!important;margin:14px 0 12px!important;animation:vqin .55s cubic-bezier(.2,1,.3,1)}
+.vq-side p{margin:0;color:#e6c6d6;font-size:18px;line-height:1.5;max-width:46ch}
+@keyframes vqin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vq-ch{display:flex;flex-wrap:wrap;gap:8px}.vq-ch span{padding:7px 13px;border-radius:99px;background:#fff;color:#35102c;font:600 14px/1.2 Figtree,sans-serif}
+.vq .vz-go{display:flex;gap:10px;margin-top:22px}.vq .vz-go button{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}.vq .vz-go button[data-d="-1"]{flex:none;width:56px;padding:0}.vq .vz-go .n{flex:none;width:auto;white-space:nowrap;padding:0 22px;background:#fff;color:#35102c;border-color:#fff}.vq .vz-go button:disabled{opacity:.3;cursor:default}
 .vq-time{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}.vq-time i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7a8c4,#ff4f93)}.vq.play .vq-time i{animation:vqt 5.2s linear infinite}.vq.manual .vq-time{display:none}
 @keyframes vqt{to{width:100%}}
-@media(max-width:1000px){.vq{grid-template-columns:minmax(0,1fr)}.vq-dial{width:min(100%,400px)}}
-@media(max-width:520px){.vq{padding:22px 16px 26px;border-radius:18px;box-shadow:6px 6px 0 var(--acc)}.vz-l button{border-radius:14px}.vq .vz-go button[data-d]{flex:none;width:56px;padding:0}.vq .vz-go .n{flex:1 1 auto;padding:0 16px}.vq-dial{width:calc(100% - 30px)}.vq-core{inset:29%}.vq-core strong{font-size:26px}.vq-core small{font-size:12px!important}.vq-core b{font-size:15px}.vz-l small{font-size:11px!important}.vq-side h3{font-size:36px!important}.vq-side p{font-size:16.5px}.vq .vz-go .n{flex:1}}
-@media(prefers-reduced-motion:reduce){.vq-arc{transition:none}}
+@media(max-width:900px){.vz-l button{flex-direction:column;gap:4px}.vz-l small{font-size:11.5px!important}.vq-side{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:520px){.vq{padding:20px 14px 24px;border-radius:18px;box-shadow:6px 6px 0 var(--acc)}.vw{gap:6px;height:120px}.vw-c{flex-basis:4px}.vw-g .vw-c:nth-child(even){display:none}.vz-l{gap:4px}.vz-l button{padding:6px 2px}.vz-l em{font-size:24px}.vz-l small{font-size:10.5px!important}.vq-side h3{font-size:34px!important}.vq-side p{font-size:16.5px}.vq .vz-go .n{flex:1}}
+@media(prefers-reduced-motion:reduce){.vw-g.on .vw-c i{animation:none!important}}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px;border-radius:6px;overflow:hidden;box-shadow:0 12px 34px rgba(53,16,44,.12)}
 .dl-z{padding:clamp(20px,2.4vw,38px);min-height:430px;position:relative;display:flex;flex-direction:column}.dl-z.tu{background:var(--card)}.dl-z.eq{background:#35102c;color:#fff}.dl-z h3{font-size:clamp(26px,2.2vw,34px)!important;margin:0 0 18px!important}.dl-z.eq h3{color:#f7a8c4!important}
 .dl-n{display:flex;flex-wrap:wrap;gap:14px 16px;align-content:flex-start}
@@ -1827,9 +1824,9 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   </div>
 
   <div class="mv-block" id="vz">
-    <h2>Cinco letras, <em>un cliente más</em></h2>
-    <p class="lead">Sigue a Laura, una posible clienta, mientras el método la acompaña de desconocida a clienta que te recomienda. Pulsa cualquier letra.</p>
-    <div class="vq" id="vq"><div class="vq-dial"><svg class="vq-ring" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="vqg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a8c4"/><stop offset=".55" stop-color="#ff4f93"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs><circle cx="200" cy="200" r="170" class="vq-bg"/><circle cx="200" cy="200" r="170" class="vq-arc" id="vqa" pathLength="100"/><circle cx="200" cy="200" r="128" class="vq-in"/></svg><div class="vq-core" id="vqc" aria-live="polite"></div><div class="vz-l" id="vzl" role="tablist" aria-label="Las cinco letras del Método VOICE"></div></div><div class="vq-side" id="vzs" role="tabpanel"></div><div class="vq-time" aria-hidden="true"><i id="vqt"></i></div></div>
+    <h2>Cinco letras, <em>un área completa</em></h2>
+    <p class="lead">VOICE son las cinco fases del área comercial que llevamos por ti: desde que te encuentran hasta que hablan de ti. Pulsa una letra o deja que la onda avance sola.</p>
+    <div class="vq" id="vq"><div class="vw" id="vw" aria-hidden="true"></div><div class="vz-l" id="vzl" role="tablist" aria-label="Las cinco letras del Método VOICE"></div><div class="vq-side" id="vzs" role="tabpanel" aria-live="polite"></div><div class="vq-time" aria-hidden="true"><i id="vqt"></i></div></div>
   </div>
 
   <div class="mv-block">
@@ -2183,29 +2180,32 @@ $('#packs').innerHTML=PACKS.map(p=>`<div class="pack"><div class="row1"><h3 styl
 const K='#35102c',C='#c2185b',P='#f7a8c4',S='#fbd9e5',W='#fff',FG='font-family="Figtree,sans-serif"',AN='font-family="Anton,Impact,sans-serif"',RE='font-family="Reenie,cursive"',SH='font-family="Shrik,Georgia,serif"',FR='font-family="Fraunces,Georgia,serif"',B='font-weight="700"',MD='text-anchor="middle"';
 const t=(x,y,z,f,c,tx,o='')=>`<text x="${x}" y="${y}" font-size="${z}" ${f} fill="${c}" ${o}>${tx}</text>`,g=(i,h)=>`<g class="pop" style="--i:${i}">${h}</g>`,fit=w=>`textLength="${w}" lengthAdjust="spacingAndGlyphs"`;
 const PASOS=[
-{w:'Visibility',es:'Visibilidad',h:'Te encuentra',p:'Laura busca cerca de casa y tu negocio aparece el primero.',l:['Redes sociales','SEO y Google Maps','Newsletter','Anuncios en Meta y Google'],ev:['Te encontró en Google Maps','Buscó «peluquería cerca de mí»'],m:['Visitas a la ficha','+38 %']},
-{w:'Outreach',es:'Captación',h:'Habla contigo',p:'Escribe y recibe respuesta el mismo día, con una cita ya reservada.',l:['Atención de WhatsApp y web','Atención telefónica','Captación de empresas','Agenda de citas'],ev:['Escribió por WhatsApp','Cita: jueves, 17:00'],m:['Tiempo de respuesta','12 min']},
-{w:'Image',es:'Imagen',h:'Confía en ti',p:'Conoce a las personas que hay detrás de la marca antes de decidirse.',l:['Portavoz en vídeo','Diseño gráfico','Fotografía y piezas de marca'],ev:['Vio tu vídeo de presentación','Guardó tu publicación'],m:['Vídeo visto','100 %']},
-{w:'Conversion',es:'Cierre',h:'Se decide',p:'Preparamos la propuesta y hacemos seguimiento hasta tener respuesta.',l:['Visitas comerciales','Guiones de venta','Seguimiento de presupuestos'],ev:['Recibió el presupuesto','Presupuesto aceptado'],m:['Estado','Clienta']},
-{w:'Events',es:'Eventos',h:'Habla de ti',p:'Te recomienda, y representamos a tu marca donde están tus próximos clientes.',l:['Ferias y congresos','Ponencias y charlas','Alianzas con otros negocios'],ev:['Te conoció en la feria del sector','Te recomendó a 2 personas'],m:['Nuevos contactos','+2']}];
+{w:'Visibility',es:'Visibilidad',h:'Que te encuentren',p:'Ponemos tu negocio donde busca tu cliente: redes, Google y anuncios, con una imagen coherente.',l:['Redes sociales','SEO y Google Maps','Newsletter','Anuncios en Meta y Google'],ev:['Te encontró en Google Maps','Buscó «peluquería cerca de mí»'],m:['Visitas a la ficha','+38 %']},
+{w:'Outreach',es:'Captación',h:'Que te escriban',p:'Atendemos cada mensaje y llamada en el día y buscamos clientes nuevos de forma activa.',l:['Atención de WhatsApp y web','Atención telefónica','Captación de empresas','Agenda de citas'],ev:['Escribió por WhatsApp','Cita: jueves, 17:00'],m:['Tiempo de respuesta','12 min']},
+{w:'Image',es:'Imagen',h:'Que confíen en ti',p:'Damos cara y voz a tu marca con vídeo, diseño y fotografía.',l:['Portavoz en vídeo','Diseño gráfico','Fotografía y piezas de marca'],ev:['Vio tu vídeo de presentación','Guardó tu publicación'],m:['Vídeo visto','100 %']},
+{w:'Conversion',es:'Cierre',h:'Que te elijan',p:'Preparamos cada propuesta y hacemos seguimiento del presupuesto hasta tener respuesta.',l:['Visitas comerciales','Guiones de venta','Seguimiento de presupuestos'],ev:['Recibió el presupuesto','Presupuesto aceptado'],m:['Estado','Clienta']},
+{w:'Events',es:'Eventos',h:'Que hablen de ti',p:'Representamos a tu marca en ferias y eventos y convertimos clientes en recomendaciones.',l:['Ferias y congresos','Ponencias y charlas','Alianzas con otros negocios'],ev:['Te conoció en la feria del sector','Te recomendó a 2 personas'],m:['Nuevos contactos','+2']}];
 let at=0,auto=null;
-const EST=['Ha descubierto tu negocio','Te ha escrito','Confía en tu marca','Es clienta','Te recomienda'];
-L.innerHTML=PASOS.map((q,i)=>`<button type="button" role="tab" id="vz${i}" data-i="${i}" aria-controls="vzs" aria-label="${'VOICE'[i]}, ${q.es}" style="--a:${-90+i*72}deg"><em>${'VOICE'[i]}</em><small>${q.es}</small></button>`).join('');
-function ver(i,u){const back=i<at;at=i;const q=PASOS[i];$$('#vzl button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.classList.toggle('hecho',k<i);b.tabIndex=k===i?0:-1});$('#vzs').setAttribute('aria-labelledby','vz'+i);
- $('#vqa').style.strokeDashoffset=100-(i+1)*20;
- $('#vqc').innerHTML=`<span class="vq-av">L</span><b>Laura</b><small>${EST[i]}</small><strong>${q.m[1]}</strong><span class="vq-mt">${q.m[0]}</span>`;
- $('#vzs').innerHTML=`<span class="vq-k">${'VOICE'[i]} · ${q.w}</span><h3>${q.h}</h3><p>${q.p}</p><div class="vq-ch">${q.l.map(x=>`<span>${x}</span>`).join('')}</div><ol class="vq-log">${PASOS.slice(0,i+1).flatMap((x,k)=>x.ev.map((e,n)=>`<li class="${k===i&&!back?'nv':''}${k<i?' viejo':''}" style="--d:${n}"><b>${'VOICE'[k]}</b>${e}</li>`)).reverse().slice(0,4).join('')}</ol><div class="vz-go"><button type="button" data-d="-1"${i?'':' disabled'} aria-label="Letra anterior">←</button><button type="button" class="n" data-d="1">${i<4?'Siguiente letra →':'Volver a empezar ↺'}</button></div>`;
+/* onda de sonido: 5 tramos de píldoras rosas, uno por letra */
+const VW=$('#vw'),COL=['#f7a8c4','#ff4f93','#c2185b','#fbd9e5','#e86aa0'];let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+VW.innerHTML=PASOS.map((q,g)=>`<div class="vw-g" data-i="${g}">`+Array.from({length:9},(_,c)=>{const t=rnd(),dl=(rnd()*1.4).toFixed(2);let h;
+ if(t<.16)h=`<i class="pt"></i>`;else if(t<.5)h=`<i style="--h:${30+rnd()*55|0}%;--c:${COL[rnd()*5|0]}"></i>`;else if(t<.8){const u=18+rnd()*26|0;h=`<i style="--h:${u}%;--c:${COL[rnd()*5|0]}"></i><i class="pt"></i><i style="--h:${18+rnd()*26|0}%;--c:${COL[rnd()*5|0]}"></i>`}else h=`<i style="--h:${22+rnd()*22|0}%;--c:${COL[rnd()*5|0]}"></i><i style="--h:${22+rnd()*22|0}%;--c:${COL[rnd()*5|0]}"></i>`;
+ return `<span class="vw-c" style="--dl:${dl}s">${h}</span>`}).join('')+`</div>`).join('');
+L.innerHTML=PASOS.map((q,i)=>`<button type="button" role="tab" id="vz${i}" data-i="${i}" aria-controls="vzs"><em>${'VOICE'[i]}</em><small>${q.es}</small></button>`).join('');
+function ver(i,u){at=i;const q=PASOS[i];
+ $$('#vzl button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.classList.toggle('hecho',k<i);b.tabIndex=k===i?0:-1});
+ $$('#vw .vw-g').forEach((g,k)=>{g.classList.toggle('on',k===i);g.classList.toggle('hecho',k<i)});
+ $('#vzs').setAttribute('aria-labelledby','vz'+i);
+ $('#vzs').innerHTML=`<div class="vq-tx"><span class="vq-k"><b>${'VOICE'[i]}</b> ${q.w} · ${q.es}</span><h3>${q.h}</h3><p>${q.p}</p></div><div class="vq-ac"><div class="vq-ch">${q.l.map(x=>`<span>${x}</span>`).join('')}</div><div class="vz-go"><button type="button" data-d="-1"${i?'':' disabled'} aria-label="Letra anterior">←</button><button type="button" class="n" data-d="1">${i<4?'Siguiente letra →':'Volver a empezar ↺'}</button></div></div>`;
  if(u){para();if(window.mayTrack)window.mayTrack('voice_letra',{letra:'VOICE'[i]})}}
-/* avance automático mientras se ve, hasta que alguien toca */
 const VQ=$('#vq'),calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function para(){if(auto){clearInterval(auto);auto=null}VQ.classList.add('manual')}
+function para(){if(auto){clearInterval(auto);auto=null}VQ.classList.remove('play');VQ.classList.add('manual')}
 function arranca(){if(calma||auto||VQ.classList.contains('manual'))return;VQ.classList.add('play');auto=setInterval(()=>{ver((at+1)%5);const t=$('#vqt');t.style.animation='none';void t.offsetWidth;t.style.animation=''},5200)}
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)arranca();else if(auto){clearInterval(auto);auto=null;VQ.classList.remove('play')}}),{threshold:.45}).observe(VQ);
 L.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.i,true)});
+VW.addEventListener('click',e=>{const g=e.target.closest('.vw-g');if(g)ver(+g.dataset.i,true)});
 L.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();ver((at+d+5)%5,true);$('#vz'+at).focus()}});
 $('#vzs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;ver((at+ +b.dataset.d+5)%5,true);$('#vzs .n').focus({preventScroll:true})});
-VQ.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover)').matches&&auto){clearInterval(auto);auto=null;VQ.classList.remove('play')}});
-VQ.addEventListener('pointerleave',()=>{if(matchMedia('(hover:hover)').matches)arranca()});
 ver(0);
 /* tareas */
 const N=[['Publicar en redes','Redes sociales'],['Responder mensajes','Atención al cliente'],['Grabar y editar vídeos','Vídeo'],['Diseñar carteles','Diseño gráfico'],['Aparecer en Google','SEO y web'],['Buscar clientes nuevos','Comercial'],['Seguir los presupuestos','Comercial'],['Asistir a ferias','Representación']],A=$('#dla'),Bz=$('#dlb'),calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -2213,10 +2213,10 @@ A.innerHTML=N.map((n,i)=>`<button type="button" class="nt" data-n="${i}" style="
 /* recomendación según lo que se delega */
 const PV=n=>{const v=(typeof VOICE_PLANS!=='undefined'?VOICE_PLANS:[]).find(x=>x.id===n),p=(typeof PLANS!=='undefined'?PLANS:[]).find(x=>x.id===n),o=v||p;return o?{n:o.name,pr:String(o.price).replace(/\B(?=(\d{3})+$)/g,'.')}:{n:'',pr:''}};
 function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(!sel.length){box.hidden=true;return}
- const has=a=>a.some(k=>sel.includes(k)),soloRedes=sel.every(k=>[0,2,3].includes(k));let id,txt,url;
- if(has([1,5,6,7])){id='v-dedicado';txt='Incluye la atención a clientes, la captación y la representación en persona, además de todo el marketing.'}
+ const has=a=>a.some(k=>sel.includes(k)),soloRedes=sel.every(k=>[0,1,2,3].includes(k));let id,txt,url;
+ if(has([5,6,7])){id='v-dedicado';txt='Incluye la atención a clientes, la captación y la representación en persona, además de todo el marketing.'}
  else if(has([4])){id='v-voice';txt='Todo el marketing de tu empresa, más posicionamiento en Google e imagen con portavoz.'}
- else if(soloRedes&&sel.length<=2){id='p-crece';txt='Para delegar solo el contenido, un plan de redes es suficiente. Si más adelante quieres delegar más, pasas a un plan VOICE.'}
+ else if(soloRedes&&sel.length<=3){id='p-crece';txt='Publicaciones, reels y respuesta a comentarios y mensajes en redes: con un plan de redes es suficiente. Si más adelante quieres delegar más, pasas a un plan VOICE.'}
  else{id='v-direccion';txt='Toda la estrategia y la ejecución de tu marketing: redes, diseño, vídeo, web y campañas.'}
  const q=PV(id),voice=id.startsWith('v-'),tareas=sel.sort((a,b)=>a-b).map(k=>N[k][0].toLowerCase()),msg=encodeURIComponent(`Hola May, me gustaría delegar estas tareas: ${tareas.join(', ')}. He visto que encaja el plan ${q.n}. ¿Podemos hablarlo?`);
  box.innerHTML=`<div><span class="dl-rb">${sel.length===1?'Con esta tarea':'Con estas '+sel.length+' tareas'}, te encaja</span><h3>${q.n}</h3><p>${txt}</p></div><div class="dl-rp"><small>desde</small><b>${q.pr} €</b><small>/mes${voice?' · mínimo 3 meses':''}</small></div><div class="dl-ra"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Hablarlo con May →</a><a class="btn gh" href="${voice?'/planes#planes-voice':'/planes'}">Ver el plan</a></div>`;box.hidden=false}
