@@ -1335,7 +1335,7 @@ img{max-width:100%}
 .cp-x:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .cp-w:not(.cub) .cp-x{transform:rotateY(-110deg);opacity:0;pointer-events:none}
 .cp-w.cub .cp-c{visibility:hidden}
-.cp-w:not(.cub) .cp-c{animation:cpin .6s .25s both}@keyframes cpin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.cp-w:not(.cub) .cp-c{animation:cpin .6s .25s backwards}@keyframes cpin{from{opacity:0}to{opacity:1}}
 .cp-go{display:flex;justify-content:center;margin-top:26px}.cp-go[hidden]{display:none}
 .cp-sw[hidden]{display:none!important}
 .cp-sw.sale{animation:vqin .6s cubic-bezier(.2,1,.3,1) both}
@@ -1903,7 +1903,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   <div class="mv-block">
     <div class="kick">La verdad</div>
     <h2>Te revelamos <em>por qué necesitas VOICE</em></h2>
-    <p class="lead" id="cpl">Cuatro cartas boca abajo. Dales la vuelta para ver qué pasa cuando montas el área de marketing y ventas por tu cuenta.</p>
+    <p class="lead" id="cpl">Cuatro cartas boca abajo. Dales la vuelta para ver qué pasa cuando intentas montar el área de marketing y ventas por tu cuenta, con el mismo presupuesto que invertirías en May Social Media.</p>
     <div class="cp" id="cp"></div>
     <div class="cp-go"><button type="button" class="btn" id="cpall">Darles la vuelta a las cuatro ↻</button></div>
     <div class="cp-sw" role="group" aria-label="Elegir qué comparar" hidden><button type="button" data-c="0" aria-pressed="true"><small>Sin May Social Media</small>Montas el área por tu cuenta</button><button type="button" data-c="1" aria-pressed="false"><small>Con May Social Media</small>Método VOICE</button></div>
@@ -2309,7 +2309,7 @@ const gira=v=>{$('#cp').classList.toggle('v',v);$$('.cp-sw button').forEach(b=>b
 document.querySelector('.cp-sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gira(b.dataset.c==='1')});const CW=['#f7a8c4','#ff4f93','#c2185b','#fbd9e5'],ola=n=>Array.from({length:13},(_,k)=>{const h=10+((k*37+n*23)%7)*7;return `<rect x="${k*14}" y="${50-h/2}" width="7" height="${h}" rx="3.5" fill="${CW[(k+n)%4]}"/>`}).join('');
 $$('#cp .cp-c').forEach((c,i)=>{const w=document.createElement('div');w.className='cp-w cub';w.style.setProperty('--i',i);c.before(w);w.append(c);
  w.insertAdjacentHTML('afterbegin',`<button type="button" class="cp-x" aria-label="Dar la vuelta: ${c.querySelector('.cp-a small').textContent}"><span class="cp-xn">Verdad nº ${i+1}</span><em>?</em><svg viewBox="0 0 182 100" aria-hidden="true">${ola(i)}</svg><b>${c.querySelector('.cp-a small').textContent}</b><span class="cp-xg">Dale la vuelta ↻</span></button>`)});
-const quedan=()=>$$('#cp .cub').length,abre=w=>{w.classList.remove('cub');w.querySelector('.cp-x').tabIndex=-1;if(!quedan()){$('#cpall').parentNode.hidden=true;const sw=$('.cp-sw');$('#cp').before(sw);sw.hidden=false;sw.classList.add('sale');$('#cpl').innerHTML='Esto es montar el área por tu cuenta. Ahora pulsa <b>Método VOICE</b> para ver la otra cara.'}};
+const quedan=()=>$$('#cp .cub').length,abre=w=>{w.classList.remove('cub');w.querySelector('.cp-x').tabIndex=-1;if(!quedan()){$('#cpall').parentNode.hidden=true;const sw=$('.cp-sw');$('#cp').before(sw);sw.hidden=false;sw.classList.add('sale');$('#cpl').innerHTML='Esto es lo que consigues por tu cuenta con el mismo presupuesto. Ahora pulsa <b>Método VOICE</b> para ver la otra cara.'}};
 $('#cp').addEventListener('click',e=>{const w=e.target.closest('.cp-w');if(!w)return;if(w.classList.contains('cub')){abre(w);return}if(!quedan())gira(!$('#cp').classList.contains('v'))});
 $('#cpall').onclick=()=>$$('#cp .cub').forEach((w,k)=>setTimeout(()=>abre(w),k*160));
 })();
