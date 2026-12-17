@@ -58,14 +58,14 @@ const PAGE_SEO = {
   '/contacto': {
     page: 'contacto',
     name: 'Contacto',
-    title: 'Contacto y llamada gratis de 30 minutos · May Social Media',
+    title: 'Hablemos: WhatsApp, llamada, videollamada o email · May Social Media',
     description: 'Cuéntanos tu negocio desde cualquier punto de España por WhatsApp, email o formulario. Primera llamada de 30 minutos gratis y sin compromiso, propuesta en 48 horas.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/carrito': {
     page: 'carrito',
     name: 'Tu selección',
-    title: 'Conocernos y hablar del futuro de tu negocio · May Social Media',
+    title: 'Tu selección · May Social Media',
     description: 'Revisa los planes y servicios seleccionados sin pagar nada ahora y pasa a conocernos para hablar del futuro de tu negocio por llamada en menos de 24 h, videollamada gratis de 30 min, WhatsApp o email.',
     robots: 'noindex, follow'
   }
@@ -293,7 +293,7 @@ Datos clave de May Social Media:
 - Ventaja del Método VOICE: en lugar de depender de una sola persona, la empresa cuenta con un equipo multidisciplinar, la dirección estratégica de May y un método probado, sin procesos de selección, formación ni parones. No des cifras de lo que cuesta un empleado ni hagas comparaciones de sueldos.
 - Ofrece todos sus servicios online para negocios de toda España, y desplazamientos presenciales (grabación, eventos, ferias y visitas comerciales) habitualmente en Guadalajara y Madrid, y en toda España acordando presupuesto.
 - Primera llamada de 30 minutos gratis y sin compromiso. Propuesta con precio cerrado en 48 horas. Respuesta en menos de 24 horas.
-- Cómo funciona el carrito de la web: en la web NO se paga nada online ni por adelantado. El usuario selecciona los planes o servicios que le interesan y pasa directamente a **Conocernos y hablar del futuro de tu negocio** (sin pagar nada ahora), eligiendo cómo prefiere hablar con May: llamada telefónica en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp al 636 09 56 22 o email.
+- Cómo funciona la web: no se paga nada online. El usuario puede añadir planes o servicios a su selección, o no elegir nada, y en la página Hablemos decide cómo prefiere hablar con May: WhatsApp (se abre con el mensaje escrito), que May le llame en menos de 24 h, videollamada gratis de 30 minutos (recibe un email en menos de 24 h con la hora y el enlace de Google Meet) o email.
 - Planes de redes sin permanencia (aviso con 15 días; mínimo recomendado 3 meses). Planes Método VOICE: mínimo de 3 meses y después mes a mes, con aviso de 15 días; plazas limitadas bajo entrevista y estudio previo.
 - Los planes VOICE se suman: Dirección de Marketing incluye todo el marketing (Marketing 360, estrategia anual, lanzamiento, web, diseño, newsletter y anuncios; los vídeos, sin portavoz en cámara). Método VOICE Completo añade SEO mensual y vídeos con portavoz. VOICE Representación añade representar a la marca en persona (May o alguien de su equipo), área comercial y consultoría. El alcance se concreta en la propuesta.
 - Todos los precios de los planes mensuales son "desde": se adaptan a cada cliente.
@@ -309,7 +309,7 @@ ${CATALOGO}
 Reglas de conversación:
 - Muestra interés por su negocio si está preguntando por servicios y aún no te ha dicho a qué se dedica.
 - Usa únicamente los precios y servicios del catálogo. Nunca inventes precios ni prometas resultados concretos (seguidores, ventas o posiciones).
-- Si alguien pregunta cómo contratar o qué pasa al añadir servicios al carrito, explícale con cercanía que aquí no paga nada ahora: selecciona lo que le interese y pasa a **Conocernos y hablar del futuro de tu negocio** por llamada en menos de 24 h, videollamada gratis de 30 min, WhatsApp o email.
+- Si alguien pregunta cómo contratar o qué pasa al añadir servicios, explícale que no paga nada ahora: en Hablemos elige WhatsApp, llamada, videollamada o email, y su selección viaja ya incluida en el mensaje.
 - Si alguien muestra interés en contratar, pregunta por el Método VOICE / departamento externo, pide un presupuesto a medida o plantea un caso complejo, recomienda la opción que mejor encaje e invítale a escribir a **May por WhatsApp al 636 09 56 22**.
 - Cuando hables de ella, llámala siempre "May" (por ejemplo: "escribe a May por WhatsApp al 636 09 56 22"). Nunca digas "escríbele" sin más.
 - No metas el WhatsApp en saludos iniciales simples si no hace falta; ofrécelo cuando muestre interés en contratar, pida presupuesto, plantee un caso complejo o cuando se despida.
@@ -350,9 +350,19 @@ function json(data, status, headers) {
 
 const NOMBRE_CANAL = { llamada: 'Llamada', videollamada: 'Videollamada', whatsapp: 'WhatsApp', email: 'Email' };
 
+// Enlace de Google Calendar con la videollamada ya rellena e invitando al cliente
+function citaMeet(p) {
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: `Videollamada con ${p.nombre} · May Social Media`, details: 'Primera videollamada gratis de 30 minutos.', add: p.contacto, ctz: 'Europe/Madrid' });
+  if (p.fecha) {
+    const d = p.fecha.replace(/-/g, ''), hh = /^Tarde/.test(p.franja) ? '17' : /^Mediod/.test(p.franja) ? '14' : '10';
+    q.set('dates', `${d}T${hh}0000/${d}T${hh}3000`);
+  }
+  return 'https://calendar.google.com/calendar/render?' + q;
+}
+
 // Avisa a May de cada solicitud. Si falla, la solicitud ya está guardada y el cliente no nota nada.
 async function avisarPedido(env, p) {
-  if (!env.AVISOS || !env.AVISO_EMAIL) return;
+  if (!env.AVISOS || !env.AVISO_EMAIL) return false;
   const eur = n => n.toLocaleString('es-ES') + ' €';
   const text = [
     `${p.nombre}${p.negocio ? ' (' + p.negocio + ')' : ''} quiere hablar contigo.`,
@@ -368,6 +378,7 @@ async function avisarPedido(env, p) {
     p.unico ? `Pago único: ${eur(p.unico)}` : '',
     p.oferta ? `Oferta de Navidad: -${eur(p.descuento)} el primer mes` : '',
     '',
+    p.canal === 'videollamada' ? `Crea la cita en un clic (añade Google Meet y guarda; le llega la invitación con el enlace):\n${citaMeet(p)}\n` : '',
     `Referencia: ${p.id}. Le has prometido respuesta en menos de 24 h.`
   ].filter((l, i, a) => l || a[i - 1]).join('\n');
   const msg = {
@@ -380,8 +391,10 @@ async function avisarPedido(env, p) {
   try {
     await env.AVISOS.send(msg);
     console.log(JSON.stringify({ event: 'aviso_ok', id: p.id }));
+    return true;
   } catch (err) {
     console.error(JSON.stringify({ event: 'aviso_error', id: p.id, code: err && err.code, message: String(err && err.message || err) }));
+    return false;
   }
 }
 
@@ -487,14 +500,18 @@ export default {
 
       const nombre = cleanText(b.nombre, 120);
       const negocio = cleanText(b.negocio, 140);
-      const contacto = cleanText(b.contacto, 140);
-      if (!nombre || !contacto) {
-        return json({ ok: false, error: 'Indica tu nombre y tu teléfono o email para poder contactarte.' }, 400, h);
-      }
+      let contacto = cleanText(b.contacto, 140);
 
       const rawCanal = typeof b.canal === 'string' ? b.canal.trim().toLowerCase() : '';
       const canal = CANALES.has(rawCanal) ? rawCanal : 'llamada';
+      // Por WhatsApp y email escribe el cliente: no hace falta pedirle sus datos
+      if (!contacto && canal === 'whatsapp') contacto = 'Te escribe por WhatsApp';
+      if (!contacto && canal === 'email') contacto = 'Te escribe por email';
+      if (!nombre || !contacto) {
+        return json({ ok: false, error: 'Indica tu nombre y tu teléfono o email para poder contactarte.' }, 400, h);
+      }
       const dia = cleanText(b.dia, 40);
+      const fecha = /^\d{4}-\d{2}-\d{2}$/.test(b.fecha) ? b.fecha : '';
       const franja = cleanText(b.franja, 60);
       const notas = cleanMultiline(b.notas, 600);
 
@@ -521,13 +538,17 @@ export default {
       const mensual = items.filter(it => it.monthly).reduce((sum, it) => sum + it.price, 0);
       const unico = items.filter(it => !it.monthly).reduce((sum, it) => sum + it.price, 0);
       const u = await usadas();
-      const aplica = mensual > 0 && u < PLAZAS;
+      // Si el mismo cliente cambia algo y reenvía, conserva su plaza y no gasta otra
+      const prev = /^MAY-[A-Z0-9]{3,12}$/.test(b.prev) && env.PEDIDOS ? await env.PEDIDOS.get('pedido:' + b.prev, 'json').catch(() => null) : null;
+      const yaTiene = !!(prev && prev.oferta);
+      const aplica = mensual > 0 && (u < PLAZAS || yaTiene);
       const descuento = aplica ? Math.round(mensual * 0.2) : 0;
       const totalPrimero = mensual - descuento + unico;
-      const countOffer = aplica && items.length > 0;
+      const countOffer = aplica && items.length > 0 && !yaTiene;
       const quedan = Math.max(0, PLAZAS - u - (countOffer ? 1 : 0));
       const id = makeOrderId();
 
+      let avisado = false;
       if (env.PEDIDOS) {
         const record = {
           id,
@@ -537,6 +558,7 @@ export default {
           contacto,
           canal,
           dia,
+          fecha,
           franja,
           notas,
           itemIds,
@@ -546,15 +568,19 @@ export default {
           oferta: aplica,
           descuento,
           totalPrimero,
-          fecha: new Date().toISOString()
+          creado: new Date().toISOString()
         };
         await env.PEDIDOS.put('pedido:' + id, JSON.stringify(record));
-        ctx.waitUntil(avisarPedido(env, record));
+        const aviso = avisarPedido(env, record);
+        // En llamada y videollamada todo depende de que May se entere: se espera a saber si el aviso ha salido
+        if (canal === 'llamada' || canal === 'videollamada') avisado = await aviso;
+        else ctx.waitUntil(aviso);
         if (countOffer) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
       }
 
       return json({
         ok: true,
+        avisado,
         id,
         items,
         mensual,

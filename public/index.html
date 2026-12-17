@@ -250,7 +250,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input:not([type=range]),textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
 .sel{background:var(--pk2);border-radius:6px;padding:14px 16px;font-size:15px}.sel ul{margin:6px 0 0;padding-left:18px}
-#contacto .cph{display:block;width:165px;height:220px;object-fit:contain;background:var(--card);border-radius:10px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--pink);margin-bottom:22px}#out{display:none;background:var(--pk2);border-radius:6px;padding:16px;font-size:15px}#out .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#contacto .cph{display:block;width:165px;height:220px;object-fit:contain;background:var(--card);border-radius:10px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--pink);margin-bottom:22px}
 @media(max-width:860px){#contacto .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{background:light-dark(#fff,#f7c9da);color:#35102c;padding:56px 0 40px;border-top:1.5px solid var(--ink)}.flogo img{width:min(240px,60vw);height:auto;display:block}
 footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}footer .wrap>span{font-size:14px;color:#7b5470;max-width:32ch;line-height:1.5}
@@ -782,56 +782,9 @@ a.toast{text-decoration:none;cursor:pointer;color:inherit}
 .cbox h3{margin:0 0 12px;font-size:26px}
 .crow2{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid #f4dbe6}.crow2 b{font:600 24px Fraunces,serif}
 .cxmas{margin-top:12px;background:var(--pink);border-radius:10px;padding:10px 12px;font-size:14px}
-.cform{display:grid;gap:10px;margin-top:16px;border:0!important;padding:0!important;box-shadow:none!important;background:none!important}.cform label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card);color:var(--ink)}
-.cform textarea{min-height:76px;resize:vertical}
-.cform .btn{justify-content:center;margin-top:6px}
-.ccon-hd{margin-bottom:4px}
-.ccon-title{margin:0 0 6px!important;font:600 clamp(20px,1.5vw,25px)/1.18 Fraunces,Georgia,serif!important;color:var(--ink)}
-.ccon-sub{margin:0 0 12px!important;font-size:14px!important;line-height:1.48!important;color:var(--soft)}
-.ctrust{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.ctrust li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--pk2);border:1px solid var(--line);font:600 12px/1.2 Figtree,sans-serif!important;color:var(--ink)}
-.ctrust li::before{content:"✓";color:var(--acc);font-weight:800}
-.canal-hd{display:block;font-size:14px!important;font-weight:700;color:var(--ink);margin-bottom:6px}
-.canal-opts{display:grid;gap:8px}
-.canal-opt{display:grid!important;grid-template-columns:18px minmax(0,1fr);gap:3px 10px!important;align-items:start;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
-.canal-opt:hover{border-color:var(--ink)}
-.canal-opt:has(input:checked){border-color:var(--acc);background:var(--pk2);box-shadow:3px 3px 0 var(--pink)}
-.canal-opt input{grid-row:span 2;margin:3px 0 0;accent-color:var(--acc);width:17px;height:17px;padding:0;border:0}
-.canal-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
-.canal-opt b{font-size:14.5px!important;line-height:1.25;color:var(--ink)}
-.canal-rec{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--acc);color:#fff;font:700 10.5px/1.2 Figtree,sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
-.canal-opt small{font-size:12.5px!important;font-weight:400;color:var(--soft);line-height:1.35}
-.cslot-box{display:grid;gap:10px;padding:13px 14px;border-radius:12px;background:var(--pk2);border:1.5px dashed var(--acc)}
-.cslot-box[hidden],.cfecha-wrap[hidden],.cerr[hidden]{display:none!important}
-.cslot-hd{font:700 13.5px/1.3 Figtree,sans-serif!important;color:var(--ink)}
-.cslot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cslot-box label{font-size:13px!important;font-weight:600;color:var(--ink)}
-.cslot-box select,.cslot-box input[type=date]{font-size:14px!important;padding:9px 10px}
+.cerr[hidden],#hok[hidden],#f[hidden],#hcu[hidden],#hc[hidden],#hobj[hidden],#hsel[hidden],#hno[hidden]{display:none!important}
 .cerr{padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1.5px solid var(--acc);color:var(--ink);font:600 13.5px/1.4 Figtree,sans-serif!important}
-.cdirect{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}
-.cdirect-t{display:block;font:600 13.5px/1.35 Figtree,sans-serif!important;color:var(--soft);margin-bottom:10px;text-align:center}
-.cdirect-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cdirect-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 8px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 13px/1.2 Figtree,sans-serif!important;text-align:center;transition:border-color .16s,background .16s,transform .16s}
-.cdirect-btn svg{width:18px;height:18px;color:var(--acc);flex:none}
-.cdirect-btn small{display:block;font:500 11px/1.2 Figtree,sans-serif!important;color:var(--soft)}
-.cdirect-btn:hover{border-color:var(--ink);background:var(--pk2);transform:translateY(-1px)}
 .cnote{font-size:13px;color:var(--soft);margin:4px 0 0}
-.cok{text-align:center;padding:10px 0}.cok[hidden],.cform[hidden]{display:none!important}
-.cokic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;font-weight:700;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
-.cid-pill{display:inline-block;margin:8px 0 4px;padding:5px 12px;border-radius:99px;background:var(--pk2);border:1.5px solid var(--acc);color:var(--acc);font:700 13px/1.2 Figtree,sans-serif!important;letter-spacing:.05em}
-.cok-slot{margin:12px 0 8px;padding:12px 14px;border-radius:12px;background:var(--pk2);border:1.5px solid var(--acc);text-align:left;font:600 14px/1.4 Figtree,sans-serif!important;color:var(--ink)}
-.cok-slot small{display:block;font:700 11px/1.15 Figtree,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
-.cok-recap{margin:10px 0 12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:left;font-size:13.5px!important;color:var(--soft)}
-.cok-recap ul{margin:6px 0 8px;padding-left:18px;color:var(--ink)}
-.cok-recap li{font-size:13.5px!important;line-height:1.4!important;margin:2px 0}
-.cok-recap-tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink);font-weight:700;font-size:14.5px!important}
-.cok-bt{display:grid;gap:8px;margin-top:14px}
-.cok-bt .btn{width:100%;justify-content:center}
-.cok h3{margin:12px 0 6px}.cok p{color:var(--soft);font-size:14.5px!important;line-height:1.5!important}
-@media(max-width:520px){.cslot-grid,.cdirect-g{grid-template-columns:minmax(0,1fr)}.cdirect-btn{flex-direction:row;justify-content:flex-start;gap:10px;padding:11px 13px;text-align:left}.cdirect-btn small{margin-left:auto}}
-.fseo button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
-.fseo button:hover{color:var(--acc);text-decoration:underline}
 .cmed{margin-top:28px;font-size:16px}.cmed a{color:var(--acc);font-weight:700}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cbox{position:static}}
 body[data-page="carrito"] .bar{display:none!important}
@@ -876,7 +829,6 @@ nav .wrap{position:relative}
 .crow2{gap:12px}.crow2 b{white-space:nowrap;flex-shrink:0}
 .ctotal{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1.5px solid var(--ink)}
 .ctotal span{font-weight:700;min-width:0;line-height:1.25}.ctotal b{font:600 clamp(26px,6.5vw,32px)/1 Fraunces,serif;color:var(--ink);white-space:nowrap;flex-shrink:0}
-.cok-recap-tot span:last-child{white-space:nowrap;flex-shrink:0}
 .cempty .ceic{display:inline-grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--pink);color:var(--acc);margin-bottom:10px}.cempty .ceic svg{width:34px;height:34px}
 .vsplit{grid-template-columns:clamp(360px,31vw,620px) minmax(0,1fr)!important;gap:clamp(56px,7vw,128px)!important}
 .vbox{align-self:start!important;max-width:none!important}
@@ -1310,13 +1262,21 @@ img{max-width:100%}
 @media(max-width:759px){.mp{margin-inline:-10px}.mp-z text{font-size:33px}.mp-z .mp-n{font-size:26px}.mp-t{font-size:41px}.mp-core text{font-size:44px}.mp-l{stroke-width:13}#mpsvg{max-height:none}.mp-hd{min-height:250px}.mp-hd>div{width:62%;padding:18px 0 16px 18px}.mp-pan .sv-row{padding:15px 18px}.mp-nx{padding:8px 18px calc(14px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.mp-gl,.mp-pan[open],.mp-hd img{animation:none!important;transition:none}.mp-sn{display:none}}
 /* Estudio a medida (contacto) y selector de correo */
-#sel[hidden]{display:none!important}#sel a{color:var(--acc);font-weight:700}
-.fhd h3{margin:0 0 6px}.fhd p{margin:0;color:var(--soft);font-size:16px;line-height:1.45}
 .fobj{border:0;padding:0;margin:0;min-width:0}.fobj legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fobj small{font-weight:400;color:var(--soft)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips label{display:block;position:relative;cursor:pointer}
 .fchips input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 .fchips span{display:block;padding:9px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:14.5px;font-weight:500;line-height:1.25}
 .fchips label:hover span{border-color:var(--ink)}.fchips input:checked+span{background:var(--pk2);border-color:var(--acc);font-weight:700}.fchips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.cnext{width:100%;justify-content:center;text-align:center;margin-top:18px}.vlead{max-width:88ch!important}
+#f label small,#f legend small{font-weight:400;color:var(--soft)}
+.hcan{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hcan legend{padding:0;margin-bottom:10px;font:600 clamp(23px,1.7vw,29px)/1.15 Fraunces,Georgia,serif}
+.hcan label{position:relative;display:block;cursor:pointer}.hcan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hcan span{display:block;height:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);transition:background .16s,border-color .16s}.hcan b{display:block;font-size:17px;line-height:1.2}.hcan span small{display:block;margin-top:3px;font-size:14px;line-height:1.3}
+.hcan label:hover span{border-color:var(--ink)}.hcan input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}.hcan input:checked+span small{color:#f5c6d8!important}.hcan input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.hsel{margin-top:26px;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:20px 22px}.hsel h3{margin:0 0 8px!important;font-size:22px!important}.hsel ul{list-style:none;margin:0;padding:0}.hsel li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}.hsel li b,.hsel .hto b{white-space:nowrap}.hsel .hof{color:var(--acc);font-weight:700}.hsel .hto{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;font-weight:700}.hsel .hto b{font:600 27px/1 Fraunces,serif}.hsel p{margin:6px 0 0;font-size:14.5px;color:var(--soft)}.hsel a,.hno a{color:var(--acc);font-weight:700}
+.hno{margin:22px 0 0;font-size:16.5px;line-height:1.5;color:var(--soft)}
+.hok{border:1.5px solid var(--ink);border-radius:10px;padding:34px 30px;background:var(--card);box-shadow:10px 10px 0 var(--pink);outline:none}.hok h3{margin:0 0 12px!important;font-size:clamp(28px,2.2vw,38px)!important;line-height:1.1!important}.hok p{margin:0 0 12px;font-size:18px;line-height:1.5}.hok .hav{padding:14px 16px;border-radius:8px;background:var(--pk2);border:1.5px solid var(--acc)}.hok .hbt{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}.hok small{color:var(--soft);font-size:14.5px}.hok button.lk{border:0;background:none;padding:8px 0;font:700 15px Figtree,sans-serif;color:var(--acc);text-decoration:underline;cursor:pointer}
+@media(max-width:560px){#f{padding:20px 16px}.hcan span{padding:12px}.hcan b{font-size:16px}.hcan span small{font-size:13.5px}.hok{padding:26px 20px}.hok .btn{width:100%;justify-content:center;text-align:center}}
 #f select{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
 #maildlg{border:1.5px solid var(--ink);border-radius:16px;padding:0;margin:auto;width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--pink)}#maildlg::backdrop{background:rgba(53,16,44,.45)}
@@ -1481,7 +1441,7 @@ footer{padding-bottom:max(84px,calc(72px + env(safe-area-inset-bottom)))!importa
 /* Planes Departamento VOICE (usados en /metodo-voice y /planes) */
 .vpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px;align-items:stretch}
 .vplan{background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--pink);position:relative;transition:transform .2s,box-shadow .2s}
-.vall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:30px 0 22px;padding:20px 24px;background:var(--pk2);border:1.5px solid var(--acc);border-radius:12px}.vall b{display:block;font-size:17px}.vall span{display:block;margin-top:3px;color:var(--soft);font-size:15.5px;line-height:1.45}@media(max-width:760px){.vall{grid-template-columns:minmax(0,1fr)}}.vall .vperm{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px dashed var(--acc);font-size:15.5px}.vall .vperm b{display:inline}.vplan li.todo{font-weight:700}.big .dsd{margin-right:.5em;letter-spacing:0}
+.vplan li.todo{font-weight:700}.big .dsd{margin-right:.5em;letter-spacing:0}
 .vplan:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
 .vplan.top{background:var(--deep);color:#fbe9f1;box-shadow:8px 8px 0 var(--acc);outline:1.5px solid light-dark(transparent,#ff86b2)}
 .vplan.top h3,.vplan.top .vbig{color:#fff!important}
@@ -1774,14 +1734,10 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <div class="cmp scroll" id="cmp"></div>
 
 <div class="planes-voice-wrap rv" id="planes-voice">
-  <div class="kick">Planes de Dirección, Ventas y Representación · Método VOICE</div>
-  <h2>Tu departamento de marketing, <em>sin tener que montarlo tú</em></h2>
-  <p class="lead">Si no tienes área de marketing, la creamos y la llevamos por ti: todo el trabajo recae en May Social Media. Cada plan incluye todo lo del anterior y suma un nivel más. Plazas limitadas bajo estudio previo.</p>
-  <div class="vpgrid" id="vplans-planes"></div><div class="vall"><div><b>Tú te dedicas a tu negocio</b><span>Todo el trabajo del área recae en May Social Media.</span></div><div><b>Con un método probado</b><span>Trabajamos con el Método VOICE, de la estrategia a la ejecución.</span></div><div><b>Compromiso con los resultados</b><span>Objetivos medibles por escrito y revisión con May cada mes.</span></div><p class="vperm"><b>Mínimo 3 meses</b>, el tiempo que necesitan la estrategia, la web y el lanzamiento para empezar a dar fruto. Después, mes a mes.</p></div>
-  <div class="roi-punch">
-    <p><b>Un equipo entero trabajando para tu negocio:</b> estrategia, redes, vídeo, diseño, web y anuncios van en la misma dirección desde el primer mes. Tú hablas con una sola persona, no gestionas nada y amplías el plan cuando tu negocio lo pida.</p>
-    <a class="btn gh" href="/metodo-voice">Ver qué ganas →</a>
-  </div>
+  <div class="kick">Método VOICE</div>
+  <h2>Tu área de marketing y ventas al completo, <em>en manos de May Social Media</em></h2>
+  <p class="lead vlead">Da igual si empiezas de cero o si quieres cambiar lo que ya tienes: todo el trabajo recae en nosotros. Estrategia, redes, vídeo, web, anuncios y ventas, con un mismo equipo y una sola persona de contacto. Tú te dedicas a tu negocio y cada mes ves, con objetivos por escrito, qué está funcionando.</p>
+  <div class="vpgrid" id="vplans-planes"></div>
 </div>
 
 <div class="ed-ban rv">
@@ -1917,9 +1873,9 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
   <div class="mv-block" id="vplans-voice-wrap">
     <div class="kick">Planes de Dirección y Departamento · Plazas limitadas</div>
-    <h2>Elige el nivel de <em>departamento VOICE</em> que necesita tu empresa</h2>
-    <p class="lead">Cada plan incluye todo lo del anterior y suma un nivel más. Trabajamos con un cupo limitado de empresas para garantizar implicación real. Todos los planes VOICE comienzan con una entrevista y un estudio previo sin compromiso.</p>
-    <div class="vpgrid" id="vplans-voice"></div><div class="vall"><div><b>Tú te dedicas a tu negocio</b><span>Todo el trabajo del área recae en May Social Media.</span></div><div><b>Con un método probado</b><span>Trabajamos con el Método VOICE, de la estrategia a la ejecución.</span></div><div><b>Compromiso con los resultados</b><span>Objetivos medibles por escrito y revisión con May cada mes.</span></div><p class="vperm"><b>Mínimo 3 meses</b>, el tiempo que necesitan la estrategia, la web y el lanzamiento para empezar a dar fruto. Después, mes a mes.</p></div>
+    <h2>¿Hasta dónde quieres <em>que lleguemos?</em></h2>
+    <p class="lead vlead">Nos ocupamos de toda el área, de la estrategia a la ejecución, con objetivos por escrito y una revisión con May cada mes. Trabajamos con pocas empresas a la vez y siempre empezamos con una entrevista sin compromiso.</p>
+    <div class="vpgrid" id="vplans-voice"></div>
     <p class="note"><b>Permanencia:</b> los planes VOICE tienen un mínimo de 3 meses y después siguen mes a mes. Precios sin IVA. La inversión publicitaria se paga directamente a Meta o Google. Desplazamientos y dietas fuera de Guadalajara y Madrid se acuerdan previamente.</p>
   </div>
 </div></section>
@@ -1976,99 +1932,66 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
 <section class="nextp" data-page="sobre-mi"><div class="wrap"><div class="ctx"><h3>¿Hablamos de tu negocio?</h3><p>La primera llamada es gratis y sin compromiso.</p><a class="ctab" href="#contacto">Cuéntame tu proyecto <b>→</b></a></div></div></section>
 <section id="carrito" data-page="carrito"><div class="wrap">
-<div class="chead"><div><div class="kick">Tu selección · Sin pagar nada ahora</div><h2>Tu selección para <em>conocernos</em></h2></div>
-<ol class="csteps" id="csteps"><li class="on"><b>1</b>Tu selección</li><li><b>2</b>Conocernos</li><li><b>3</b>Hablamos en &lt; 24 h</li></ol></div>
-<div class="cgrid"><div><div class="clist" id="clist"></div><p class="cmed">¿No sabes qué elegir o te interesa el Método VOICE? Cuéntame tu caso y te digo yo qué necesitas. <a href="#contacto">Pide un estudio a medida →</a></p></div>
-<aside class="cbox" id="cbox"><div class="cbh"><h3>Tu selección</h3><span id="cnum"></span></div><div class="cbb"><div id="ctot"></div>
-<form id="cform" class="cform">
-<div class="ccon-hd">
-  <h4 class="ccon-title">Conocernos y hablar del futuro de tu negocio</h4>
-  <p class="ccon-sub">No pagas nada ahora. Cuéntanos cómo prefieres que contactemos y revisamos juntos tu selección para diseñar el plan ideal para tu negocio.</p>
-  <ul class="ctrust" aria-label="Garantías de confianza">
-    <li>Sin pagar nada ahora</li>
-    <li>Llamada gratis de 30 min</li>
-    <li>Respuesta en menos de 24 h</li>
-    <li>Trato directo con May</li>
-  </ul>
-</div>
-<div role="radiogroup" aria-label="Cómo prefieres que nos conozcamos"><span class="canal-hd">¿Cómo prefieres que nos conozcamos?</span><div class="canal-opts">
-<label class="canal-opt"><input type="radio" name="ccanal" value="llamada" checked><span class="canal-top"><b>Que May te llame en menos de 24 h</b><span class="canal-rec">Recomendado</span></span><small>Elige tu franja y te llamamos sin compromiso</small></label>
-<label class="canal-opt"><input type="radio" name="ccanal" value="videollamada"><span class="canal-top"><b>Agendar videollamada gratis (30 min)</b></span><small>Nos vemos en vídeo y trazamos hoja de ruta</small></label>
-<label class="canal-opt"><input type="radio" name="ccanal" value="whatsapp"><span class="canal-top"><b>Hablar ahora por WhatsApp</b></span><small>Mensaje listo con tu selección al 636 09 56 22</small></label>
-<label class="canal-opt"><input type="radio" name="ccanal" value="email"><span class="canal-top"><b>Prefiero contacto por email</b></span><small>Te enviamos propuesta clara en menos de 48 h</small></label>
-</div></div>
-<div class="cslot-box" id="cslot">
-  <span class="cslot-hd" id="cslot-title">¿Cuándo prefieres que te llame May?</span>
-  <div class="cslot-grid">
-    <label>Día preferido<select id="cdia"><option value="Hoy / lo antes posible">Hoy / lo antes posible</option><option value="Mañana">Mañana</option><option value="Esta semana">Esta semana</option><option value="fecha">Elegir fecha concreta…</option></select></label>
-    <label>Franja horaria<select id="cfranja"><option value="Mañana (10:00–14:00)">Mañana (10:00–14:00)</option><option value="Mediodía (14:00–17:00)">Mediodía (14:00–17:00)</option><option value="Tarde (17:00–20:00)">Tarde (17:00–20:00)</option><option value="Cualquier hora">Cualquier hora</option></select></label>
-  </div>
-  <label class="cfecha-wrap" id="cfecha-wrap" hidden>Elige la fecha<input type="date" id="cfecha"></label>
-</div>
-<label>Tu nombre<input id="cn" required autocomplete="name" placeholder="Ej.: Laura García"></label>
-<label>Tu negocio<input id="cb" placeholder="Ej.: cafetería, clínica o marca online"></label>
-<label>Teléfono o email<input id="cc" required placeholder="Ej.: 600 123 456"></label>
-<label>¿Algo que debamos saber de tu negocio antes de hablar? <small style="font-weight:400;color:var(--soft)">(opcional)</small><textarea id="cnotas" maxlength="600" placeholder="Cuéntanos brevemente tu objetivo o cualquier duda…"></textarea></label>
-<div class="cerr" id="cerr" role="alert" hidden></div>
-<button class="btn" id="csub" type="submit">Solicitar llamada en &lt; 24 h →</button>
-<p class="cnote" id="cnote">Sin pagar nada ahora · Sin compromiso · Sin permanencia. Precios orientativos sin IVA.</p>
-</form>
-<div class="cok" id="cok" hidden>
-  <span class="cokic">✓</span>
-  <h3 id="cokh">¡Genial, vamos a conocernos!</h3>
-  <span class="cid-pill" id="cidpill" hidden></span>
-  <div class="cok-slot" id="cokslot"></div>
-  <p id="cokp">Gracias por confiar en May Social Media. Revisaremos tu selección y hablaremos con claridad del futuro de tu negocio, sin compromiso y sin pagar nada por adelantado.</p>
-  <div class="cok-recap" id="cokrecap" hidden></div>
-  <div class="cok-bt">
-    <a class="btn" id="cwa" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mi selección →</a>
-    <a class="btn gh" id="cmail" href="#">Enviar por email</a>
-    <a class="btn gh" id="ctel" href="tel:+34636095622">Llamar ahora (636 09 56 22)</a>
-    <button type="button" class="btn gh" id="ccopy">Copiar resumen</button>
-  </div>
-</div>
-<div class="cdirect" id="cdirect">
-  <span class="cdirect-t">¿Prefieres escribir o llamar directamente ahora?</span>
-  <div class="cdirect-g">
-    <a class="cdirect-btn" id="cd-wa" href="https://wa.me/34636095622" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span><small>636 09 56 22</small></a>
-    <a class="cdirect-btn" href="tel:+34636095622"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Llamar</span><small>636 09 56 22</small></a>
-    <a class="cdirect-btn" id="cd-mail" href="mailto:hola@maysocialmedia.es"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span><small>Enviar selección</small></a>
-  </div>
-</div>
+<div class="chead"><div><div class="kick">Tu selección</div><h2>Lo que has <em>elegido</em></h2></div>
+<ol class="csteps"><li class="on"><b>1</b>Tu selección</li><li><b>2</b>Cómo hablamos</li></ol></div>
+<div class="cgrid"><div><div class="clist" id="clist"></div><p class="cmed">¿No sabes qué elegir o te interesa el Método VOICE? <a href="#contacto">Cuéntame tu caso y te digo yo qué necesitas →</a></p></div>
+<aside class="cbox" id="cbox"><div class="cbh"><h3>Resumen</h3><span id="cnum"></span></div><div class="cbb"><div id="ctot"></div>
+<a class="btn cnext" id="cnext" href="#contacto">Siguiente: cómo hablamos →</a>
 </div></aside></div>
 </div></section>
+<style>
+.hsel li.hof{margin:0!important;padding-left:0!important;padding-right:0!important;letter-spacing:normal}.hsel li.hof b{font-weight:700;letter-spacing:normal;flex:none}
+.cmed.off{display:none}
+@media(max-width:860px){
+  #contacto .main{display:contents}#contacto .ways{order:3}
+  #contacto .contact-card{grid-template-columns:118px minmax(0,1fr);border-radius:18px;box-shadow:6px 6px 0 var(--pink)}
+  #contacto .contact-media{height:100%}
+  #contacto .contact-media img{height:100%;aspect-ratio:auto;object-position:50% 30%;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 18%);mask-image:linear-gradient(to left,transparent 0%,#000 18%)}
+  #contacto .contact-body{padding:18px 16px 18px 8px}#contacto .contact-body h2{font-size:27px!important;line-height:1.12!important}#contacto .contact-body .lead{font-size:16px!important;line-height:1.4!important}
+  #contacto .hsel,#contacto .hno{margin-top:0}#contacto .wrap{gap:22px}
+}
+</style>
 <section id="contacto" data-page="contacto"><div class="wrap split2">
-<div class="main"><div class="contact-card"><div class="contact-media"><img src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"></div><div class="contact-body"><div class="kick">Contacto</div><h2>Cuéntame <em>tu proyecto</em></h2>
-<p class="lead">Te respondo en menos de 24 horas. La primera llamada es gratis y sin compromiso.</p></div></div>
-<div class="ways"><div><small>Email</small><b><a href="mailto:hola@maysocialmedia.es" style="text-decoration:none">hola@maysocialmedia.es</a></b></div><div><small>WhatsApp y teléfono</small><b><a href="https://wa.me/34636095622" style="text-decoration:none">636 09 56 22</a></b></div></div>
-<div class="grow"></div><a class="btn" style="align-self:flex-start" href="https://wa.me/34636095622">Escríbeme por WhatsApp</a>
+<div class="main"><div class="contact-card"><div class="contact-media"><img src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"></div><div class="contact-body"><div class="kick">Hablemos</div><h2>¿Cómo prefieres <em>que hablemos?</em></h2>
+<p class="lead">La primera conversación es gratis y sin compromiso. No pagas nada ahora.</p></div></div>
+<div class="hsel" id="hsel" hidden></div>
+<p class="hno" id="hno">No hace falta que elijas nada antes. Si lo prefieres, mira los <a href="/servicios">servicios</a> o los <a href="/planes">planes</a>, añade lo que te interese y vuelve aquí con todo listo.</p>
+<div class="ways"><div><small>Email</small><b><a href="mailto:hola@maysocialmedia.es" style="text-decoration:none">hola@maysocialmedia.es</a></b></div><div><small>WhatsApp y teléfono</small><b><a href="https://wa.me/34636095622" target="_blank" rel="noopener" style="text-decoration:none">636 09 56 22</a></b></div></div>
 </div>
-<form id="f">
-<div class="fhd"><h3>Tu estudio a medida</h3><p>No hace falta que elijas servicios. Cuéntame cómo está tu negocio y te digo qué haría yo, sin compromiso.</p></div>
-<div class="sel" id="sel" hidden></div>
-<fieldset class="fobj"><legend>¿Qué te gustaría conseguir? <small>(marca las que quieras)</small></legend><div class="fchips">
+<div class="hbox">
+<form id="f" novalidate>
+<fieldset class="hcan"><legend>Elige cómo</legend>
+<label><input type="radio" name="canal" value="whatsapp" checked><span><b>WhatsApp</b><small>Se abre con tu mensaje escrito</small></span></label>
+<label><input type="radio" name="canal" value="llamada"><span><b>Te llamo yo</b><small>En menos de 24 h</small></span></label>
+<label><input type="radio" name="canal" value="videollamada"><span><b>Videollamada</b><small>30 min por Google Meet</small></span></label>
+<label><input type="radio" name="canal" value="email"><span><b>Email</b><small>Se abre con tu mensaje escrito</small></span></label>
+</fieldset>
+<div class="f2"><label>Tu nombre<input id="n" autocomplete="name"></label>
+<label><span>Tu negocio <small>(opcional)</small></span><input id="b" autocomplete="organization"></label></div>
+<label id="hc"><span id="hcl">Tu teléfono</span><input id="c"></label>
+<div class="f2" id="hcu"><label>Qué día<select id="hd"></select></label>
+<label>A qué hora<select id="hf"><option>Cualquier hora</option><option>Mañana (10:00–14:00)</option><option>Mediodía (14:00–17:00)</option><option>Tarde (17:00–20:00)</option></select></label></div>
+<fieldset class="fobj" id="hobj"><legend>¿Qué te gustaría conseguir? <small>(opcional)</small></legend><div class="fchips">
 <label><input type="checkbox" name="obj" value="Conseguir más clientes"><span>Más clientes</span></label>
 <label><input type="checkbox" name="obj" value="Que me conozcan más"><span>Que me conozcan más</span></label>
 <label><input type="checkbox" name="obj" value="Poner en orden mis redes"><span>Ordenar mis redes</span></label>
 <label><input type="checkbox" name="obj" value="Mejorar mi imagen o mi web"><span>Mejorar mi imagen o web</span></label>
-<label><input type="checkbox" name="obj" value="Montar mi área de marketing y ventas (Método VOICE)"><span>Área de marketing completa (Método VOICE)</span></label>
-<label><input type="checkbox" name="obj" value="No lo tengo claro, necesito orientación"><span>No lo tengo claro</span></label>
+<label><input type="checkbox" name="obj" value="Delegar toda el área de marketing y ventas (Método VOICE)"><span>Delegarlo todo (Método VOICE)</span></label>
 </div></fieldset>
-<label>¿Quién lleva ahora tu marketing?<select id="fm"><option value="">Elige una opción</option><option>Nadie, aún no hago nada</option><option>Yo, cuando puedo</option><option>Alguien de mi equipo</option><option>Una agencia o un freelance</option></select></label>
-<label>Háblame de tu negocio<textarea id="m" placeholder="Qué vendes, quiénes son tus clientes y qué te está costando más ahora mismo"></textarea></label>
-<div class="f2"><label>Tu nombre<input id="n" required autocomplete="name"></label>
-<label>Nombre de tu negocio<input id="b" autocomplete="organization"></label></div>
-<label>Email o teléfono<input id="c" required></label>
-<button class="btn" type="submit">Preparar mi solicitud →</button>
-<div id="out"><b>Tu solicitud está lista.</b> Envíamela por WhatsApp o por email, o cópiala.<div class="bt"><a class="btn" id="wa" href="#">Enviar por WhatsApp</a><a class="btn gh" id="mailto" href="#">Enviar por email</a><button class="btn gh" type="button" id="copy">Copiar mensaje</button></div></div>
+<label><span>¿Algo que deba saber? <small>(opcional)</small></span><textarea id="m" maxlength="600" placeholder="Cuéntame en dos líneas tu negocio o tu duda"></textarea></label>
+<div class="cerr" id="herr" role="alert" hidden></div>
+<button class="btn" id="hgo" type="submit">Abrir WhatsApp →</button>
+<p class="cnote" id="hnota"></p>
 </form>
+<div class="hok" id="hok" tabindex="-1" hidden></div>
+</div>
 </div></section>
 
 <footer><div class="wrap"><a href="/" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing, representación y ventas · Método VOICE<br>Toda España · online y presencial</span><a class="rec" href="https://wa.me/?text=Te%20recomiendo%20May%20Social%20Media%20para%20el%20marketing%20y%20las%20ventas%20de%20tu%20negocio%3A%20https%3A%2F%2Fmaysocialmedia.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg>Recomienda May Social Media</a><small class="recs">¿Conoces un negocio al que le vendría bien? Compártelo por WhatsApp</small><div class="fseo" role="navigation" aria-label="Servicios en toda España y blog" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;width:100%;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;opacity:.85"><a href="/metodo-voice">Método VOICE</a><a href="/gestion-redes-sociales-espana">Redes sociales (toda España)</a><a href="/edicion-reels-empresas">Edición de reels</a><a href="/blog">Blog</a><a href="/redes-sociales-guadalajara">Guadalajara</a><a href="/redes-sociales-madrid">Madrid</a><button type="button" data-open-cookies>Cookies</button></div></div></footer>
 <dialog id="maildlg" aria-labelledby="mtit"><div class="mbx"><button type="button" class="mx" aria-label="Cerrar">✕</button><h3 id="mtit">¿Con qué correo lo envías?</h3><p>Se abre con el mensaje ya escrito. Solo tienes que darle a enviar.</p>
 <a class="btn" id="mgmail" href="#" target="_blank" rel="noopener">Gmail</a><a class="btn gh" id="moutlook" href="#" target="_blank" rel="noopener">Outlook o Hotmail</a><button type="button" class="btn gh" id="mapp">La app de correo de mi ordenador</button>
 <p class="malt">¿Usas otro? Escríbeme a <b id="mdir"></b> <button type="button" id="mcopy">Copiar el mensaje</button></p></div></dialog>
-<div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#carrito">Ir a conocernos →</a></div>
+<div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#carrito">Ver mi selección →</a></div>
 
 
 <button class="chatb" id="chatb" type="button" hidden aria-label="Abrir el asistente"><img src="img/retrato-portatil.jpg" alt=""><span>Pregúntame</span></button>
@@ -2088,9 +2011,9 @@ const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const fmt=t=>{t=esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'$1');t=t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');t=t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');return t.replace(/(^|[^\d>])(636 ?09 ?56 ?22)/g,'$1<a href="https://wa.me/34636095622" target="_blank" rel="noopener">636 09 56 22</a>')};
 function add(role,text,cls){const d=document.createElement('div');d.className='msg '+(role=='user'?'u':'a')+(cls?' '+cls:'');d.innerHTML=fmt(text);l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
 let started=false;
-function open(){p.hidden=false;b.hidden=true;nd.hidden=true;if(window.mayTrack)window.mayTrack('open_assistant',{page_path:location.pathname});if(!started){started=true;add('assistant','¡Hola! 👋 Soy el asistente de May Social Media. Cuéntame qué negocio tienes y te ayudo a ver qué te vendría genial: servicios, precios o cómo trabaja May.')}setTimeout(()=>i.focus(),50)}
-function close(){p.hidden=true;b.hidden=false;if(hist.length&&!waN){clearTimeout(idleT);idleT=setTimeout(()=>{idleShown=true;waN=true;nudge('¿Te quedó alguna duda? 💬','Escríbeme por WhatsApp y lo hablamos','wa')},30000)}}
-b.onclick=open;document.getElementById('chatx').onclick=close;
+function abrirChat(){p.hidden=false;b.hidden=true;nd.hidden=true;if(window.mayTrack)window.mayTrack('open_assistant',{page_path:location.pathname});if(!started){started=true;add('assistant','¡Hola! 👋 Soy el asistente de May Social Media. Cuéntame qué negocio tienes y te ayudo a ver qué te vendría genial: servicios, precios o cómo trabaja May.')}setTimeout(()=>i.focus(),50)}
+function cerrarChat(){p.hidden=true;b.hidden=false;if(hist.length&&!waN){clearTimeout(idleT);idleT=setTimeout(()=>{idleShown=true;waN=true;nudge('¿Te quedó alguna duda? 💬','Escríbeme por WhatsApp y lo hablamos','wa')},30000)}}
+b.onclick=abrirChat;document.getElementById('chatx').onclick=cerrarChat;
 let busy=false;
 async function send(t){t=t.trim();if(!t||busy)return;busy=true;if(window.mayTrack)window.mayTrack('send_assistant_message',{page_path:location.pathname});document.getElementById('chs').hidden=true;add('user',t);hist.push({role:'user',text:t});i.value='';const w=add('assistant','','typing');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
  try{const r=await fetch(ASISTENTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const d=await r.json().catch(()=>({}));w.classList.remove('typing');if(r.ok&&d.reply){w.innerHTML=fmt(d.reply);hist.push({role:'assistant',text:d.reply})}else{hist.pop();const msgErr=d.error||'El asistente no está disponible en este momento. Puedes escribir directamente a May por WhatsApp al 636 09 56 22 y te responde encantada.';w.innerHTML=fmt(msgErr)}}
@@ -2099,14 +2022,14 @@ async function send(t){t=t.trim();if(!t||busy)return;busy=true;if(window.mayTrac
 
 const WA="https://wa.me/34636095622?text=Hola%20Mar%C3%ADa%20Teresa%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo";const nd=document.getElementById('nudge'),ndt=document.getElementById('nudget'),nds=document.getElementById('nudges');let ndMode='chat',idleT=null,idleShown=false,waN=false;
 function nudge(t,sub,mode){if(!p.hidden&&mode==='chat')return;ndMode=mode;ndt.textContent=t;nds.textContent=sub;nd.hidden=false;nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop')}
-nd.addEventListener('click',e=>{if(e.target.id==='nudgex'){nd.hidden=true;return}nd.hidden=true;if(ndMode==='wa'){window.open(WA,'_blank','noopener')}else open()});
+nd.addEventListener('click',e=>{if(e.target.id==='nudgex'){nd.hidden=true;return}nd.hidden=true;if(ndMode==='wa'){window.open(WA,'_blank','noopener')}else abrirChat()});
 setTimeout(()=>{if(!started)nudge('¡Hola! 👋 ¿Te echo una mano?','Pregúntame lo que quieras sobre tu negocio','chat')},120000);
 function armIdle(){clearTimeout(idleT);idleShown=false;idleT=setTimeout(()=>{if(busy||idleShown)return;idleShown=true;
  add('assistant','¿Sigues por ahí? 😊 Si te ha surgido cualquier duda, escribe a May por WhatsApp al 636 09 56 22 y lo veis con calma. ¡Le encantará conocer tu negocio!');
  if(p.hidden)nudge('¿Te quedó alguna duda? 💬','Escríbeme por WhatsApp y lo hablamos','wa')},60000)}
 f.onsubmit=e=>{e.preventDefault();send(i.value)};
 document.getElementById('chs').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!p.hidden)close()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!p.hidden)cerrarChat()});
 }}</script>
 <script src="data.js?v=3"></script>
 <script>{
@@ -2290,7 +2213,7 @@ $('#cmpb').addEventListener('click',e=>{const o=$('#cmp').classList.toggle('op')
 if(typeof VOICE_PLANS!=='undefined'&&VOICE_PLANS.length){
   const vHtml=VOICE_PLANS.map(vp=>{
     const msg=encodeURIComponent(`Hola May, me interesa el plan "${vp.name}" (${vp.from?'desde ':''}${fmt(vp.price)} €/mes) del Método VOICE. ¿Podemos agendar una entrevista y estudio para mi empresa?`);
-    return `<div class="vplan${vp.top?' top':''}"><span class="vbadge">${vp.badge||'Método VOICE'}</span><h3>${vp.name}</h3><p class="vfor">${vp.for}</p><div class="vbig">${vp.from?'<em>Desde</em>':''}${fmt(vp.price)} €<small> /mes</small></div><ul>${vp.items.map(i=>`<li${i.startsWith('Todo lo del')?' class="todo"':''}>${i}</li>`).join('')}</ul><div class="vcta"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Solicitar entrevista →</a><a class="vsub" href="#contacto">O escribir por formulario</a></div></div>`;
+    return `<div class="vplan${vp.top?' top':''}"><span class="vbadge">${vp.badge||'Método VOICE'}</span><h3>${vp.name}</h3><p class="vfor">${vp.for}</p><div class="vbig">${vp.from?'<em>Desde</em>':''}${fmt(vp.price)} €<small> /mes · mínimo 3 meses</small></div><ul>${vp.items.map(i=>`<li${i.startsWith('Todo lo del')?' class="todo"':''}>${i}</li>`).join('')}</ul><div class="vcta"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Solicitar entrevista →</a><a class="vsub" href="#contacto">O escribir por formulario</a></div></div>`;
   }).join('');
   ['#vplans-planes','#vplans-voice'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=vHtml});
 }
@@ -2307,132 +2230,86 @@ $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* presupuesto y conocernos */
 let picked=[];try{picked=JSON.parse(localStorage.getItem('may-sel3')||'[]').filter(i=>all[i])}catch(e){}
-function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length;const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu selección orientativa</small><b>${n} ${n>1?'servicios':'servicio'} · ${pt.join(' + ')}</b></div></div><a class="btn" href="#carrito">Ver selección y conocernos →</a>`:`<div class="tfa">${ic}<div><small>Tu selección</small><b>Toca cualquier servicio para añadirlo y conocernos</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
+function updFoot(){const f=document.getElementById('tfoot');if(!f)return;const n=picked.length;const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));const ic=`<span class="tfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>${n?`<i>${n}</i>`:''}</span>`;f.innerHTML=n?`<div class="tfa">${ic}<div><small>Tu selección orientativa</small><b>${n} ${n>1?'servicios':'servicio'} · ${pt.join(' + ')}</b></div></div><a class="btn" href="#carrito">Ver mi selección →</a>`:`<div class="tfa">${ic}<div><small>Tu selección</small><b>Añade lo que te interese y lo hablamos</b></div></div><div class="tfb"><span>¿Aún con dudas?</span><a class="btn" href="#contacto">Hablemos →</a></div>`}
 const API='/api';window.OFERTA={plazas:5,quedan:null};
 const escHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CANAL_INFO={
-  llamada:{label:'Llamada de May en menos de 24 h',slotTitle:'¿Cuándo prefieres que te llame May?',cta:'Solicitar llamada en < 24 h →',placeholder:'Ej.: 600 123 456',needsSlot:true},
-  videollamada:{label:'Videollamada gratis (30 min)',slotTitle:'¿Cuándo prefieres tu videollamada de 30 min?',cta:'Agendar videollamada gratis →',placeholder:'Ej.: tu@negocio.es o 600 123 456',needsSlot:true},
-  whatsapp:{label:'WhatsApp directo (636 09 56 22)',slotTitle:'',cta:'Confirmar y hablar por WhatsApp →',placeholder:'Ej.: 600 123 456',needsSlot:false},
-  email:{label:'Contacto por email (propuesta en < 48 h)',slotTitle:'',cta:'Recibir propuesta por email →',placeholder:'Ej.: tu@negocio.es',needsSlot:false}
-};
-function syncCanalUI(){
-  const sel=(document.querySelector('input[name="ccanal"]:checked')||{}).value||'llamada';
-  const info=CANAL_INFO[sel]||CANAL_INFO.llamada;
-  const slot=document.getElementById('cslot'),st=document.getElementById('cslot-title'),cc=document.getElementById('cc'),btn=document.getElementById('csub');
-  if(slot)slot.hidden=!info.needsSlot;
-  if(st&&info.slotTitle)st.textContent=info.slotTitle;
-  if(cc)cc.placeholder=info.placeholder;
-  if(btn&&!btn.disabled)btn.textContent=info.cta;
-  const diaEl=document.getElementById('cdia'),fw=document.getElementById('cfecha-wrap'),fi=document.getElementById('cfecha');
-  if(fi&&!fi.min)fi.min=new Date().toISOString().slice(0,10);
-  if(fw&&diaEl)fw.hidden=!(info.needsSlot&&diaEl.value==='fecha');
-}
-fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;paintOferta();try{renderCart()}catch(e){}}).catch(()=>{});
+fetch(API+'/oferta').then(r=>r.json()).then(d=>{window.OFERTA=d;paintOferta();render()}).catch(()=>{});
 function paintOferta(){const q=window.OFERTA.quedan;document.querySelectorAll('.plz').forEach(el=>el.textContent=q===null?'5 plazas':q>0?`Quedan ${q} plaza${q>1?'s':''}`:'Plazas agotadas');document.querySelectorAll('.ofd').forEach(d=>{const i=[...d.querySelectorAll('i')];i.forEach((x,k)=>x.style.opacity=q===null||k<q?1:.25)})}
 const ICT={p:'<path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/>',k:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/>',s:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
 const kind=i=>i.startsWith('p-')?'p':all[i].m===undefined||!i.startsWith('s')?'k':'s';
 function calc(){const one=picked.filter(i=>!all[i].m).reduce((a,i)=>a+all[i].p,0),mon=picked.filter(i=>all[i].m).reduce((a,i)=>a+all[i].p,0);const q=window.OFERTA.quedan;const of=mon>0&&(q===null||q>0);return{one,mon,of,dis:of?Math.round(mon*.2):0}}
-function syncDirectLinks(){
-  const c=calc();
-  const lines=picked.map(i=>'- '+all[i].n+' ('+eur(all[i].p)+(all[i].m?'/mes':'')+')').join('\n');
-  const dm=picked.length
-    ?`Hola May, he preparado mi selección en la web y me gustaría conocernos para hablar del futuro de mi negocio:\n\n${lines}\n\nPresupuesto orientativo: ${eur(c.mon-c.dis+c.one)}${c.mon?` (después ${eur(c.mon)}/mes, sin permanencia)`:''}\nSin pagar nada ahora. ¿Cuándo podemos hablar?`
-    :'Hola May, he visto tu web y me gustaría conocernos para hablar del futuro de mi negocio. ¿Cuándo podemos hablar?';
-  const dwa=document.getElementById('cd-wa'),dmail=document.getElementById('cd-mail');
-  if(dwa)dwa.href='https://wa.me/34636095622?text='+encodeURIComponent(dm);
-  if(dmail)dmail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Conocernos · May Social Media')+'&body='+encodeURIComponent(dm);
-}
-function renderCart(){const L=document.getElementById('clist');if(!L)return;const n=picked.length;const cc=document.getElementById('ccount');if(+cc.textContent!==n){const up=n>+cc.textContent;cc.textContent=n;const nc=document.querySelector('.ncart');nc.classList.remove('bump');void nc.offsetWidth;nc.classList.add('bump');if(up&&window.__cartReady){const t=document.getElementById('ctoast');t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}}window.__cartReady=true;document.querySelector('.ncart').classList.toggle('has',n>0);
+function renderCart(){const L=document.getElementById('clist');if(!L)return;const n=picked.length;document.querySelectorAll('#carrito .cmed').forEach(e=>e.classList.toggle('off',!n));document.querySelectorAll('#carrito .csteps').forEach(e=>e.style.display=n?'':'none');const cc=document.getElementById('ccount');if(+cc.textContent!==n){const up=n>+cc.textContent;cc.textContent=n;const nc=document.querySelector('.ncart');nc.classList.remove('bump');void nc.offsetWidth;nc.classList.add('bump');if(up&&window.__cartReady){const t=document.getElementById('ctoast');t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}}window.__cartReady=true;document.querySelector('.ncart').classList.toggle('has',n>0);
  document.getElementById('cnum').textContent=n?`${n} ${n>1?'servicios':'servicio'}`:'';
- if(!n){L.innerHTML='<div class="cempty"><span class="ceic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><b>Tu selección está vacía</b><p>Añade servicios, packs o un plan y pasamos a conocernos sin compromiso ni pago por adelantado.</p><a class="btn" href="#servicios">Ver servicios</a> <a class="btn gh" href="#planes">Ver planes</a></div>';document.getElementById('ctot').innerHTML='<p class="cnote">Aún no has añadido nada a tu selección. Puedes elegir servicios o escribirnos directamente aquí abajo.</p>';document.getElementById('cform').hidden=true;syncDirectLinks();return}
- if(document.getElementById('cok').hidden)document.getElementById('cform').hidden=false;
+ if(!n){L.innerHTML='<div class="cempty"><span class="ceic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><b>Tu selección está vacía</b><p>Añade servicios, packs o un plan. También puedes escribirme sin elegir nada.</p><a class="btn" href="#servicios">Ver servicios</a> <a class="btn gh" href="#planes">Ver planes</a> <a class="btn gh" href="#contacto">Hablemos</a></div>';document.getElementById('ctot').innerHTML='<p class="cnote">Aún no has añadido nada a tu selección. </p>';document.getElementById('cbox').hidden=true;return}
+ document.getElementById('cbox').hidden=false;
  L.innerHTML=picked.map(i=>{const k=kind(i);return `<div class="citem"><span class="cic c${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICT[k]}</svg></span><div><b>${all[i].n}</b><small>${k==='p'?'Plan mensual':k==='k'?(all[i].u==='/año'?'Pack · cada año':'Pack · pago único'):all[i].m?'Servicio · cada mes':'Servicio · pago único'}</small></div><span class="cpr">${eur(all[i].p)}${all[i].m?'<small>/mes</small>':''}</span><button type="button" class="crm" data-rm="${i}" aria-label="Quitar ${all[i].n}">✕</button></div>`}).join('');
  const c=calc(),q=window.OFERTA.quedan;
  document.getElementById('ctot').innerHTML=(c.mon?`<div class="crow2"><span>Cada mes</span><b>${eur(c.mon)}</b></div>`:'')+(c.one?`<div class="crow2"><span>Pago único</span><b>${eur(c.one)}</b></div>`:'')+
   (c.of?`<div class="cxmas"><div><b>🎄 Oferta de Navidad</b><span>-20 % el primer mes</span></div><em>-${eur(c.dis)}</em></div><div class="cplz"><span class="ofd">${'<i></i>'.repeat(5)}</span><span class="plz"></span></div>`:(c.mon&&q===0?`<p class="cnote">La oferta de Navidad ya está completa.</p>`:''))+
   `<div class="ctotal"><span>Presupuesto orientativo</span><b>${eur(c.mon-c.dis+c.one)}</b></div>`+
-  `<p class="cnote">Sin pagar nada ahora · Sin compromiso · Sin permanencia.${c.mon?` Después, ${eur(c.mon)} al mes.`:''}</p>`;
- paintOferta();syncCanalUI();syncDirectLinks();
+  `<p class="cnote">${c.mon?`Después, ${eur(c.mon)} al mes. `:''}No pagas nada ahora.</p>`;
+ paintOferta();
 }
 document.addEventListener('click',e=>{const r=e.target.closest('.crm');if(!r)return;const id=r.dataset.rm;if(window.mayTrack&&all[id])window.mayTrack('remove_from_cart',{item_id:id,item_name:all[id].n,value:all[id].p,currency:'EUR'});picked=picked.filter(i=>i!==id);render()});
-document.getElementById('cform').addEventListener('change',syncCanalUI);
-let lastOrderMsg='';
-document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();
- const c=calc(),btn=document.getElementById('csub'),errBox=document.getElementById('cerr');
- const nombre=(document.getElementById('cn').value||'').trim();
- const negocio=(document.getElementById('cb').value||'').trim();
- const contacto=(document.getElementById('cc').value||'').trim();
- const notas=(document.getElementById('cnotas').value||'').trim();
- const canal=(document.querySelector('input[name="ccanal"]:checked')||{}).value||'llamada';
- const info=CANAL_INFO[canal]||CANAL_INFO.llamada;
- let dia='',franja='';
- if(info.needsSlot){
-   const dSel=document.getElementById('cdia').value;
-   const fVal=document.getElementById('cfecha').value;
-   if(dSel==='fecha'&&fVal){const p=fVal.split('-');dia=p.length===3?`${p[2]}/${p[1]}/${p[0]}`:fVal}
-   else dia=dSel==='fecha'?'Esta semana':dSel;
-   franja=document.getElementById('cfranja').value;
- }
- if(!nombre||!contacto){
-   if(errBox){errBox.textContent='Por favor, indica tu nombre y un teléfono o email para poder contactar contigo.';errBox.hidden=false}
-   return;
- }
- if(errBox)errBox.hidden=true;
- btn.disabled=true;btn.textContent='Enviando solicitud…';
- let d=null;
- try{
-   const r=await fetch(API+'/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemIds:picked,nombre,negocio,contacto,canal,dia,franja,notas})});
-   d=await r.json().catch(()=>null);
-   if(!r.ok&&r.status>=400&&r.status<500){
-     if(errBox){errBox.textContent=(d&&d.error)||'Revisa tus datos e inténtalo de nuevo.';errBox.hidden=false}
-     btn.disabled=false;syncCanalUI();return;
-   }
- }catch(err){}
- if(d&&'quedan' in d){window.OFERTA.quedan=d.quedan;paintOferta()}
- const orderId=(d&&d.id)||('MAY-'+Date.now().toString(36).slice(-5).toUpperCase());
- const vItems=(d&&Array.isArray(d.items)&&d.items.length)
-   ?d.items.map(it=>typeof it==='string'?{name:it}:it)
-   :picked.map(i=>({id:i,name:all[i].n,price:all[i].p,monthly:!!all[i].m}));
- const vMon=(d&&typeof d.mensual==='number')?d.mensual:c.mon;
- const vOne=(d&&typeof d.unico==='number')?d.unico:c.one;
- const vOf=(d&&'oferta' in d)?Boolean(d.oferta):c.of;
- const vDis=(d&&typeof d.descuento==='number')?d.descuento:(vOf?Math.round(vMon*.2):0);
- const vTot=(d&&typeof d.totalPrimero==='number')?d.totalPrimero:(vMon-vDis+vOne);
- const itemsText=vItems.map(it=>'- '+it.name+(typeof it.price==='number'?' ('+eur(it.price)+(it.monthly?'/mes':'')+')':'')).join('\n');
- const slotSummary=canal==='llamada'
-   ?`May te llamará en menos de 24 h · ${dia} · ${franja}`
-   :canal==='videollamada'
-   ?`Videollamada gratis de 30 min · ${dia} · ${franja}`
-   :canal==='whatsapp'
-   ?'Hablar ahora por WhatsApp · 636 09 56 22'
-   :'Propuesta clara por email en menos de 48 h';
- const m=`Hola May, quiero que nos conozcamos y hablemos del futuro de mi negocio (ref. ${orderId}):\n\nMi selección:\n${itemsText}\n\n${vMon?'Cada mes: '+eur(vMon)+'\n':''}${vOne?'Pago único: '+eur(vOne)+'\n':''}${vOf?'Oferta de Navidad: -20 % el primer mes (-'+eur(vDis)+')\n':''}Presupuesto orientativo: ${eur(vTot)} (sin pagar nada ahora)\nCómo prefiero conocernos: ${info.label}${info.needsSlot?'\nCuándo: '+dia+' · '+franja:''}\n\nNombre: ${nombre}${negocio?'\nNegocio: '+negocio:''}\nContacto: ${contacto}${notas?'\nNotas: '+notas:''}`;
- lastOrderMsg=m;
- const waUrl='https://wa.me/34636095622?text='+encodeURIComponent(m);
- const mailUrl='mailto:'+EMAIL+'?subject='+encodeURIComponent('Conocernos ('+orderId+') · May Social Media')+'&body='+encodeURIComponent(m);
- document.getElementById('cwa').href=waUrl;
- document.getElementById('cmail').href=mailUrl;
- document.getElementById('cokh').textContent='¡Genial, vamos a conocernos!';
- const pill=document.getElementById('cidpill');if(pill){pill.textContent='Referencia: '+orderId;pill.hidden=false}
- const slotBox=document.getElementById('cokslot');
- if(slotBox)slotBox.innerHTML=`<small>${info.needsSlot?'Tu cita solicitada':'Canal elegido'}</small>${escHtml(slotSummary)}`;
- document.getElementById('cokp').innerHTML=(vOf?'<b>¡Tienes reservada la oferta de Navidad (-20 % el primer mes)! 🎄</b><br><br>':'')+'Hemos recibido tu selección sin ningún pago ni compromiso. Revisaremos tu caso para hablar con calma del futuro de tu negocio.';
- const recap=document.getElementById('cokrecap');
- if(recap){
-   recap.innerHTML=`<b>Resumen orientativo</b><ul>${vItems.map(it=>`<li>${escHtml(it.name)}${typeof it.price==='number'?` · ${eur(it.price)}${it.monthly?'/mes':''}`:''}</li>`).join('')}</ul><div class="cok-recap-tot"><span>Presupuesto orientativo</span><span>${eur(vTot)}</span></div>`;
-   recap.hidden=false;
- }
- document.getElementById('cform').hidden=true;
- document.getElementById('cok').hidden=false;
- btn.disabled=false;syncCanalUI();
- if(window.mayTrack)window.mayTrack('conocernos_submit',{transaction_id:orderId,value:vTot,currency:'EUR',channel:canal,items_count:vItems.length});
- document.querySelectorAll('#csteps li').forEach(l=>l.classList.add('on'));
+/* Hablemos: mismo formulario con o sin selección previa */
+const HC={
+  whatsapp:{go:'Abrir WhatsApp →',nota:'Se abre WhatsApp con todo escrito. Solo tienes que darle a enviar.'},
+  llamada:{go:'Pedir que me llame →',campo:'Tu teléfono',tipo:'tel',auto:'tel',cita:1,nota:'Te llamo en menos de 24 horas.'},
+  videollamada:{go:'Pedir la videollamada →',campo:'Tu email',tipo:'email',auto:'email',cita:1,nota:'En menos de 24 horas te escribo con la hora y el enlace de Google Meet.'},
+  email:{go:'Escribir el email →',nota:'Se abre tu correo con todo escrito. Solo tienes que darle a enviar.'}
+};
+const hCanal=()=>$('#f input[name=canal]:checked').value;
+function hUI(){
+  const k=hCanal(),h=HC[k];$('#hgo').textContent=h.go;$('#hnota').textContent=h.nota;$('#hc').hidden=!h.campo;$('#hcu').hidden=!h.cita;$('#herr').hidden=true;
+  if(h.campo&&$('#c').type!==h.tipo){$('#c').value='';$('#c').type=h.tipo;$('#c').autocomplete=h.auto}
+  if(h.campo)$('#hcl').textContent=h.campo;
+}
+(()=>{const o=['<option value="">Lo antes posible</option>'],d=new Date(),pad=x=>String(x).padStart(2,'0');
+  while(o.length<9){d.setDate(d.getDate()+1);if(d.getDay())o.push(`<option value="${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}">${d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</option>`)}
+  $('#hd').innerHTML=o.join('')})();
+function hSel(){
+  const n=picked.length,c=calc();$('#hsel').hidden=!n;$('#hno').hidden=n>0;$('#hobj').hidden=n>0;
+  if(n)$('#hsel').innerHTML=`<h3>Vienes con esto elegido</h3><ul>${picked.map(i=>`<li><span>${all[i].n}</span><b>${eur(all[i].p)}${all[i].u||''}</b></li>`).join('')}${c.of?`<li class="hof"><span>Oferta de Navidad, -20 % el primer mes</span><b>-${eur(c.dis)}</b></li>`:''}</ul><div class="hto"><span>Presupuesto orientativo</span><b>${eur(c.mon-c.dis+c.one)}</b></div><p>${c.mon?`Después, ${eur(c.mon)} al mes. `:''}<a href="/carrito">Cambiar mi selección</a></p>`;
+}
+function hMsg(x){
+  const c=calc(),L=[`Hola May, soy ${x.nombre}${x.negocio?' ('+x.negocio+')':''}. `+(picked.length?'He elegido esto en tu web y me gustaría que lo hablemos:':'He visto tu web y me gustaría que hablemos.')];
+  if(picked.length){L.push('',...picked.map(i=>`- ${all[i].n}: ${eur(all[i].p)}${all[i].u||''}`),'',`Presupuesto orientativo: ${eur(c.mon-c.dis+c.one)}${c.of?' con la oferta de Navidad':''}${c.mon?` (después ${eur(c.mon)}/mes)`:''}`)}
+  if(x.objs.length)L.push('','Me gustaría:',...x.objs.map(o=>'- '+o));
+  if(x.notas)L.push('',x.notas);
+  if(x.contacto)L.push('',`${x.canal==='llamada'?'Prefiero que me llames al':'Prefiero una videollamada, mi email es'} ${x.contacto} (${x.cuando})`);
+  return L.join('\n');
+}
+$('#f').addEventListener('change',e=>{if(e.target.name==='canal')hUI()});
+$('#f').addEventListener('submit',async e=>{e.preventDefault();
+  const k=hCanal(),h=HC[k],v=q=>$(q).value.trim(),err=(t,q)=>{$('#herr').textContent=t;$('#herr').hidden=false;$(q).focus()};
+  const x={canal:k,nombre:v('#n'),negocio:v('#b'),contacto:h.campo?v('#c'):'',notas:v('#m'),objs:picked.length?[]:$$('#f input[name=obj]:checked').map(i=>i.value)};
+  if(!x.nombre)return err('Dime tu nombre, para saber con quién hablo.','#n');
+  if(k==='llamada'&&x.contacto.replace(/\D/g,'').length<9)return err('Revisa el teléfono: parece que falta algún número.','#c');
+  if(k==='videollamada'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x.contacto))return err('Revisa el email: ahí te mando el enlace de la videollamada.','#c');
+  $('#herr').hidden=true;
+  const fecha=h.cita?$('#hd').value:'',dia=h.cita?$('#hd').selectedOptions[0].textContent:'',franja=h.cita?$('#hf').value:'';
+  x.cuando=h.cita?dia.toLowerCase()+(franja==='Cualquier hora'?'':', '+franja.toLowerCase()):'';
+  const m=hMsg(x),wa='https://wa.me/34636095622?text='+encodeURIComponent(m),ml=`mailto:${EMAIL}?subject=${encodeURIComponent('Hablemos · '+x.nombre)}&body=${encodeURIComponent(m)}`,n=picked.length,val=calc();
+  /* la ventana se abre antes de esperar al servidor, para que el navegador no la bloquee */
+  if(k==='whatsapp')window.open(wa,'_blank','noopener');
+  const btn=$('#hgo');btn.disabled=true;if(h.cita)btn.textContent='Enviando…';
+  const env=fetch(API+'/pedido',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({prev:window.__ped||'',itemIds:picked,nombre:x.nombre,negocio:x.negocio,contacto:x.contacto,canal:k,dia,fecha,franja,notas:[x.objs.length?'Le gustaría: '+x.objs.join('; '):'',x.notas].filter(Boolean).join('\n')})}).then(async r=>({s:r.status,d:await r.json().catch(()=>null)})).catch(()=>null);
+  let ok=true;
+  if(h.cita){const q=await env;if(q&&q.s>=400&&q.s<500){btn.disabled=false;btn.textContent=h.go;return err((q.d&&q.d.error)||'Revisa tus datos e inténtalo de nuevo.','#c')}ok=!!(q&&q.d&&q.d.ok&&q.d.avisado)}
+  env.then(q=>{if(q&&q.d&&q.d.ok&&q.d.id&&(q.d.oferta||!window.__ped))window.__ped=q.d.id;if(q&&q.d&&'quedan' in q.d){window.OFERTA.quedan=q.d.quedan;paintOferta()}});
+  btn.disabled=false;btn.textContent=h.go;
+  const nom=escHtml(x.nombre.split(' ')[0]),con=escHtml(x.contacto),cu=escHtml(x.cuando),Wa=`<a class="btn" href="${wa}" target="_blank" rel="noopener">`,Ml=`<a class="btn" href="${escHtml(ml)}">`;
+  const T={whatsapp:[`Sigue en WhatsApp, ${nom}`,`<p>Se ha abierto con tu mensaje escrito. Dale a enviar y te respondo en menos de 24 horas.</p><div class="hbt">${Wa}Abrir WhatsApp otra vez</a></div>`],
+    email:[`Tu email está escrito, ${nom}`,`<p>Dale a enviar desde tu correo y te respondo en menos de 24 horas.</p><div class="hbt">${Ml}Abrir el email otra vez</a></div>`],
+    llamada:[ok?`Te llamo yo, ${nom}`:`Falta un paso, ${nom}`,`<p>En menos de 24 horas te llamo al <b>${con}</b>. Has pedido: ${cu}.</p>`],
+    videollamada:[ok?`Nos vemos pronto, ${nom}`:`Falta un paso, ${nom}`,`<p>En menos de 24 horas te escribo a <b>${con}</b> para acordar la hora y mandarte el enlace de Google Meet. Has pedido: ${cu}.</p>`]}[k];
+  $('#hok').innerHTML=`<h3>${T[0]}</h3>${h.cita&&!ok?`<p class="hav">No he podido confirmar que tu solicitud haya llegado. Envíamela por WhatsApp y así queda segura.</p><div class="hbt">${Wa}Enviar por WhatsApp →</a></div>`:T[1]}<button type="button" class="lk" id="hre">Cambiar algo</button>`;
+  $('#f').hidden=true;$('#hok').hidden=false;$('#hok').focus({preventScroll:true});$('#hok').scrollIntoView({block:'center',behavior:'smooth'});
+  if(k==='email')$('#hok .hbt a').click();
+  if(window.mayTrack)window.mayTrack('conocernos_submit',{value:val.mon-val.dis+val.one,currency:'EUR',channel:k,items_count:n});
 });
-document.getElementById('ccopy').addEventListener('click',async e=>{if(!lastOrderMsg)return;
-  try{await navigator.clipboard.writeText(lastOrderMsg)}catch(err){const ta=document.createElement('textarea');ta.value=lastOrderMsg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}
-  e.target.textContent='Resumen copiado ✓';setTimeout(()=>{e.target.textContent='Copiar resumen'},2200)});
-document.getElementById('cform').addEventListener('focusin',()=>{const L=document.querySelectorAll('#csteps li');if(L[1])L[1].classList.add('on')});
+$('#hok').addEventListener('click',e=>{if(e.target.id==='hre'){$('#hok').hidden=true;$('#f').hidden=false;$('#n').focus()}});
+hUI();
 function render(){updFoot();try{renderCart()}catch(e){}if(mpBox)mpPaint();
   $$('.it[data-id],.sv-row[data-id]').forEach(it=>it.classList.toggle('pk',picked.includes(it.dataset.id)));
   $$('.sv-badge[data-cat]').forEach(el=>{const cnt=picked.filter(id=>id.startsWith('s'+el.dataset.cat+'-')).length;el.textContent=cnt;el.hidden=!cnt});
@@ -2441,7 +2318,7 @@ function render(){updFoot();try{renderCart()}catch(e){}if(mpBox)mpPaint();
   const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));
   $('#sum').textContent=picked.length?`${picked.length} ${picked.length>1?'servicios':'servicio'} · desde ${pt.join(' + ')}`:'';
   $('#bar').classList.toggle('show',picked.length>0);
-  $('#sel').hidden=!picked.length;$('#sel').innerHTML=picked.length?`Ya tienes <b>${picked.length} ${picked.length>1?'servicios':'servicio'}</b> en tu selección. Si es lo que buscas, no rellenes esto: <a href="#carrito">sigue desde tu selección →</a>`:'';
+  hSel();
   try{localStorage.setItem('may-sel3',JSON.stringify(picked))}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;const had=picked.includes(id);
@@ -2449,15 +2326,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)ret
   picked=had?picked.filter(i=>i!=id):[...picked,id];
   if(window.mayTrack&&all[id])window.mayTrack(had?'remove_from_cart':'add_to_cart',{item_id:id,item_name:all[id].n,value:all[id].p,currency:'EUR'});
   render()});
-let msg='';
-$('#f').addEventListener('submit',e=>{e.preventDefault();
-  const objs=$$('#f input[name="obj"]:checked').map(x=>x.value),quien=$('#fm').value,neg=$('#m').value.trim();
-  msg=`Hola May, soy ${$('#n').value}${$('#b').value?' ('+$('#b').value+')':''} y me gustaría pedirte un estudio a medida.\n\n`+(objs.length?'Qué quiero conseguir:\n'+objs.map(o=>'- '+o).join('\n')+'\n\n':'')+(quien?`Quién lleva ahora mi marketing: ${quien}\n\n`:'')+(neg?`Mi negocio: ${neg}\n\n`:'')+(picked.length?'En la web he marcado:\n'+picked.map(i=>'- '+all[i].n).join('\n')+'\n\n':'')+`Mi contacto: ${$('#c').value}`;
-  if(window.mayTrack)window.mayTrack('contact_submit',{page_path:location.pathname,items_count:picked.length});
-  $('#mailto').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Estudio a medida · May Social Media')}&body=${encodeURIComponent(msg)}`;$('#wa').href='https://wa.me/34636095622?text='+encodeURIComponent(msg);$('#out').style.display='block'});
-$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='Copiado ✓'}catch(err){e.target.textContent='No se pudo copiar'}});
-/* Los datos personales se escriben una sola vez: pasan de un formulario al otro */
-[['cn','n'],['cb','b'],['cc','c']].forEach(([x,y])=>{const p=document.getElementById(x),q=document.getElementById(y);p.addEventListener('input',()=>{q.value=p.value});q.addEventListener('input',()=>{p.value=q.value})});
 /* Enviar por email: en ordenador se elige el correo; en móvil se abre la app de correo */
 (()=>{const D=document.getElementById('maildlg');let cur=null;
   const close=()=>D.close();
@@ -2551,8 +2419,8 @@ const TITLES={
   'metodo-voice':'Método VOICE · Tu departamento de marketing y ventas externo · May Social Media',
   'como-trabajo':'Cómo trabajamos, Método VOICE y preguntas frecuentes · May Social Media',
   'sobre-mi':'Sobre May y el equipo · Método VOICE · May Social Media',
-  contacto:'Contacto y llamada gratis de 30 minutos · May Social Media',
-  carrito:'Conocernos y hablar del futuro de tu negocio · May Social Media'
+  contacto:'Hablemos: WhatsApp, llamada, videollamada o email · May Social Media',
+  carrito:'Tu selección · May Social Media'
 };
 const blocks=[...document.querySelectorAll('[data-page]')];
 const links=document.getElementById('links'),burger=document.getElementById('burger');
