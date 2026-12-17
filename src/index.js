@@ -38,7 +38,7 @@ const PAGE_SEO = {
     page: 'metodo-voice',
     name: 'Método VOICE',
     title: 'Método VOICE · Tu departamento de marketing y ventas externo · May Social Media',
-    description: 'No contrates solo a una persona: monta tu área de marketing, imagen, representación en eventos y ventas con todo un equipo dirigido por May por poco más que un empleado.',
+    description: 'No contrates solo a una persona: crea tu departamento externo de marketing, imagen, representación en eventos y ventas con un equipo dirigido por May por una inversión equivalente a un solo perfil interno.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/como-trabajo': {
@@ -73,7 +73,7 @@ const PAGE_SEO = {
 
 const FAQS = [
   ['¿Hay permanencia?', 'No. Los planes de redes son mensuales y puedes cancelarlos avisando con 15 días. Para ver resultados consistentes recomendamos un mínimo de 3 meses.'],
-  ['¿Qué es el Método VOICE y por qué renta frente a contratar un empleado?', 'Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Contratar a un empleado interno cuesta unos 2.000–2.400 €/mes con Seguridad Social y pagas, y una sola persona no domina redes, SEO, vídeo, eventos y ventas a la vez. Con May Social Media tienes tu representante y todo un equipo dirigido por May, sin costes laborales ni rotación.'],
+  ['¿Qué es el Método VOICE y qué ventajas ofrece frente a contratar un empleado interno?', 'Es nuestro sistema propio de marketing y ventas (Visibility, Outreach, Image, Conversion y Events). Incorporar un perfil interno supone entre 2.000 y 2.400 €/mes con Seguridad Social y pagas, y una sola persona difícilmente abarca redes, SEO, vídeo, eventos y ventas a la vez. Con May Social Media dispones de tu representante asignada y de un equipo multidisciplinar dirigido por May, con factura deducible y sin cargas laborales ni rotación.'],
   ['¿Trabaja May sola o con equipo?', 'May dirige personalmente la estrategia y supervisa cada cuenta. Para ejecutar con agilidad y resultados, cuenta con un equipo de especialistas formadas en el Método VOICE (contenido, diseño, vídeo, SEO, representación y comercial). En los planes de departamento siempre tienes una representante asignada y la dirección directa de May.'],
   ['¿También dais la cara en vídeos, eventos o llamadas comerciales?', 'Sí. Además de llevar redes y SEO, podemos actuar como portavoz en vídeo, representar a tu empresa en eventos, ferias o charlas, atender leads y llamadas comerciales, concertar citas y hacer visitas de venta.'],
   ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarnos tu material desde cualquier punto de España y lo editamos, o podemos desplazarnos a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto). También podemos grabar dando la cara como portavoz de tu marca.'],
@@ -290,7 +290,7 @@ Cuando hables de la agencia, explica con naturalidad que May dirige la estrategi
 Datos clave de May Social Media:
 - May es Técnico Superior en Marketing y Publicidad, fundadora y directora estratégica de May Social Media. Dirige cada cuenta y trabaja junto a un equipo de especialistas formadas bajo el **Método VOICE** para dar soporte integral. No nombres clientes concretos.
 - **Método VOICE** (Visibility, Outreach, Image, Conversion, Events): nuestra metodología propia para crear y operar el área de marketing y ventas de una pyme — combinando visibilidad (redes, SEO y Google), captación activa (leads, llamadas y prospección), imagen con portavoz en vídeo, conversión comercial y representación en eventos/ferias.
-- Gran ventaja económica del Método VOICE: contratar a un solo empleado interno en España cuesta unos 2.000–2.400 €/mes (sueldo, Seguridad Social y pagas) y una sola persona no domina vídeo, SEO, diseño, eventos y ventas; con May Social Media, por poco más (o menos) que un empleado, tienes tu representante asignada + todo un equipo + la dirección de May + un método probado, sin costes laborales ni rotación.
+- Gran ventaja económica del Método VOICE: incorporar un solo perfil interno en España supone entre 2.000 y 2.400 €/mes (salario, Seguridad Social y pagas) y una sola persona difícilmente domina vídeo, SEO, diseño, eventos y ventas a la vez; con May Social Media, por una inversión equivalente (o inferior) a un único puesto en plantilla, la empresa cuenta con representante asignada, un equipo multidisciplinar, la dirección estratégica de May y un método probado, en factura deducible y sin cargas laborales ni rotación.
 - Ofrece todos sus servicios online para negocios de toda España, y desplazamientos presenciales (grabación, eventos, ferias y visitas comerciales) habitualmente en Guadalajara y Madrid, y en toda España acordando presupuesto.
 - Primera llamada de 30 minutos gratis y sin compromiso. Propuesta con precio cerrado en 48 horas. Respuesta en menos de 24 horas.
 - Cómo funciona el carrito de la web: en la web NO se paga nada online ni por adelantado. El usuario selecciona los planes o servicios que le interesan y pasa directamente a **Conocernos y hablar del futuro de tu negocio** (sin pagar nada ahora), eligiendo cómo prefiere hablar con May: llamada telefónica en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp al 636 09 56 22 o email.
