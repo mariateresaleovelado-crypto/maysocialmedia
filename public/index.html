@@ -1734,14 +1734,14 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 @media(hover:hover){.nudge:hover{box-shadow:7px 7px 0 var(--acc)!important}}
 
 /* Texto de cada letra VOICE, más grande */
-.vq-tx{position:relative;z-index:1}
-.vq-big{position:absolute;left:-.06em;top:50%;transform:translateY(-52%);z-index:-1;font:italic 600 clamp(220px,24vw,420px)/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(247,168,196,.18);pointer-events:none;animation:vqbig .9s cubic-bezier(.2,1,.3,1) both}
+.vq-tx{position:relative;z-index:1;padding-left:clamp(0px,4.5vw,90px)}
+.vq-big{position:absolute;left:-.06em;top:50%;transform:translateY(-52%);z-index:-1;font:italic 600 clamp(300px,36vw,680px)/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(247,168,196,.2);pointer-events:none;animation:vqbig .9s cubic-bezier(.2,1,.3,1) both}
 @keyframes vqbig{from{opacity:0;transform:translateY(-46%) scale(.9)}to{opacity:1;transform:translateY(-52%)}}
 .vq-n{display:block;margin-bottom:14px;color:#cfaec1;font:600 14px/1 Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .vq-side .vq-k{font-size:clamp(14px,1vw,16px)!important}.vq-side .vq-k b{width:36px;height:36px;font-size:20px}
 .vq-side h3{font-size:clamp(52px,5.4vw,100px)!important;line-height:.95!important;margin:18px 0 18px!important}
 .vq-side p{font-size:clamp(19px,1.45vw,25px)!important;line-height:1.45!important;max-width:32ch!important;color:#f3d6e3!important}
-@media(max-width:600px){.vq-big{font-size:200px;left:auto;right:-10px}.vq-side h3{font-size:44px!important}.vq-side p{font-size:18px!important;max-width:none!important}.vq-n{font-size:12.5px}}
+@media(max-width:600px){.vq-tx{padding-left:0}.vq-big{font-size:240px;left:auto;right:-10px}.vq-side h3{font-size:44px!important}.vq-side p{font-size:18px!important;max-width:none!important}.vq-n{font-size:12.5px}}
 </style>
 </head>
 <body>
