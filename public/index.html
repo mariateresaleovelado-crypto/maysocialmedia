@@ -1304,6 +1304,11 @@ img{max-width:100%}
 .galx .gal figcaption small{font:600 13.5px/1.35 Figtree,sans-serif!important;color:var(--soft);margin-top:6px}
 @media(hover:hover){.galx .gal figure:hover{transform:rotate(0) translateY(-6px) scale(1.03);z-index:3;box-shadow:0 2px 3px rgba(53,16,44,.2),0 20px 32px rgba(53,16,44,.22)}}
 @media(max-width:700px){.galx .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;margin:4px 10px 16px;padding:28px 14px}.galx .gal figure{padding:7px 7px 10px}.galx .gal figcaption{font-size:22px!important}.galx .gal figcaption small{font-size:12px!important}}
+.dl-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px 32px;align-items:center;margin-top:18px;padding:clamp(20px,2.4vw,32px);background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--acc);animation:mphoja .4s cubic-bezier(.2,.9,.3,1.15) both}
+.dl-rb{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--acc);color:#fff;font:700 12px/1.2 Figtree,sans-serif;letter-spacing:.05em;text-transform:uppercase}.dl-r h3{font-size:clamp(28px,2.4vw,38px)!important;margin:10px 0 6px!important}.dl-r p{margin:0;color:var(--soft);font-size:16.5px;max-width:58ch}
+.dl-rp{text-align:right;white-space:nowrap}.dl-rp b{display:block;font:600 clamp(34px,3vw,46px)/1 Fraunces,Georgia,serif;color:var(--ink)}.dl-rp small{font-size:13.5px!important;color:var(--soft)}
+.dl-ra{display:flex;flex-direction:column;gap:10px}
+@media(max-width:900px){.dl-r{grid-template-columns:minmax(0,1fr)}.dl-rp{text-align:left}.dl-rp b{display:inline;margin:0 4px}.dl-ra .btn{width:100%}}
 /* Estudio a medida (contacto) y selector de correo */
 .fobj{border:0;padding:0;margin:0;min-width:0}.fobj legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fobj small{font-weight:400;color:var(--soft)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips label{display:block;position:relative;cursor:pointer}
@@ -1826,7 +1831,8 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
       <div class="dl-z tu"><h3>Tu mesa</h3><div class="dl-n" id="dla"></div><p class="dl-m" id="dlm"></p></div>
       <div class="dl-z eq"><h3>El equipo VOICE</h3><div class="dl-n" id="dlb"></div><p class="dl-v" id="dlv">Las tareas que delegues aparecerán aquí, con el especialista que se ocupa de cada una.</p></div>
     </div>
-    <div class="dl-f"><p id="dlt" role="status"></p><button type="button" class="btn" id="dlall">Delegar todo el área</button></div>
+    <div class="dl-f"><p id="dlt" role="status"></p><button type="button" class="btn gh" id="dlall">Delegar todo el área</button></div>
+    <div class="dl-r" id="dlr" hidden aria-live="polite"></div>
   </div>
 
   <div class="mv-block">
@@ -2190,7 +2196,17 @@ ver(0);
 /* tareas */
 const N=[['Publicar en redes','Redes sociales'],['Responder mensajes','Atención al cliente'],['Grabar y editar vídeos','Vídeo'],['Diseñar carteles','Diseño gráfico'],['Aparecer en Google','SEO y web'],['Buscar clientes nuevos','Comercial'],['Seguir los presupuestos','Comercial'],['Asistir a ferias','Representación']],A=$('#dla'),Bz=$('#dlb'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 A.innerHTML=N.map((n,i)=>`<button type="button" class="nt" data-n="${i}" style="--r:${[-2,1.5,-1,2.2,1,-2.2,1.8,-1.4][i]}deg">${n[0]}<small>${n[1]}</small></button>`).join('');
-const est=()=>{const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===8);$('#dlt').textContent=n===8?'Las 8 tareas están en manos del equipo VOICE.':n?`${n} de 8 tareas delegadas`:'Pulsa una tarea para delegarla';$('#dlm').textContent=n===8?'Solo queda lo importante: dirigir tu negocio y aprobar cada paso.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===8?'Volver a empezar':'Delegar todo el área'};
+/* recomendación según lo que se delega */
+const PV=n=>{const v=(typeof VOICE_PLANS!=='undefined'?VOICE_PLANS:[]).find(x=>x.id===n),p=(typeof PLANS!=='undefined'?PLANS:[]).find(x=>x.id===n),o=v||p;return o?{n:o.name,pr:String(o.price).replace(/\B(?=(\d{3})+$)/g,'.')}:{n:'',pr:''}};
+function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(!sel.length){box.hidden=true;return}
+ const has=a=>a.some(k=>sel.includes(k)),soloRedes=sel.every(k=>[0,2,3].includes(k));let id,txt,url;
+ if(has([1,5,6,7])){id='v-dedicado';txt='Incluye la atención a clientes, la captación y la representación en persona, además de todo el marketing.'}
+ else if(has([4])){id='v-voice';txt='Todo el marketing de tu empresa, más posicionamiento en Google e imagen con portavoz.'}
+ else if(soloRedes&&sel.length<=2){id='p-crece';txt='Para delegar solo el contenido, un plan de redes es suficiente. Si más adelante quieres delegar más, pasas a un plan VOICE.'}
+ else{id='v-direccion';txt='Toda la estrategia y la ejecución de tu marketing: redes, diseño, vídeo, web y campañas.'}
+ const q=PV(id),voice=id.startsWith('v-'),tareas=sel.sort((a,b)=>a-b).map(k=>N[k][0].toLowerCase()),msg=encodeURIComponent(`Hola May, me gustaría delegar estas tareas: ${tareas.join(', ')}. He visto que encaja el plan ${q.n}. ¿Podemos hablarlo?`);
+ box.innerHTML=`<div><span class="dl-rb">${sel.length===1?'Con esta tarea':'Con estas '+sel.length+' tareas'}, te encaja</span><h3>${q.n}</h3><p>${txt}</p></div><div class="dl-rp"><small>desde</small><b>${q.pr} €</b><small>/mes${voice?' · mínimo 3 meses':''}</small></div><div class="dl-ra"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Hablarlo con May →</a><a class="btn gh" href="${voice?'/planes#planes-voice':'/planes'}">Ver el plan</a></div>`;box.hidden=false}
+const est=()=>{rec();const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===8);$('#dlt').textContent=n===8?'Las 8 tareas están en manos del equipo VOICE.':n?`${n} de 8 tareas delegadas`:'Pulsa una tarea para delegarla';$('#dlm').textContent=n===8?'Solo queda lo importante: dirigir tu negocio y aprobar cada paso.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===8?'Volver a empezar':'Delegar todo el área'};
 function mueve(bs,a){const all=$$('.nt'),de=new Map(all.map(x=>[x,x.getBoundingClientRect()]));bs.forEach(x=>a.append(x));est();if(calm.matches)return;
  all.forEach(x=>{const o=de.get(x),d=x.getBoundingClientRect(),dx=o.left-d.left,dy=o.top-d.top;if(!dx&&!dy)return;const r=getComputedStyle(x).getPropertyValue('--r');x.style.zIndex=bs.includes(x)?3:1;x.animate([{transform:`translate(${dx}px,${dy}px) rotate(${r})`},{transform:`rotate(${r})`}],{duration:bs.includes(x)?520:300,delay:bs.length>1?bs.indexOf(x)*55:0,fill:'backwards',easing:'cubic-bezier(.3,.9,.3,1)'}).onfinish=()=>{x.style.zIndex=''}})}
 $('#dl').addEventListener('click',e=>{const x=e.target.closest('.nt');if(x){mueve([x],x.parentNode===A?Bz:A);x.focus({preventScroll:true})}});
