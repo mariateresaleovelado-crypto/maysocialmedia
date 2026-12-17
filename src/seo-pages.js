@@ -546,7 +546,7 @@ function buildLocalPage({
       <div class="kick">Qué hago por negocios en ${esc(city)}</div>
       <h2>Marketing pensado para <em>atraer clientes reales</em></h2>
     </div>
-    <a class="btn gh sm-btn" href="/servicios">Ver los 49 servicios →</a>
+    <a class="btn gh sm-btn" href="/servicios">Ver los 50 servicios →</a>
   </div>
   <p class="lead">${esc(localText)}</p>
   <div class="grid3">

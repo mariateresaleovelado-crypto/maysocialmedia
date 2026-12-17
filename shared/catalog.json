@@ -163,18 +163,19 @@
       "items": [
         ["Puesta en marcha de newsletter", 90, "", "Configuro Mailchimp o Brevo, plantilla y formulario de alta."],
         ["Newsletter mensual", 50, "/envío", "Redacción, diseño y envío a tu lista."],
-        ["Emails automáticos de bienvenida", 110, "", "Secuencia de 3 emails para nuevos suscriptores o clientes."]
+        ["Emails automáticos de bienvenida", 110, "", "Quien se apunta o te compra recibe 3 emails que le animan a volver. Te los dejo escritos, diseñados y funcionando en Mailchimp o Brevo."],
+        ["Newsletter + emails de bienvenida", 170, "", "La puesta en marcha y los 3 emails juntos. Por separado: 200 €."]
       ]
     },
     {
       "name": "Publicidad y presencia local",
       "text": "Que te encuentren.",
       "items": [
-        ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook: configuración, creatividades y seguimiento. La inversión en anuncios va aparte."],
-        ["Ficha de Google optimizada", 50, "", "Perfil de empresa en Google completo, con fotos y categorías, para salir en el mapa."],
+        ["Campaña de anuncios en Meta", 90, "/mes", "Instagram y Facebook, con diseño y seguimiento. Inversión aparte."],
+        ["Ficha de Google optimizada", 50, "", "Perfil completo, con fotos y categorías, para salir en el mapa."],
         ["Creación de tu web", 420, "", "Hasta 5 páginas, con estrategia y textos pensados para vender. El presupuesto se ajusta a la complejidad y al alcance de cada proyecto. Dominio y alojamiento aparte.", "desde"],
-        ["Mejora o rediseño de tu web", 290, "", "Más rápida, más fácil de usar y con textos que convierten visitas en contactos.", "desde"],
-        ["Campaña de anuncios en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en búsqueda de Google (inversión publicitaria aparte)."]
+        ["Mejora o rediseño de tu web", 290, "", "Más rápida, fácil de usar y con textos que consiguen contactos.", "desde"],
+        ["Campaña en Google Ads", 190, "/mes", "Configuración y gestión de anuncios en el buscador. Inversión aparte."]
       ]
     },
     {

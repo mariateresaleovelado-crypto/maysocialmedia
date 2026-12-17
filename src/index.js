@@ -24,7 +24,7 @@ const PAGE_SEO = {
     page: 'servicios',
     name: 'Servicios',
     title: 'Servicios de marketing, SEO, representación y ventas · May Social Media',
-    description: '12 áreas y 49 servicios con precios claros: estrategia, redes sociales, vídeo y portavoz, diseño, email, publicidad, SEO y web, eventos, representación, ventas y consultoría en toda España.',
+    description: '12 áreas y 50 servicios con precios claros: estrategia, redes sociales, vídeo y portavoz, diseño, email, publicidad, SEO y web, eventos, representación, ventas y consultoría en toda España.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/planes': {
