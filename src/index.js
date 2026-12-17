@@ -9,6 +9,7 @@
 // La clave GEMINI_API_KEY se guarda como secreto en Cloudflare, nunca en este código.
 import catalog from '../shared/catalog.json' with { type: 'json' };
 import { renderExtraSeoPage, SEO_PAGE_PATHS } from './seo-pages.js';
+import { avisoHtml } from './emails.js';
 
 const SITE_URL = 'https://maysocialmedia.es';
 
@@ -388,6 +389,8 @@ async function avisarPedido(env, p) {
     text
   };
   if (/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(p.contacto)) msg.replyTo = p.contacto;
+  // Si el diseño fallara, el aviso sale igualmente solo con texto
+  try { msg.html = avisoHtml(p, citaMeet(p)); } catch (err) { console.error(JSON.stringify({ event: 'aviso_html_error', id: p.id, message: String(err) })); }
   try {
     await env.AVISOS.send(msg);
     console.log(JSON.stringify({ event: 'aviso_ok', id: p.id }));
