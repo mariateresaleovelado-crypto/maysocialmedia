@@ -288,7 +288,7 @@ function waLink(text) {
 function renderPlanCards() {
   return `<div class="grid3">${catalog.plans.map(p => `
     <article class="card${p.top ? ' top' : ''}">
-      ${p.top ? '<span class="tag">El más elegido</span>' : ''}
+      ${p.top ? '<span class="tag">El que te recomiendo</span>' : ''}
       <h3>Plan ${esc(p.name)}</h3>
       <p style="margin:0">${esc(p.for)}</p>
       <div class="price">${p.price} €<small>${esc(p.per)}</small></div>
@@ -401,8 +401,8 @@ ${showProgress ? '<div class="rprog" id="rprog" aria-hidden="true"></div>' : ''}
   if(b&&l)b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 
   var nc=document.getElementById('ncart'),cc=document.getElementById('ccount'),toast=document.getElementById('ctoast'),tmsg=document.getElementById('ctoast-msg'),tt;
-  function getCart(){try{var a=JSON.parse(localStorage.getItem('may-sel')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-  function setCart(a){try{localStorage.setItem('may-sel',JSON.stringify(a))}catch(e){}}
+  function getCart(){try{var a=JSON.parse(localStorage.getItem('may-sel2')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function setCart(a){try{localStorage.setItem('may-sel2',JSON.stringify(a))}catch(e){}}
   function syncCartUI(animate){
     var sel=getCart();
     if(cc)cc.textContent=sel.length;
@@ -546,7 +546,7 @@ function buildLocalPage({
       <div class="kick">Qué hago por negocios en ${esc(city)}</div>
       <h2>Marketing pensado para <em>atraer clientes reales</em></h2>
     </div>
-    <a class="btn gh sm-btn" href="/servicios">Ver los 49 servicios →</a>
+    <a class="btn gh sm-btn" href="/servicios">Ver los 47 servicios →</a>
   </div>
   <p class="lead">${esc(localText)}</p>
   <div class="grid3">
@@ -707,7 +707,7 @@ const GUIDES = [
       </div>
 
       <h2 id="sin-tiempo">¿Sin tiempo para grabar o editar?</h2>
-      <p>Si ya tienes clips en el móvil, edito cada reel suelto por <strong>25 €</strong> (o <strong>pack de 4 reels por 85 €</strong> con cortes, subtítulos, música y portada, para toda España). Y si prefieres grabación presencial, voy media jornada a tu negocio con <strong>4 reels editados por 120 €</strong> en Guadalajara y Madrid, y también me desplazo a cualquier punto de España acordando presupuesto.</p>`
+      <p>Si ya tienes clips en el móvil, edito cada reel suelto por <strong>25 €</strong> (o <strong>pack de 4 reels por 85 €</strong> con cortes, subtítulos, música y portada, para toda España). Y si prefieres grabación presencial, voy media jornada a tu negocio con <strong>4 reels editados por 180 €</strong> en Guadalajara y Madrid, y también me desplazo a cualquier punto de España acordando presupuesto.</p>`
   },
   {
     slug: 'optimizar-ficha-google-negocio',
@@ -1013,7 +1013,7 @@ const LOCAL_PAGES = {
         pos: '50% 22%',
         priceLabel: 'Desde 130 €/mes',
         title: 'Gestión de redes y estrategia',
-        text: 'Calendario mensual, copies, programación, stories y community management en Instagram, TikTok o Facebook. Nada se publica sin tu visto bueno.',
+        text: 'Textos, hashtags y programación de 12 publicaciones al mes con tus fotos y vídeos. Con diseño, reels o respuesta a mensajes, tienes planes desde 149 €.',
         cartId: 's1-0',
         cartName: 'Gestión de una red social',
         cartPrice: 130
@@ -1086,18 +1086,18 @@ const LOCAL_PAGES = {
       {
         img: '/img/grabando.jpg',
         pos: '50% 25%',
-        priceLabel: 'Desde 120 €',
+        priceLabel: 'Desde 180 €',
         title: 'Grabación presencial + 4 reels',
         text: 'Media jornada grabando tu local, equipo y producto (Guadalajara y Madrid, y desplazamientos a toda España acordando presupuesto).',
         cartId: 's2-2',
         cartName: 'Grabación y edición en tu negocio',
-        cartPrice: 120
+        cartPrice: 180
       }
     ],
     faqs: [
       ['¿Cuánto cuesta editar reels para mi empresa?', 'Un reel suelto editado con tu material cuesta 25 € (cortes, subtítulos, música y portada), y el pack de 4 reels al mes cuesta 85 €. Para vídeo largo (YouTube o web, hasta 15 min) son 60 €. Precios sin IVA.'],
       ['¿Cómo te envío mis vídeos si estoy en otra ciudad de España?', 'Muy fácil: creamos una carpeta compartida en Google Drive (o por WhatsApp/WeTransfer) donde subes tus clips sin editar y yo te devuelvo los reels listos con guion de portada y copy sugerido.'],
-      ['¿También puedes venir a grabar a mi empresa?', 'Sí. En Guadalajara y Madrid media jornada de grabación + 4 reels editados cuesta 120 €, y puedo desplazarme a cualquier otra ciudad de España acordando un presupuesto cerrado.'],
+      ['¿También puedes venir a grabar a mi empresa?', 'Sí. En Guadalajara y Madrid media jornada de grabación + 4 reels editados cuesta 180 €, y puedo desplazarme a cualquier otra ciudad de España acordando un presupuesto cerrado.'],
       ['¿Me ayudas con las ideas y qué grabar?', 'Sí, antes de grabar te doy indicaciones sencillas de qué planos hacer con tu móvil (luz, encuadre y frases clave) para que el resultado quede profesional sin perder tiempo.']
     ],
     cfg
@@ -1123,7 +1123,7 @@ const LOCAL_PAGES = {
         pos: '50% 22%',
         priceLabel: 'Desde 130 €/mes',
         title: 'Gestión de redes y estrategia',
-        text: 'Calendario mensual, textos, programación, stories y respuesta a comentarios y mensajes en Instagram, TikTok o Facebook.',
+        text: 'Textos, hashtags y programación de 12 publicaciones al mes con tus fotos y vídeos. Con diseño, reels o respuesta a mensajes, tienes planes desde 149 €.',
         cartId: 's1-0',
         cartName: 'Gestión de una red social',
         cartPrice: 130
@@ -1131,12 +1131,12 @@ const LOCAL_PAGES = {
       {
         img: '/img/grabando.jpg',
         pos: '50% 22%',
-        priceLabel: '120 € · 4 reels',
+        priceLabel: '180 € · 4 reels',
         title: 'Grabación en tu negocio',
         text: 'Voy media jornada a tu local en Guadalajara o Corredor del Henares para grabar contenido real y entregarte 4 reels editados.',
         cartId: 's2-2',
         cartName: 'Grabación y edición en tu negocio',
-        cartPrice: 120
+        cartPrice: 180
       },
       {
         img: '/img/tab-publicidad.jpg?v=3',
@@ -1151,7 +1151,7 @@ const LOCAL_PAGES = {
     ],
     faqs: [
       ['¿Te desplazas a grabar a negocios de toda Guadalajara?', 'Sí, voy en persona a Guadalajara capital, Azuqueca de Henares, Alovera, Cabanillas del Campo, Marchamalo y alrededores del Corredor del Henares.'],
-      ['¿Cuánto cuesta llevar las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), 299 €/mes con reels editados (Plan Crecimiento) y 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 120 €.'],
+      ['¿Cuánto cuesta llevar las redes sociales de un negocio en Guadalajara?', 'Los planes mensuales empiezan en 149 €/mes sin permanencia (Plan Esencial), 299 €/mes con reels editados (Plan Crecimiento) y 549 €/mes para marketing completo (Marketing 360). También puedes contratar grabación y 4 reels sueltos por 180 €.'],
       ['¿Hay permanencia en los planes?', 'No. Puedes cancelar o cambiar de plan avisando con 15 días de antelación.'],
       ['¿Apruebo el contenido antes de publicarlo?', 'Siempre. Te envío el calendario y las piezas para que les des el visto bueno antes de salir en tus redes.']
     ],
@@ -1176,19 +1176,19 @@ const LOCAL_PAGES = {
       {
         img: '/img/grabando.jpg',
         pos: '50% 22%',
-        priceLabel: '120 € · 4 reels',
+        priceLabel: '180 € · 4 reels',
         title: 'Grabación de reels en Madrid',
         text: 'Media jornada grabando en tu local de Madrid o Corredor del Henares con entrega de 4 reels editados, subtítulos y portada.',
         cartId: 's2-2',
         cartName: 'Grabación y edición en tu negocio',
-        cartPrice: 120
+        cartPrice: 180
       },
       {
         img: '/img/plan-redes.jpg?v=2',
         pos: '50% 22%',
         priceLabel: 'Desde 130 €/mes',
         title: 'Gestión mensual y community',
-        text: 'Estrategia, calendario, diseño de carruseles, stories y respuesta cercana a tus seguidores y posibles clientes.',
+        text: 'Textos, hashtags y programación de 12 publicaciones al mes con tus fotos y vídeos. Con diseño, reels o respuesta a mensajes, tienes planes desde 149 €.',
         cartId: 's1-0',
         cartName: 'Gestión de una red social',
         cartPrice: 130
@@ -1206,7 +1206,7 @@ const LOCAL_PAGES = {
     ],
     faqs: [
       ['¿En qué zonas de Madrid grabas contenido presencial?', 'Me desplazo tanto a Madrid capital como al Corredor del Henares (Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando) y municipios cercanos.'],
-      ['¿Puedo contratar solo la grabación y edición de reels en Madrid?', 'Sí. El servicio de grabación en tu negocio (media jornada) con 4 reels editados cuesta 120 € (sin IVA), y si prefieres enviarme tus propios vídeos, el pack de 4 reels editados cuesta 85 €.'],
+      ['¿Puedo contratar solo la grabación y edición de reels en Madrid?', 'Sí. El servicio de grabación en tu negocio (media jornada) con 4 reels editados cuesta 180 € (sin IVA), y si prefieres enviarme tus propios vídeos, el pack de 4 reels editados cuesta 85 €.'],
       ['¿También gestionas campañas de anuncios en Instagram y Facebook?', 'Sí, está incluido en el Plan Marketing 360 (549 €/mes) o como servicio independiente (90 €/mes de gestión; la inversión publicitaria la pagas directamente a Meta).'],
       ['¿Cómo empezamos?', 'Hacemos una llamada gratis de 30 minutos para conocer tu negocio y en 48 horas recibes una propuesta clara con precio cerrado y sin permanencia.']
     ],

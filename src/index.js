@@ -24,7 +24,7 @@ const PAGE_SEO = {
     page: 'servicios',
     name: 'Servicios',
     title: 'Servicios de marketing, SEO, representación y ventas · May Social Media',
-    description: '12 áreas y 49 servicios con precios claros: estrategia, redes sociales, vídeo y portavoz, diseño, email, publicidad, SEO y web, eventos, representación, ventas y consultoría en toda España.',
+    description: '12 áreas y 47 servicios con precios claros: estrategia, redes sociales, vídeo y portavoz, diseño, email, publicidad, SEO y web, eventos, representación, ventas y consultoría en toda España.',
     robots: 'index, follow, max-image-preview:large'
   },
   '/planes': {
@@ -268,7 +268,7 @@ function buildCatalogText({ plans, voicePlans = [], packs, cats }) {
     .map(p => `- ${p.name}: ${p.price} €. ${p.text}`)
     .join('\n');
   const catsTxt = cats
-    .map(c => `${c.name}:\n` + c.items.map(([n, pr, u, d]) => `  - ${n}: ${pr} €${u ? ' ' + u : ''}. ${d}`).join('\n'))
+    .map(c => `${c.name}:\n` + c.items.map(([n, pr, u, d]) => `  - ${n}: ${c.consult ? 'desde ' : ''}${pr} €${u ? ' ' + u : ''}. ${d}`).join('\n'))
     .join('\n');
   return `PLANES MENSUALES DE REDES Y CONTENIDO (sin permanencia):\n${planesTxt}\n\nPLANES DE DIRECCIÓN, VENTAS Y DEPARTAMENTO · MÉTODO VOICE (plazas limitadas, bajo entrevista previa):\n${voiceTxt}\n\nPACKS DE PAGO ÚNICO:\n${packsTxt}\n\nSERVICIOS SUELTOS:\n${catsTxt}`;
 }
@@ -297,7 +297,7 @@ Datos clave de May Social Media:
 - Planes de redes sin permanencia (aviso con 15 días; mínimo recomendado 3 meses). Planes Método VOICE: plazas limitadas bajo entrevista y estudio previo.
 - Nada se publica sin la aprobación del cliente.
 - La inversión en anuncios la paga el cliente directamente a Meta o Google; la gestión la hace May Social Media.
-- Oferta de Navidad: 20 % de descuento el primer mes en planes mensuales de redes para los 5 primeros negocios.
+- Oferta de Navidad: 20 % de descuento el primer mes en planes mensuales de redes para los 5 primeros negocios, hasta el 31 de enero de 2027.
 - Precios sin IVA. No digas que la agencia es nueva ni que está empezando.
 - Contacto: WhatsApp y teléfono 636 09 56 22, email hola@maysocialmedia.es.
 
