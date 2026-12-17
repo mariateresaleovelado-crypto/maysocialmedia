@@ -9,8 +9,8 @@
       "items": [
         "1 red social (Instagram, TikTok o Facebook)",
         "8 publicaciones al mes (posts y carruseles)",
+        "1 reel editado al mes",
         "Calendario de contenidos mensual",
-        "Respuesta a comentarios",
         "Informe mensual sencillo"
       ]
     },
@@ -69,7 +69,7 @@
       "per": "/mes",
       "top": true,
       "badge": "Marketing + ventas",
-      "for": "Por una inversión equivalente a la de un solo empleado, cuentas con marketing, representación y área de ventas.",
+      "for": "Por una inversión equivalente a la de un solo empleado, cuentas con un equipo de especialistas, representante y área de ventas.",
       "items": [
         "Todo lo del plan Dirección de Marketing",
         "Representación de tu marca en 1–2 eventos o ferias al mes",
@@ -100,7 +100,7 @@
       "id": "k-arranque",
       "name": "Pack Arranque",
       "price": 199,
-      "text": "Auditoría de tus redes, estrategia de contenidos, bio y perfil optimizados, 10 plantillas de diseño y calendario del primer mes. Ideal para lanzarte o empezar de cero."
+      "text": "Auditoría de tus redes, estrategia de contenidos con presentación, bio y perfil optimizados, 10 plantillas de diseño y calendario del primer mes. Ideal para lanzarte o empezar de cero."
     },
     {
       "id": "k-lanza",
@@ -115,7 +115,7 @@
       "text": "Antes de publicar, pensar.",
       "items": [
         ["Auditoría de redes sociales", 49, "", "Reviso tus perfiles y te entrego un informe con qué funciona, qué no y qué cambiar."],
-        ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos medibles."],
+        ["Estrategia de redes sociales", 120, "", "Público, tono, tipos de contenido, frecuencia y objetivos. Te la explico en una presentación para que la entiendas y puedas aplicarla."],
         ["Plan de marketing completo", 290, "", "Análisis del negocio y la competencia, DAFO, objetivos, canales y plan de acciones a 6 meses."],
         ["Calendario editorial", 60, "/mes", "Todo el mes planificado: qué se publica, cuándo y dónde."]
       ]
@@ -135,7 +135,7 @@
       "items": [
         ["Edición de reel", 25, "", "Con tu material: cortes, subtítulos, música y portada."],
         ["Pack de 4 reels", 85, "", "Cuatro reels editados para el mes."],
-        ["Grabación y edición en tu negocio", 180, "", "Media jornada grabando en tu local y 4 reels editados. Guadalajara y Madrid; para el resto de España, te paso presupuesto."],
+        ["Grabación y edición en tu negocio", 180, "", "Media jornada grabando en tu local y 4 reels editados. Disponible en Guadalajara y Madrid; en el resto de España se valora el desplazamiento."],
         ["Edición de vídeo largo", 60, "", "Para YouTube o tu web, hasta 15 minutos."]
       ]
     },
@@ -143,9 +143,9 @@
       "name": "Diseño gráfico",
       "text": "Que tu marca se reconozca.",
       "items": [
-        ["Diseño de logotipo", 90, "", "Dos propuestas y dos rondas de cambios."],
-        ["Identidad visual básica", 180, "", "Logo, paleta de colores, tipografías y guía de uso."],
-        ["10 plantillas editables en Canva", 70, "", "Para que puedas publicar tú también con coherencia."],
+        ["Diseño de logotipo", 25, "", "A tu gusto, con todos los cambios que necesites hasta que lo veas tuyo."],
+        ["Identidad visual básica", 100, "", "Logo, paleta de colores, tipografías y guía de uso."],
+        ["10 plantillas editables en Canva", 90, "", "Para que puedas publicar tú también con coherencia."],
         ["Flyer, cartel o tarjeta", 30, "", "Impresión o digital, listo para usar."]
       ]
     },
