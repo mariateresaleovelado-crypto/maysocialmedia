@@ -294,7 +294,7 @@ function renderPlanCards() {
       <div class="price">${p.price} €<small>${esc(p.per)}</small></div>
       <ul>${p.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
       <div class="plan-actions">
-        <button type="button" class="btn add-btn" data-cart-id="${esc(p.id)}" data-cart-name="Plan ${esc(p.name)}" data-cart-price="${p.price}" aria-pressed="false">+ Añadir al carrito</button>
+        <button type="button" class="btn add-btn" data-cart-id="${esc(p.id)}" data-cart-name="Plan ${esc(p.name)}" data-cart-price="${p.price}" data-cart-label="+ Añadir a mi selección" aria-pressed="false">+ Añadir a mi selección</button>
         <a class="plan-link" href="/planes">Ver comparativa completa →</a>
       </div>
     </article>`).join('')}</div>`;
@@ -319,8 +319,7 @@ function renderLayout({ path, title, description, image = `${SITE_URL}/og-logo.j
   const canonical = `${SITE_URL}${path}`;
   const safeCfg = JSON.stringify({
     ga4: cfg.ga4 || '',
-    clarity: cfg.clarity || '',
-    stripeReady: Boolean(cfg.stripeReady)
+    clarity: cfg.clarity || ''
   }).replace(/</g, '\\u003c');
   const isOgLogo = image === `${SITE_URL}/og-logo.jpg`;
 
@@ -377,11 +376,11 @@ ${showProgress ? '<div class="rprog" id="rprog" aria-hidden="true"></div>' : ''}
     <a href="/#catalogo">Catálogo</a>
     <a href="/contacto">Hablemos</a>
   </div>
-  <a class="ncart" id="ncart" href="/carrito" aria-label="Ver el carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a>
+  <a class="ncart" id="ncart" href="/carrito" aria-label="Ver mi selección y conocernos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="ccount">0</span></a>
   <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></nav>
 <main>${body}</main>
-<div class="ctoast" id="ctoast" role="status" aria-live="polite"><span id="ctoast-msg">Añadido al carrito ✓</span><a href="/carrito">Ver carrito →</a></div>
+<div class="ctoast" id="ctoast" role="status" aria-live="polite"><span id="ctoast-msg">Añadido a tu selección ✓</span><a href="/carrito">Ver selección →</a></div>
 <footer><div class="wrap fgrid">
   <a class="logo" href="/"><img src="/logo.png" alt="May Social Media" style="height:40px"></a>
   <div class="flinks" aria-label="Enlaces SEO y servicios en toda España">
@@ -415,7 +414,7 @@ ${showProgress ? '<div class="rprog" id="rprog" aria-hidden="true"></div>' : ''}
       var on=sel.indexOf(btn.dataset.cartId)!==-1;
       btn.classList.toggle('on',on);
       btn.setAttribute('aria-pressed',on);
-      btn.textContent=on?'✓ Añadido al carrito':(btn.dataset.cartLabel||'+ Añadir al carrito');
+      btn.textContent=on?'✓ En tu selección':(btn.dataset.cartLabel||'+ Añadir a mi selección');
     });
   }
   syncCartUI(false);
@@ -547,7 +546,7 @@ function buildLocalPage({
       <div class="kick">Qué hago por negocios en ${esc(city)}</div>
       <h2>Marketing pensado para <em>atraer clientes reales</em></h2>
     </div>
-    <a class="btn gh sm-btn" href="/servicios">Ver los 27 servicios →</a>
+    <a class="btn gh sm-btn" href="/servicios">Ver los 49 servicios →</a>
   </div>
   <p class="lead">${esc(localText)}</p>
   <div class="grid3">
@@ -562,7 +561,7 @@ function buildLocalPage({
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.text)}</p>
           <div class="fcard-foot">
-            <button type="button" class="btn sm-btn add-btn" data-cart-id="${esc(p.cartId)}" data-cart-name="${esc(p.cartName)}" data-cart-price="${p.cartPrice}" data-cart-label="+ Añadir al carrito" aria-pressed="false">+ Añadir al carrito</button>
+            <button type="button" class="btn sm-btn add-btn" data-cart-id="${esc(p.cartId)}" data-cart-name="${esc(p.cartName)}" data-cart-price="${p.cartPrice}" data-cart-label="+ Añadir a mi selección" aria-pressed="false">+ Añadir a mi selección</button>
           </div>
         </div>
       </article>`).join('')}
@@ -575,9 +574,9 @@ function buildLocalPage({
       <div class="kick">Precios claros</div>
       <h2>Planes mensuales <em>sin permanencia</em></h2>
     </div>
-    <a class="btn gh sm-btn" href="/carrito">Ir a mi carrito →</a>
+    <a class="btn gh sm-btn" href="/carrito">Ver mi selección →</a>
   </div>
-  <p class="lead">Añade tu plan directamente al carrito o combínalo con servicios sueltos. Precios sin IVA y 20 % dto. el primer mes con la oferta de Navidad (5 plazas).</p>
+  <p class="lead">Añade tu plan o combínalo con servicios sueltos sin pagar nada ahora y pasamos a conocernos para hablar del futuro de tu negocio. Precios sin IVA y 20 % dto. el primer mes con la oferta de Navidad (5 plazas).</p>
   ${renderPlanCards()}
 </div></section>
 
@@ -945,7 +944,7 @@ function renderBlogArticle(g, cfg) {
           <strong>${esc(g.promo.price)}</strong>
         </div>
         <p>${esc(g.promo.text)}</p>
-        <button type="button" class="btn sm-btn add-btn" data-cart-id="${esc(g.promo.cartId)}" data-cart-name="${esc(g.promo.cartName)}" data-cart-price="${g.promo.cartPrice}" data-cart-label="+ Añadir al carrito" aria-pressed="false">+ Añadir al carrito</button>
+        <button type="button" class="btn sm-btn add-btn" data-cart-id="${esc(g.promo.cartId)}" data-cart-name="${esc(g.promo.cartName)}" data-cart-price="${g.promo.cartPrice}" data-cart-label="+ Añadir a mi selección" aria-pressed="false">+ Añadir a mi selección</button>
         <a class="plan-link" href="/servicios">Ver todos los servicios →</a>
       </div>
     </div>` : ''}

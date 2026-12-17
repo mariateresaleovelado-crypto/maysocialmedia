@@ -96,28 +96,31 @@
     var st = document.createElement('style');
     st.id = 'may-ck-css';
     st.textContent =
-      '.may-ck{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:95;width:min(980px,calc(100vw - 28px));background:var(--card,#fff);color:var(--ink,#35102c);border:1.5px solid var(--ink,#35102c);border-radius:16px;padding:18px 22px;box-shadow:0 16px 40px -16px rgba(53,16,44,.28),6px 6px 0 var(--acc,#c2185b);font:14.5px/1.5 Figtree,system-ui,sans-serif;animation:mayCkIn .24s ease}' +
+      '.may-ck{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;box-sizing:border-box;width:min(980px,calc(100vw - 28px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card,#fff);color:var(--ink,#35102c);border:1.5px solid var(--ink,#35102c);border-radius:16px;padding:18px 22px;box-shadow:0 16px 40px -16px rgba(53,16,44,.28),6px 6px 0 var(--acc,#c2185b);font:14.5px/1.5 Figtree,system-ui,sans-serif;animation:mayCkIn .24s ease}' +
+      '.may-ck *{box-sizing:border-box}' +
       '@keyframes mayCkIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}' +
-      '.may-ck-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}' +
+      '.may-ck-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}' +
       '.may-ck-txt{flex:1 1 420px;min-width:0}' +
       '.may-ck-txt b{display:block;font:600 17px/1.2 Fraunces,Georgia,serif;color:var(--ink,#35102c);margin-bottom:4px}' +
-      '.may-ck-txt p{margin:0;color:var(--soft,#7b5470);font-size:13.8px}' +
+      '.may-ck-txt p{margin:0;color:var(--soft,#7b5470);font-size:13.8px;line-height:1.45}' +
       '.may-ck-bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:none}' +
-      '.may-ck-bt button{min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink,#35102c);font:600 13.8px Figtree,system-ui,sans-serif;cursor:pointer;transition:transform .14s,background .14s}' +
-      '.may-ck-bt button:hover{transform:translateY(-1px)}' +
+      '.may-ck-bt button,.may-ck-save button{min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink,#35102c);font:600 13.8px Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-align:center;transition:transform .14s,background .14s}' +
+      '.may-ck-bt button:hover,.may-ck-save button:hover{transform:translateY(-1px)}' +
       '.may-ck-ok{background:var(--deep,#35102c);color:#fff}' +
       '.may-ck-no{background:var(--card,#fff);color:var(--ink,#35102c)}' +
       '.may-ck-cfg{background:transparent!important;border-color:var(--line,#ecc8d6)!important;color:var(--soft,#7b5470)!important}' +
       '.may-ck-cfg:hover{color:var(--ink,#35102c)!important;border-color:var(--ink,#35102c)!important}' +
-      '.may-ck-panel{margin-top:14px;padding-top:14px;border-top:1px solid var(--line,#ecc8d6);display:grid;gap:10px}' +
+      '.may-ck-panel{margin-top:14px;padding-top:14px;border-top:1px solid var(--line,#ecc8d6);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}' +
       '.may-ck-panel[hidden]{display:none!important}' +
-      '.may-ck-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 13px;border-radius:11px;background:var(--pk2,#fde6ee);border:1px solid var(--line,#ecc8d6)}' +
-      '.may-ck-opt div{min-width:0}.may-ck-opt strong{display:block;font-size:14px;color:var(--ink,#35102c)}' +
-      '.may-ck-opt small{display:block;font-size:12.5px;color:var(--soft,#7b5470)}' +
-      '.may-ck-opt input{width:19px;height:19px;accent-color:var(--acc,#c2185b);flex:none;cursor:pointer}' +
-      '.may-ck-lock{font-size:12px;font-weight:700;color:var(--acc,#c2185b);white-space:nowrap}' +
+      '.may-ck-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:11px;background:var(--pk2,#fde6ee);border:1px solid var(--line,#ecc8d6);font-weight:400;font-size:14px;max-width:100%}' +
+      '.may-ck-opt>div{min-width:0;flex:1}' +
+      '.may-ck-opt strong{display:block;font-size:14px;line-height:1.3;font-weight:700;color:var(--ink,#35102c);margin-bottom:2px}' +
+      '.may-ck-opt small{display:block;font-size:12.5px;line-height:1.4;font-weight:400;color:var(--soft,#7b5470);overflow-wrap:break-word}' +
+      '.may-ck-opt input{width:20px;height:20px;margin:0;accent-color:var(--acc,#c2185b);flex:none;cursor:pointer}' +
+      '.may-ck-lock{flex:none;display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--acc,#c2185b);background:var(--card,#fff);border:1px solid var(--line,#ecc8d6);border-radius:999px;padding:4px 10px;white-space:nowrap}' +
       '.may-ck-save{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}' +
-      '@media(max-width:640px){.may-ck{bottom:10px;padding:16px}.may-ck-bt{width:100%}.may-ck-bt button{flex:1 1 auto}}';
+      '@media(max-width:640px){.may-ck{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px));padding:15px 14px;border-radius:14px;box-shadow:0 16px 40px -16px rgba(53,16,44,.28),4px 4px 0 var(--acc,#c2185b)}.may-ck-row{gap:14px}.may-ck-txt{flex:1 1 100%}.may-ck-bt{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.may-ck-bt button{width:100%;padding:0 12px;font-size:13.5px}.may-ck-bt .may-ck-ok{grid-column:1/-1}.may-ck-save button{width:100%;min-height:42px}}' +
+      '@media(max-width:480px){.may-ck-opt{padding:11px 12px;gap:10px}.may-ck-opt-lock{flex-direction:column;align-items:flex-start;gap:8px}.may-ck-opt-lock>div{width:100%;flex:none}}';
     document.head.appendChild(st);
   }
 
@@ -144,15 +147,15 @@
           '<p>Utilizamos cookies propias y de terceros con fines analíticos para mejorar tu experiencia de navegación y conocer qué contenidos te resultan más útiles. Puedes aceptar todas las cookies, rechazar las no esenciales o configurar tus preferencias.</p>' +
         '</div>' +
         '<div class="may-ck-bt">' +
-          '<button type="button" class="may-ck-cfg" data-ck="toggle">Configurar</button>' +
+          '<button type="button" class="may-ck-cfg" data-ck="toggle" aria-expanded="' + (openPrefs ? 'true' : 'false') + '" aria-controls="may-ck-panel">Configurar</button>' +
           '<button type="button" class="may-ck-no" data-ck="reject">Rechazar</button>' +
           '<button type="button" class="may-ck-ok" data-ck="accept">Aceptar todas</button>' +
         '</div>' +
       '</div>' +
       '<div class="may-ck-panel" id="may-ck-panel"' + (openPrefs ? '' : ' hidden') + '>' +
-        '<div class="may-ck-opt"><div><strong>Cookies técnicas o necesarias</strong><small>Imprescindibles para el funcionamiento básico de la web y recordar tu carrito.</small></div><span class="may-ck-lock">Siempre activas</span></div>' +
+        '<div class="may-ck-opt may-ck-opt-lock"><div><strong>Cookies técnicas o necesarias</strong><small>Imprescindibles para el funcionamiento básico de la web y recordar tu carrito.</small></div><span class="may-ck-lock">Siempre activas</span></div>' +
         '<label class="may-ck-opt" style="cursor:pointer"><div><strong>Cookies analíticas</strong><small>Nos permiten medir visitas y clics de forma anónima (Google Analytics y Microsoft Clarity) para mejorar la web.</small></div><input type="checkbox" id="may-ck-an"' + (analyticsOn ? ' checked' : '') + '></label>' +
-        '<div class="may-ck-save"><button type="button" class="may-ck-ok" data-ck="save" style="min-height:38px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink,#35102c);font:600 13.5px Figtree,sans-serif;cursor:pointer">Guardar preferencias</button></div>' +
+        '<div class="may-ck-save"><button type="button" class="may-ck-ok" data-ck="save">Guardar preferencias</button></div>' +
       '</div>';
 
     box.addEventListener('click', function (e) {
@@ -161,7 +164,10 @@
       var act = b.dataset.ck;
       if (act === 'toggle') {
         var p = document.getElementById('may-ck-panel');
-        if (p) p.hidden = !p.hidden;
+        if (p) {
+          p.hidden = !p.hidden;
+          b.setAttribute('aria-expanded', String(!p.hidden));
+        }
         return;
       }
       if (act === 'accept') {

@@ -4,7 +4,7 @@
 //   con metadatos SEO propios y datos estructurados JSON-LD generados desde shared/catalog.json
 // - Sirve la web estática desde public/ (Cloudflare Workers Static Assets)
 // - Expone /data.js generado desde shared/catalog.json (fuente única de verdad)
-// - Atiende el asistente IA (/api/chat), la oferta (/api/oferta) y pedidos (/api/pedido)
+// - Atiende el asistente IA (/api/chat), la oferta (/api/oferta) y solicitudes para conocernos (/api/pedido)
 //   manteniendo compatibilidad con las rutas anteriores (/oferta, /pedido y POST /).
 // La clave GEMINI_API_KEY se guarda como secreto en Cloudflare, nunca en este código.
 import catalog from '../shared/catalog.json' with { type: 'json' };
@@ -64,9 +64,9 @@ const PAGE_SEO = {
   },
   '/carrito': {
     page: 'carrito',
-    name: 'Carrito',
-    title: 'Tu presupuesto · May Social Media',
-    description: 'Revisa los planes y servicios seleccionados en tu presupuesto de May Social Media.',
+    name: 'Tu selección',
+    title: 'Conocernos y hablar del futuro de tu negocio · May Social Media',
+    description: 'Revisa los planes y servicios seleccionados sin pagar nada ahora y pasa a conocernos para hablar del futuro de tu negocio por llamada en menos de 24 h, videollamada gratis de 30 min, WhatsApp o email.',
     robots: 'noindex, follow'
   }
 };
@@ -79,9 +79,9 @@ const FAQS = [
   ['¿Quién hace las fotos y los vídeos?', 'Puedes enviarnos tu material desde cualquier punto de España y lo editamos, o podemos desplazarnos a grabar a tu negocio (habitualmente en Guadalajara y Madrid, y a cualquier punto de España acordando presupuesto). También podemos grabar dando la cara como portavoz de tu marca.'],
   ['¿La publicidad está incluida?', 'La gestión de las campañas sí, en Marketing 360, en los planes Método VOICE o como servicio aparte (Meta Ads y Google Ads). La inversión publicitaria la pagas tú directamente a la plataforma.'],
   ['¿Tengo que aprobar lo que se publica?', 'Sí. Te enviamos el calendario y el contenido antes de publicarlo y no sale nada sin tu visto bueno.'],
-  ['¿Puedo combinar un plan con servicios sueltos?', 'Claro. Añade a tu presupuesto lo que quieras y te preparamos una propuesta conjunta.'],
+  ['¿Puedo combinar un plan con servicios sueltos?', 'Claro. Añade a tu selección lo que te interese y, sin pagar nada ahora, pasamos a conocernos y hablar del futuro de tu negocio por llamada en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp o email.'],
   ['¿Trabajáis en toda España?', 'Sí. Ofrecemos todos los servicios online para negocios de toda España, y además nos desplazamos para grabaciones, eventos, ferias y visitas presenciales en Guadalajara, Madrid o cualquier punto del país acordando presupuesto.'],
-  ['¿Qué necesito para empezar?', 'Solo la llamada gratis de 30 minutos. Si buscas montar tu departamento con el Método VOICE, hacemos primero un estudio rápido de tu empresa y te presentamos una propuesta a medida en 48 horas.']
+  ['¿Qué necesito para empezar?', 'No tienes que pagar nada ahora ni hacer ningún pago online en la web. Selecciona los servicios que te interesen (si quieres) y pasamos a conocernos en una llamada en menos de 24 h, una videollamada gratis de 30 minutos, WhatsApp o email; después te enviamos una propuesta clara y cerrada en 48 horas.']
 ];
 
 function buildOfferCatalog({ plans, voicePlans = [], packs, cats }) {
@@ -224,8 +224,7 @@ function renderSeoHtml(html, pathname, seo, cfg = {}) {
   const d = escAttr(seo.description);
   const safeCfg = JSON.stringify({
     ga4: cfg.ga4 || '',
-    clarity: cfg.clarity || '',
-    stripeReady: Boolean(cfg.stripeReady)
+    clarity: cfg.clarity || ''
   }).replace(/</g, '\\u003c');
   const jsonLd = `<script>window.__MAY_CFG=${safeCfg};</script>\n<script type="application/ld+json">${buildJsonLd(pathname, seo)}</script>`;
   return html
@@ -244,76 +243,19 @@ function renderSeoHtml(html, pathname, seo, cfg = {}) {
 
 function buildCatalogIndex({ plans, packs, cats }) {
   const idx = {};
-  plans.forEach(p => { idx[p.id] = { name: `Plan ${p.name}`, price: p.price, monthly: true }; });
-  packs.forEach(p => { idx[p.id] = { name: p.name, price: p.price, monthly: false }; });
+  plans.forEach(p => { idx[p.id] = { id: p.id, name: `Plan ${p.name}`, price: p.price, monthly: true }; });
+  packs.forEach(p => { idx[p.id] = { id: p.id, name: p.name, price: p.price, monthly: false }; });
   cats.forEach((c, ci) => {
     if (c.consult) return;
     c.items.forEach((it, ii) => {
-      idx[`s${ci}-${ii}`] = { name: it[0], price: it[1], monthly: it[2] === '/mes' };
+      const id = `s${ci}-${ii}`;
+      idx[id] = { id, name: it[0], price: it[1], monthly: it[2] === '/mes' };
     });
   });
   return idx;
 }
 
 const CATALOG_INDEX = buildCatalogIndex(catalog);
-
-async function createStripeCheckoutSession({ secretKey, items, orderId, customerEmail, customerName, business, applyDiscount, origin }) {
-  const hasMonthly = items.some(it => it.monthly);
-  const params = new URLSearchParams();
-  params.set('mode', hasMonthly ? 'subscription' : 'payment');
-  params.set('locale', 'es');
-  params.set('success_url', `${origin}/carrito?pago=ok&pedido=${encodeURIComponent(orderId)}`);
-  params.set('cancel_url', `${origin}/carrito?pago=cancelado&pedido=${encodeURIComponent(orderId)}`);
-  params.set('metadata[order_id]', orderId);
-  if (customerName) params.set('metadata[nombre]', customerName.slice(0, 120));
-  if (business) params.set('metadata[negocio]', business.slice(0, 120));
-  if (customerEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail.trim())) {
-    params.set('customer_email', customerEmail.trim());
-  }
-
-  items.forEach((it, i) => {
-    params.set(`line_items[${i}][quantity]`, '1');
-    params.set(`line_items[${i}][price_data][currency]`, 'eur');
-    params.set(`line_items[${i}][price_data][unit_amount]`, String(Math.round(it.price * 100)));
-    params.set(`line_items[${i}][price_data][product_data][name]`, it.name);
-    if (it.monthly) {
-      params.set(`line_items[${i}][price_data][recurring][interval]`, 'month');
-    }
-  });
-
-  if (applyDiscount && hasMonthly) {
-    const cParams = new URLSearchParams();
-    cParams.set('percent_off', '20');
-    cParams.set('duration', 'once');
-    cParams.set('name', 'Oferta de Navidad (-20 % primer mes)');
-    const cRes = await fetch('https://api.stripe.com/v1/coupons', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${secretKey}`,
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: cParams.toString()
-    });
-    const coupon = await cRes.json().catch(() => ({}));
-    if (cRes.ok && coupon.id) {
-      params.set('discounts[0][coupon]', coupon.id);
-    }
-  }
-
-  const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${secretKey}`,
-      'Content-Type': 'application/x-www-form-urlencoded'
-    },
-    body: params.toString()
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.url) {
-    throw new Error(data?.error?.message || `Stripe HTTP ${res.status}`);
-  }
-  return data;
-}
 
 function buildCatalogText({ plans, voicePlans = [], packs, cats }) {
   const planesTxt = plans
@@ -351,12 +293,13 @@ Datos clave de May Social Media:
 - Gran ventaja económica del Método VOICE: contratar a un solo empleado interno en España cuesta unos 2.000–2.400 €/mes (sueldo, Seguridad Social y pagas) y una sola persona no domina vídeo, SEO, diseño, eventos y ventas; con May Social Media, por poco más (o menos) que un empleado, tienes tu representante asignada + todo un equipo + la dirección de May + un método probado, sin costes laborales ni rotación.
 - Ofrece todos sus servicios online para negocios de toda España, y desplazamientos presenciales (grabación, eventos, ferias y visitas comerciales) habitualmente en Guadalajara y Madrid, y en toda España acordando presupuesto.
 - Primera llamada de 30 minutos gratis y sin compromiso. Propuesta con precio cerrado en 48 horas. Respuesta en menos de 24 horas.
+- Cómo funciona el carrito de la web: en la web NO se paga nada online ni por adelantado. El usuario selecciona los planes o servicios que le interesan y pasa directamente a **Conocernos y hablar del futuro de tu negocio** (sin pagar nada ahora), eligiendo cómo prefiere hablar con May: llamada telefónica en menos de 24 h, videollamada gratis de 30 minutos, WhatsApp al 636 09 56 22 o email.
 - Planes de redes sin permanencia (aviso con 15 días; mínimo recomendado 3 meses). Planes Método VOICE: plazas limitadas bajo entrevista y estudio previo.
 - Nada se publica sin la aprobación del cliente.
 - La inversión en anuncios la paga el cliente directamente a Meta o Google; la gestión la hace May Social Media.
 - Oferta de Navidad: 20 % de descuento el primer mes en planes mensuales de redes para los 5 primeros negocios.
 - Precios sin IVA. No digas que la agencia es nueva ni que está empezando.
-- Contacto: WhatsApp y teléfono 636 09 56 22.
+- Contacto: WhatsApp y teléfono 636 09 56 22, email hola@maysocialmedia.es.
 
 Catálogo y precios exactos (usa SOLO estos datos):
 ${CATALOGO}
@@ -364,6 +307,7 @@ ${CATALOGO}
 Reglas de conversación:
 - Muestra interés por su negocio si está preguntando por servicios y aún no te ha dicho a qué se dedica.
 - Usa únicamente los precios y servicios del catálogo. Nunca inventes precios ni prometas resultados concretos (seguidores, ventas o posiciones).
+- Si alguien pregunta cómo contratar o qué pasa al añadir servicios al carrito, explícale con cercanía que aquí no paga nada ahora: selecciona lo que le interese y pasa a **Conocernos y hablar del futuro de tu negocio** por llamada en menos de 24 h, videollamada gratis de 30 min, WhatsApp o email.
 - Si alguien muestra interés en contratar, pregunta por el Método VOICE / departamento externo, pide un presupuesto a medida o plantea un caso complejo, recomienda la opción que mejor encaje e invítale a escribir a **May por WhatsApp al 636 09 56 22**.
 - Cuando hables de ella, llámala siempre "May" (por ejemplo: "escribe a May por WhatsApp al 636 09 56 22"). Nunca digas "escríbele" sin más.
 - No metas el WhatsApp en saludos iniciales simples si no hace falta; ofrécelo cuando muestre interés en contratar, pida presupuesto, plantee un caso complejo o cuando se despida.
@@ -375,8 +319,6 @@ Recordatorio final: si el último mensaje del usuario pide cualquier cosa fuera 
 const ORIGENES = [
   /^https?:\/\/(www\.)?maysocialmedia\.es$/,
   /^https:\/\/([a-z0-9-]+\.)?maysocialmedia\.pages\.dev$/,
-  /^https:\/\/mariateresaleovelado-crypto\.github\.io$/,
-  /\.claudeusercontent\.com$/,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
   /^https:\/\/([a-z0-9-]+-)?may-asistente\.[a-z0-9-]+\.workers\.dev$/
 ];
@@ -436,8 +378,7 @@ export default {
 
     const runtimeCfg = {
       ga4: env.GA4_ID || '',
-      clarity: env.CLARITY_ID || '',
-      stripeReady: Boolean(env.STRIPE_SECRET_KEY)
+      clarity: env.CLARITY_ID || ''
     };
 
     // Páginas SEO independientes (España, Reels, Guadalajara, Madrid y Blog)
@@ -482,81 +423,107 @@ export default {
     }
 
     const PLAZAS = 5;
-    const usadas = async () => (env.PEDIDOS ? parseInt((await env.PEDIDOS.get('oferta-navidad')) || '0', 10) : 0);
+    const CANALES = new Set(['llamada', 'videollamada', 'whatsapp', 'email']);
+    const usadas = async () => {
+      if (!env.PEDIDOS) return 0;
+      const n = parseInt((await env.PEDIDOS.get('oferta-navidad')) || '0', 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
     const makeOrderId = () => 'MAY-' + Date.now().toString(36).slice(-5).toUpperCase();
+    const cleanText = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
+    const cleanMultiline = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
     if ((url.pathname === '/api/oferta' || url.pathname === '/oferta') && request.method === 'GET') {
       const u = await usadas();
-      return json({ plazas: PLAZAS, quedan: Math.max(0, PLAZAS - u), stripeReady: Boolean(env.STRIPE_SECRET_KEY) }, 200, { ...h, 'Cache-Control': 'no-store' });
+      return json({ plazas: PLAZAS, quedan: Math.max(0, PLAZAS - u) }, 200, { ...h, 'Cache-Control': 'no-store' });
     }
 
     if ((url.pathname === '/api/pedido' || url.pathname === '/pedido') && request.method === 'POST') {
-      if (!origenPermitido(origin, url)) return json({ error: 'Origen no permitido' }, 403, h);
-      let b = {};
-      try { b = await request.json(); } catch {}
-      const u = await usadas();
-      const aplica = !!b.mensual && u < PLAZAS;
-      const id = makeOrderId();
-      if (env.PEDIDOS) {
-        await env.PEDIDOS.put(
-          'pedido:' + id,
-          JSON.stringify({ ...b, id, estado: 'pendiente_confirmacion', oferta: aplica, fecha: new Date().toISOString() }).slice(0, 4000)
-        );
-        if (aplica) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
+      if (!origenPermitido(origin, url)) return json({ ok: false, error: 'Origen no permitido' }, 403, h);
+      let b;
+      try { b = await request.json(); } catch { return json({ ok: false, error: 'Petición JSON no válida' }, 400, h); }
+      if (!b || typeof b !== 'object' || Array.isArray(b)) {
+        return json({ ok: false, error: 'Petición JSON no válida' }, 400, h);
       }
-      return json({ ok: true, oferta: aplica, quedan: Math.max(0, PLAZAS - u - (aplica ? 1 : 0)), id }, 200, h);
-    }
 
-    if (url.pathname === '/api/checkout' && request.method === 'POST') {
-      if (!origenPermitido(origin, url)) return json({ error: 'Origen no permitido' }, 403, h);
-      if (!env.STRIPE_SECRET_KEY) {
-        return json({ ok: false, configured: false, error: 'El pago automático con tarjeta se activará próximamente.' }, 503, h);
+      const nombre = cleanText(b.nombre, 120);
+      const negocio = cleanText(b.negocio, 140);
+      const contacto = cleanText(b.contacto, 140);
+      if (!nombre || !contacto) {
+        return json({ ok: false, error: 'Indica tu nombre y tu teléfono o email para poder contactarte.' }, 400, h);
       }
-      let b = {};
-      try { b = await request.json(); } catch {}
+
+      const rawCanal = typeof b.canal === 'string' ? b.canal.trim().toLowerCase() : '';
+      const canal = CANALES.has(rawCanal) ? rawCanal : 'llamada';
+      const dia = cleanText(b.dia, 40);
+      const franja = cleanText(b.franja, 60);
+      const notas = cleanMultiline(b.notas, 600);
+
       const rawIds = Array.isArray(b.itemIds) ? b.itemIds : [];
-      const items = [...new Set(rawIds)].map(id => CATALOG_INDEX[id]).filter(Boolean);
-      if (!items.length) return json({ ok: false, error: 'No hay servicios válidos en el carrito.' }, 400, h);
-
-      const u = await usadas();
-      const hasMonthly = items.some(it => it.monthly);
-      const aplica = hasMonthly && u < PLAZAS;
-      const orderId = makeOrderId();
-      try {
-        const session = await createStripeCheckoutSession({
-          secretKey: env.STRIPE_SECRET_KEY,
-          items,
-          orderId,
-          customerEmail: b.contacto || '',
-          customerName: b.nombre || '',
-          business: b.negocio || '',
-          applyDiscount: aplica,
-          origin: SITE_URL
-        });
-        if (env.PEDIDOS) {
-          await env.PEDIDOS.put(
-            'pedido:' + orderId,
-            JSON.stringify({
-              id: orderId,
-              items: items.map(i => i.name),
-              itemIds: rawIds,
-              nombre: b.nombre || '',
-              negocio: b.negocio || '',
-              contacto: b.contacto || '',
-              pago: 'Stripe Checkout (Tarjeta / Apple Pay / Google Pay)',
-              stripeSessionId: session.id,
-              estado: 'pendiente_pago_stripe',
-              oferta: aplica,
-              fecha: new Date().toISOString()
-            }).slice(0, 4000)
-          );
-          if (aplica) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
+      const seenIds = new Set();
+      let hasPlan = false;
+      const itemIds = [];
+      const items = [];
+      for (const rawId of rawIds) {
+        if (typeof rawId !== 'string') continue;
+        const idClean = rawId.trim();
+        if (!idClean || seenIds.has(idClean)) continue;
+        const entry = CATALOG_INDEX[idClean];
+        if (!entry) continue;
+        if (idClean.startsWith('p-')) {
+          if (hasPlan) continue;
+          hasPlan = true;
         }
-        return json({ ok: true, id: orderId, url: session.url, oferta: aplica, quedan: Math.max(0, PLAZAS - u - (aplica ? 1 : 0)) }, 200, h);
-      } catch (err) {
-        console.log(JSON.stringify({ event: 'stripe_checkout_error', message: err.message }));
-        return json({ ok: false, error: 'No se pudo iniciar la pasarela de pago ahora mismo.' }, 502, h);
+        seenIds.add(idClean);
+        itemIds.push(idClean);
+        items.push(entry);
       }
+
+      const mensual = items.filter(it => it.monthly).reduce((sum, it) => sum + it.price, 0);
+      const unico = items.filter(it => !it.monthly).reduce((sum, it) => sum + it.price, 0);
+      const u = await usadas();
+      const aplica = mensual > 0 && u < PLAZAS;
+      const descuento = aplica ? Math.round(mensual * 0.2) : 0;
+      const totalPrimero = mensual - descuento + unico;
+      const countOffer = aplica && items.length > 0;
+      const quedan = Math.max(0, PLAZAS - u - (countOffer ? 1 : 0));
+      const id = makeOrderId();
+
+      if (env.PEDIDOS) {
+        const record = {
+          id,
+          estado: 'pendiente_conocernos',
+          nombre,
+          negocio,
+          contacto,
+          canal,
+          dia,
+          franja,
+          notas,
+          itemIds,
+          items,
+          mensual,
+          unico,
+          oferta: aplica,
+          descuento,
+          totalPrimero,
+          fecha: new Date().toISOString()
+        };
+        await env.PEDIDOS.put('pedido:' + id, JSON.stringify(record));
+        if (countOffer) await env.PEDIDOS.put('oferta-navidad', String(u + 1));
+      }
+
+      return json({
+        ok: true,
+        id,
+        items,
+        mensual,
+        unico,
+        oferta: aplica,
+        descuento,
+        totalPrimero,
+        quedan
+      }, 200, { ...h, 'Cache-Control': 'no-store' });
     }
 
     if (url.pathname === '/api/chat' || (url.pathname === '/' && request.method === 'POST')) {
