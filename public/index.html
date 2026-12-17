@@ -1238,14 +1238,14 @@ img{max-width:100%}
 @media(max-width:859px){.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:center;justify-items:center;max-width:600px;margin-left:auto;margin-right:auto}.ms-p{order:var(--o);width:100%}.ms-p.an{grid-column:1/-1;width:min(88%,430px)}.ms-n{right:-4px}a.ms-p.an{width:min(66%,300px)}}
 /* hoja de precios */
 .mp-pan{border:0;padding:0;background:var(--card);color:var(--ink);max-width:none;max-height:none}
-.mp-pan[open]{position:fixed;inset:0;margin:auto;width:min(780px,calc(100% - 40px));height:fit-content;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;border:1.5px solid var(--ink);border-radius:18px;box-shadow:10px 10px 0 var(--pink);animation:mphoja .32s cubic-bezier(.2,.9,.3,1.15) both}
+.mp-pan[open]{position:fixed;inset:0;margin:auto;width:min(780px,calc(100% - 40px));height:fit-content;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;border:1.5px solid var(--ink);border-radius:18px;box-shadow:10px 10px 0 var(--acc);animation:mphoja .32s cubic-bezier(.2,.9,.3,1.15) both}
 .mp-pan::backdrop{background:rgba(53,16,44,.5);backdrop-filter:blur(3px)}
 @keyframes mphoja{from{transform:translateY(24px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .mp-hd{padding:44px 90px 24px 28px;background:var(--pk2);border-bottom:1.5px solid var(--ink)}.mp-hd h3{margin:0!important;font-size:clamp(32px,3vw,42px)!important;line-height:1.04!important}.mp-hd p{margin:9px 0 0!important;font-size:17px!important;line-height:1.4;color:var(--ink)!important}
 .mp-ft{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%}
 .mp-x{position:sticky;float:right;z-index:3;top:14px;margin:14px 14px -62px 0;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}.mp-x:hover{background:var(--pink)}
 .mp-nx{display:flex;justify-content:space-between;gap:14px;padding:10px 28px 22px;border-top:1.5px solid var(--ink)}.mp-nx button{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 15px/1.25 Figtree,sans-serif;text-align:left;cursor:pointer}.mp-nx button:last-child{text-align:right}.mp-nx button:hover{text-decoration:underline}
-@media(max-width:640px){.mp-pan[open]{width:calc(100% - 24px);max-height:calc(100dvh - 40px);box-shadow:6px 6px 0 var(--pink)}.mp-hd{padding:28px 76px 18px 18px}.mp-nx{padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:640px){.mp-pan[open]{width:calc(100% - 24px);max-height:calc(100dvh - 40px);box-shadow:6px 6px 0 var(--acc)}.mp-hd{padding:28px 76px 18px 18px}.mp-nx{padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px))}}
 @keyframes mpsube{from{transform:translateY(50%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.mp-pan[open]{animation:none}.ms-p{transition:none}}
 /* Método VOICE: letras que cuentan la historia de una clienta, tareas que se delegan y comparativa que gira */
@@ -1292,6 +1292,18 @@ img{max-width:100%}
 @media(max-width:1000px){.vz-s{grid-template-columns:minmax(0,1fr)}.vcrm{order:-1}.cp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.vz-l small{font-size:11.5px!important}.vz-l{padding:18px 8px 16px}.vz-l em{border-radius:12px}.vz-tr{top:calc(18px + 26px)}.dl-z.fin{padding-bottom:30px}.dl{grid-template-columns:minmax(0,1fr)}.dl-z{min-height:0}.dl-z.eq{min-height:190px}.nt{font-size:21px;padding:9px 11px 8px;max-width:calc(50% - 5px)}.dl-n{gap:10px}.dl-z{padding:18px 16px}.dl-z h3{margin-bottom:12px!important}.nt small{font-size:12px!important}.dl-z.eq{min-height:150px}.dl-f .btn,.mv-fin .btn{width:100%}.cp{gap:12px}.cp{grid-template-columns:minmax(0,1fr)}.cp-c>div{flex-direction:row;align-items:center;padding:16px;gap:14px}.cp-c svg{width:72px}.cp-c b{font-size:21px}.cp-c p{font-size:14.5px!important}.cp-sw{width:100%}.cp-sw button{flex:1;padding:8px 10px;font-size:15px}.vz-go button{flex:1}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}.cp-c,.vz-l button{transition:none}}
+/* Fotos de mi trabajo: copias reveladas pegadas en un tablón */
+.galx .gal{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:42px 30px;margin:4px 18px 22px;padding:38px clamp(18px,2.4vw,40px) 40px;border-radius:12px;background:#f9d9e5 radial-gradient(rgba(194,24,91,.14) 1.2px,transparent 1.4px) 0 0/16px 16px;box-shadow:inset 0 0 0 1.5px #ecc8d6}
+.galx .gal figure{position:relative;padding:11px 11px 14px;background:#fff;transform:rotate(var(--r,-2deg));box-shadow:0 1px 2px rgba(53,16,44,.18),0 10px 18px rgba(53,16,44,.14);transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+.galx .gal figure:nth-child(4n+1){--r:-2.6deg}.galx .gal figure:nth-child(4n+2){--r:1.8deg}.galx .gal figure:nth-child(4n+3){--r:-1.2deg}.galx .gal figure:nth-child(4n){--r:2.6deg}
+.galx .gal figure::before{content:"";position:absolute;z-index:2;left:50%;top:-12px;width:82px;height:24px;margin-left:-41px;background:rgba(247,168,196,.82);transform:rotate(-3deg)}
+.galx .gal figure:nth-child(3n+2)::before{width:18px;height:18px;margin-left:-9px;top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff86b2,#c2185b 60%,#8e1449);box-shadow:1px 3px 4px rgba(53,16,44,.35);transform:none}
+.galx .gal figure:nth-child(3n)::before{background:rgba(53,16,44,.72);width:70px;margin-left:-35px;transform:rotate(4deg)}
+.galx .gal img,.galx .gal figure:nth-child(even) img{border:0;border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.galx .gal figcaption{margin:12px 2px 0;font:400 29px/1 Reenie,cursive!important;color:#35102c}
+.galx .gal figcaption small{font:600 13.5px/1.35 Figtree,sans-serif!important;color:var(--soft);margin-top:6px}
+@media(hover:hover){.galx .gal figure:hover{transform:rotate(0) translateY(-6px) scale(1.03);z-index:3;box-shadow:0 2px 3px rgba(53,16,44,.2),0 20px 32px rgba(53,16,44,.22)}}
+@media(max-width:700px){.galx .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;margin:4px 10px 16px;padding:28px 14px}.galx .gal figure{padding:7px 7px 10px}.galx .gal figcaption{font-size:22px!important}.galx .gal figcaption small{font-size:12px!important}}
 /* Estudio a medida (contacto) y selector de correo */
 .fobj{border:0;padding:0;margin:0;min-width:0}.fobj legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fobj small{font-weight:400;color:var(--soft)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips label{display:block;position:relative;cursor:pointer}
