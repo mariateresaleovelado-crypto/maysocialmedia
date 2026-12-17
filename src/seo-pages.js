@@ -315,13 +315,13 @@ function renderBizStrip() {
     </figure>`).join('')}</div>`;
 }
 
-function renderLayout({ path, title, description, image = `${SITE_URL}/og-logo.jpg`, navCurrent = '', showProgress = false, jsonLd, body, cfg = {} }) {
+function renderLayout({ path, title, description, image = `${SITE_URL}/og-logo.jpg?v=61`, navCurrent = '', showProgress = false, jsonLd, body, cfg = {} }) {
   const canonical = `${SITE_URL}${path}`;
   const safeCfg = JSON.stringify({
     ga4: cfg.ga4 || '',
     clarity: cfg.clarity || ''
   }).replace(/</g, '\\u003c');
-  const isOgLogo = image === `${SITE_URL}/og-logo.jpg`;
+  const isOgLogo = image === `${SITE_URL}/og-logo.jpg?v=61`;
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -347,11 +347,11 @@ ${isOgLogo ? '<meta property="og:image:width" content="1200">\n<meta property="o
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${image}">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=61" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=61">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=61">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=61">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=61">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

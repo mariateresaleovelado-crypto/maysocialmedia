@@ -13,8 +13,8 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="May Social Media · Marketing, representación y ventas · Método VOICE">
 <meta property="og:description" content="Marketing, SEO, imagen con portavoz, representación en eventos y ventas bajo el Método VOICE para negocios en toda España.">
-<meta property="og:image" content="https://maysocialmedia.es/og-logo.jpg">
-<meta property="og:image:secure_url" content="https://maysocialmedia.es/og-logo.jpg">
+<meta property="og:image" content="https://maysocialmedia.es/og-logo.jpg?v=61">
+<meta property="og:image:secure_url" content="https://maysocialmedia.es/og-logo.jpg?v=61">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="May Social Media · Marketing, representación y ventas · Método VOICE">
 <meta name="twitter:description" content="Marketing, SEO, imagen con portavoz, representación en eventos y ventas bajo el Método VOICE para negocios en toda España.">
-<meta name="twitter:image" content="https://maysocialmedia.es/og-logo.jpg">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta name="twitter:image" content="https://maysocialmedia.es/og-logo.jpg?v=61">
+<link rel="icon" href="/favicon.ico?v=61" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=61"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=61"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=61"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=61"><link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://maysocialmedia.es/">
 <!-- SEO_JSONLD -->
 <script defer src="/analytics.js?v=2"></script>
@@ -1308,6 +1308,19 @@ img{max-width:100%}
   .sv-add{min-width:110px;padding:0 12px;font-size:13px!important}
 }
 
+/* Estudio a medida (contacto) y selector de correo */
+#sel[hidden]{display:none!important}#sel a{color:var(--acc);font-weight:700}
+.fhd h3{margin:0 0 6px}.fhd p{margin:0;color:var(--soft);font-size:16px;line-height:1.45}
+.fobj{border:0;padding:0;margin:0;min-width:0}.fobj legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fobj small{font-weight:400;color:var(--soft)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips label{display:block;position:relative;cursor:pointer}
+.fchips input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.fchips span{display:block;padding:9px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:14.5px;font-weight:500;line-height:1.25}
+.fchips label:hover span{border-color:var(--ink)}.fchips input:checked+span{background:var(--pk2);border-color:var(--acc);font-weight:700}.fchips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+#f select{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
+#maildlg{border:1.5px solid var(--ink);border-radius:16px;padding:0;margin:auto;width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--pink)}#maildlg::backdrop{background:rgba(53,16,44,.45)}
+.mbx{position:relative;display:grid;gap:10px;padding:26px 24px 22px}.mbx h3{margin:0;padding-right:34px;font-size:25px;line-height:1.15}.mbx p{margin:0 0 6px;color:var(--soft);font-size:15px;line-height:1.45}.mbx .btn{width:100%;justify-content:center;text-align:center}
+.mbx .mx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:17px;cursor:pointer}.mbx .malt{margin:8px 0 0;font-size:14px}.mbx .malt b{color:var(--ink);overflow-wrap:anywhere}.mbx .malt button{border:0;background:none;padding:0;font:700 14px Figtree,sans-serif;color:var(--acc);text-decoration:underline;cursor:pointer}
 /* Sección Hablemos (#contacto): cabecera editorial integrada igual que el resto de la web */
 #contacto .contact-card{display:grid;grid-template-columns:clamp(165px,15vw,220px) minmax(0,1fr);align-items:center;background:linear-gradient(125deg,var(--pk2) 0%,var(--card) 60%);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
 #contacto .contact-media{display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden;height:100%}
@@ -1968,7 +1981,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <section id="carrito" data-page="carrito"><div class="wrap">
 <div class="chead"><div><div class="kick">Tu selección · Sin pagar nada ahora</div><h2>Tu selección para <em>conocernos</em></h2></div>
 <ol class="csteps" id="csteps"><li class="on"><b>1</b>Tu selección</li><li><b>2</b>Conocernos</li><li><b>3</b>Hablamos en &lt; 24 h</li></ol></div>
-<div class="cgrid"><div><div class="clist" id="clist"></div><p class="cmed">¿No lo tienes claro o te interesa el Método VOICE? <a href="#contacto">Pide un estudio a medida →</a></p></div>
+<div class="cgrid"><div><div class="clist" id="clist"></div><p class="cmed">¿No sabes qué elegir o te interesa el Método VOICE? Cuéntame tu caso y te digo yo qué necesitas. <a href="#contacto">Pide un estudio a medida →</a></p></div>
 <aside class="cbox" id="cbox"><div class="cbh"><h3>Tu selección</h3><span id="cnum"></span></div><div class="cbb"><div id="ctot"></div>
 <form id="cform" class="cform">
 <div class="ccon-hd">
@@ -2034,17 +2047,30 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <p class="note">Email e Instagram son provisionales hasta crear las cuentas.</p><div class="grow"></div><a class="btn" style="align-self:flex-start" href="https://wa.me/34636095622">Escríbeme por WhatsApp</a>
 </div>
 <form id="f">
-<label>Tu nombre<input id="n" required autocomplete="name"></label>
-<label>Tu negocio<input id="b" placeholder="Ej.: cafetería, clínica o marca online"></label>
+<div class="fhd"><h3>Tu estudio a medida</h3><p>No hace falta que elijas servicios. Cuéntame cómo está tu negocio y te digo qué haría yo, sin compromiso.</p></div>
+<div class="sel" id="sel" hidden></div>
+<fieldset class="fobj"><legend>¿Qué te gustaría conseguir? <small>(marca las que quieras)</small></legend><div class="fchips">
+<label><input type="checkbox" name="obj" value="Conseguir más clientes"><span>Más clientes</span></label>
+<label><input type="checkbox" name="obj" value="Que me conozcan más"><span>Que me conozcan más</span></label>
+<label><input type="checkbox" name="obj" value="Poner en orden mis redes"><span>Ordenar mis redes</span></label>
+<label><input type="checkbox" name="obj" value="Mejorar mi imagen o mi web"><span>Mejorar mi imagen o web</span></label>
+<label><input type="checkbox" name="obj" value="Montar mi área de marketing y ventas (Método VOICE)"><span>Área de marketing completa (Método VOICE)</span></label>
+<label><input type="checkbox" name="obj" value="No lo tengo claro, necesito orientación"><span>No lo tengo claro</span></label>
+</div></fieldset>
+<label>¿Quién lleva ahora tu marketing?<select id="fm"><option value="">Elige una opción</option><option>Nadie, aún no hago nada</option><option>Yo, cuando puedo</option><option>Alguien de mi equipo</option><option>Una agencia o un freelance</option></select></label>
+<label>Háblame de tu negocio<textarea id="m" placeholder="Qué vendes, quiénes son tus clientes y qué te está costando más ahora mismo"></textarea></label>
+<div class="f2"><label>Tu nombre<input id="n" required autocomplete="name"></label>
+<label>Nombre de tu negocio<input id="b" autocomplete="organization"></label></div>
 <label>Email o teléfono<input id="c" required></label>
-<div class="sel" id="sel"></div>
-<label>¿Qué necesitas?<textarea id="m" placeholder="Cuéntame sobre tu negocio y qué te gustaría conseguir (redes, SEO, representación, Método VOICE…)"></textarea></label>
-<button class="btn" type="submit">Preparar mi mensaje →</button>
-<div id="out"><b>Tu mensaje está listo.</b> Envíamelo por WhatsApp o por email, o cópialo.<div class="bt"><a class="btn" id="wa" href="#">Enviar por WhatsApp</a><a class="btn gh" id="mailto" href="#">Abrir email</a><button class="btn gh" type="button" id="copy">Copiar mensaje</button></div></div>
+<button class="btn" type="submit">Preparar mi solicitud →</button>
+<div id="out"><b>Tu solicitud está lista.</b> Envíamela por WhatsApp o por email, o cópiala.<div class="bt"><a class="btn" id="wa" href="#">Enviar por WhatsApp</a><a class="btn gh" id="mailto" href="#">Enviar por email</a><button class="btn gh" type="button" id="copy">Copiar mensaje</button></div></div>
 </form>
 </div></section>
 
 <footer><div class="wrap"><a href="/" class="flogo"><img src="logo.png" alt="May Social Media"></a><span>Marketing, representación y ventas · Método VOICE<br>Toda España · online y presencial</span><a class="rec" href="https://wa.me/?text=Te%20recomiendo%20May%20Social%20Media%20para%20el%20marketing%20y%20las%20ventas%20de%20tu%20negocio%3A%20https%3A%2F%2Fmaysocialmedia.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.6 12 21 12 21z"/></svg>Recomienda May Social Media</a><small class="recs">¿Conoces un negocio al que le vendría bien? Compártelo por WhatsApp</small><div class="fseo" role="navigation" aria-label="Servicios en toda España y blog" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;width:100%;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;opacity:.85"><a href="/metodo-voice">Método VOICE</a><a href="/gestion-redes-sociales-espana">Redes sociales (toda España)</a><a href="/edicion-reels-empresas">Edición de reels</a><a href="/blog">Blog</a><a href="/redes-sociales-guadalajara">Guadalajara</a><a href="/redes-sociales-madrid">Madrid</a><button type="button" data-open-cookies>Cookies</button></div></div></footer>
+<dialog id="maildlg" aria-labelledby="mtit"><div class="mbx"><button type="button" class="mx" aria-label="Cerrar">✕</button><h3 id="mtit">¿Con qué correo lo envías?</h3><p>Se abre con el mensaje ya escrito. Solo tienes que darle a enviar.</p>
+<a class="btn" id="mgmail" href="#" target="_blank" rel="noopener">Gmail</a><a class="btn gh" id="moutlook" href="#" target="_blank" rel="noopener">Outlook o Hotmail</a><button type="button" class="btn gh" id="mapp">La app de correo de mi ordenador</button>
+<p class="malt">¿Usas otro? Escríbeme a <b id="mdir"></b> <button type="button" id="mcopy">Copiar el mensaje</button></p></div></dialog>
 <div class="bar" id="bar"><span id="sum"></span><a class="btn" href="#carrito">Ir a conocernos →</a></div>
 
 
@@ -2365,7 +2391,7 @@ function render(){updFoot();try{renderCart()}catch(e){}
   const pt=[];if(mon)pt.push(eur(mon)+'/mes');if(one)pt.push(eur(one)+(mon?' pago único':''));
   $('#sum').textContent=picked.length?`${picked.length} ${picked.length>1?'servicios':'servicio'} · desde ${pt.join(' + ')}`:'';
   $('#bar').classList.toggle('show',picked.length>0);
-  $('#sel').innerHTML=picked.length?`<b>Tu presupuesto</b> (orientativo, desde ${pt.join(' + ')})<ul>${picked.map(i=>`<li>${all[i].n} · ${all[i].p} €${all[i].u||''}</li>`).join('')}</ul>`:'Aún no has añadido nada. Puedes hacerlo desde Servicios, Planes o el test.';
+  $('#sel').hidden=!picked.length;$('#sel').innerHTML=picked.length?`Ya tienes <b>${picked.length} ${picked.length>1?'servicios':'servicio'}</b> en tu selección. Si es lo que buscas, no rellenes esto: <a href="#carrito">sigue desde tu selección →</a>`:'';
   try{localStorage.setItem('may-sel3',JSON.stringify(picked))}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;const had=picked.includes(id);
@@ -2375,10 +2401,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)ret
   render()});
 let msg='';
 $('#f').addEventListener('submit',e=>{e.preventDefault();
-  msg=`Hola, soy ${$('#n').value}${$('#b').value?' ('+$('#b').value+')':''}.\n\n${$('#m').value||'Me gustaría recibir información.'}\n\n`+(picked.length?'Me interesa:\n'+picked.map(i=>'- '+all[i].n).join('\n')+'\n\n':'')+`Mi contacto: ${$('#c').value}`;
+  const objs=$$('#f input[name="obj"]:checked').map(x=>x.value),quien=$('#fm').value,neg=$('#m').value.trim();
+  msg=`Hola May, soy ${$('#n').value}${$('#b').value?' ('+$('#b').value+')':''} y me gustaría pedirte un estudio a medida.\n\n`+(objs.length?'Qué quiero conseguir:\n'+objs.map(o=>'- '+o).join('\n')+'\n\n':'')+(quien?`Quién lleva ahora mi marketing: ${quien}\n\n`:'')+(neg?`Mi negocio: ${neg}\n\n`:'')+(picked.length?'En la web he marcado:\n'+picked.map(i=>'- '+all[i].n).join('\n')+'\n\n':'')+`Mi contacto: ${$('#c').value}`;
   if(window.mayTrack)window.mayTrack('contact_submit',{page_path:location.pathname,items_count:picked.length});
-  $('#mailto').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Presupuesto May Social Media')}&body=${encodeURIComponent(msg)}`;$('#wa').href='https://wa.me/34636095622?text='+encodeURIComponent(msg);$('#out').style.display='block'});
+  $('#mailto').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Estudio a medida · May Social Media')}&body=${encodeURIComponent(msg)}`;$('#wa').href='https://wa.me/34636095622?text='+encodeURIComponent(msg);$('#out').style.display='block'});
 $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='Copiado ✓'}catch(err){e.target.textContent='No se pudo copiar'}});
+/* Los datos personales se escriben una sola vez: pasan de un formulario al otro */
+[['cn','n'],['cb','b'],['cc','c']].forEach(([x,y])=>{const p=document.getElementById(x),q=document.getElementById(y);p.addEventListener('input',()=>{q.value=p.value});q.addEventListener('input',()=>{p.value=q.value})});
+/* Enviar por email: en ordenador se elige el correo; en móvil se abre la app de correo */
+(()=>{const D=document.getElementById('maildlg');let cur=null;
+  const close=()=>D.close();
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a||!D.showModal||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||matchMedia('(hover:none) and (pointer:coarse)').matches)return;
+    e.preventDefault();const h=a.getAttribute('href'),i=h.indexOf('?'),q=new URLSearchParams(i<0?'':h.slice(i+1).replace(/\+/g,'%2B'));
+    cur={h,to:decodeURIComponent(h.slice(7,i<0?undefined:i)),s:q.get('subject')||'',b:q.get('body')||''};
+    const en=encodeURIComponent;
+    document.getElementById('mgmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${en(cur.to)}&su=${en(cur.s)}&body=${en(cur.b)}`;
+    document.getElementById('moutlook').href=`https://outlook.live.com/mail/0/deeplink/compose?to=${en(cur.to)}&subject=${en(cur.s)}&body=${en(cur.b)}`;
+    document.getElementById('mdir').textContent=cur.to;document.getElementById('mcopy').textContent='Copiar el mensaje';D.showModal()});
+  D.addEventListener('click',e=>{if(e.target===D||e.target.closest('a,.mx'))close()});
+  document.getElementById('mapp').addEventListener('click',()=>{close();location.href=cur.h});
+  document.getElementById('mcopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(cur.b);b.textContent='Mensaje copiado ✓'}catch(err){b.textContent='No se pudo copiar'}});
+})();
 
 
 /* catálogo */
