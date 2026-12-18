@@ -1761,16 +1761,11 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 #proceso .tline::before,#proceso .tline .fill{top:20.5px!important}#proceso .tline::after{top:15px!important}
 @media(max-width:700px){#proceso .tline::before,#proceso .tline .fill{top:18.5px!important}#proceso .tline::after{top:13px!important}}
 
-/* Avisos de la portada más grandes */
-.toasts .toast{gap:15px;padding:15px 20px!important;font-size:15.5px!important;max-width:440px;border-radius:18px}
-.toasts .tic{width:50px;height:50px;border-radius:14px}
-.toasts .tic svg{width:26px;height:26px}
-.toasts .tth b{font-size:17.5px!important}
-.toasts .tth{flex-wrap:wrap;column-gap:10px;row-gap:0}.toasts .tth b{white-space:normal!important}.toasts .tth small{font-size:12px;margin-left:auto}
-.toasts .tpromo .tic{font-size:24px}
-@media(min-width:1400px){.toasts .toast{width:min(330px,100%)}.toasts .toast:nth-child(2){--x:14px}.toasts .toast:nth-child(3){--x:4px}.toasts .toast:nth-child(4){--x:10px}}
-@media(max-width:1000px){.toasts{min-height:90px!important}}
-@media(max-width:600px){.toasts .toast{padding:13px 16px!important;font-size:14.5px!important}.toasts .tth b{font-size:16px!important}.toasts .tic{width:44px;height:44px}}
+/* Solo el aviso del -20 % más grande */
+.toasts .toast.tpromo{gap:15px;padding:16px 20px!important;font-size:15.5px!important;max-width:420px;border-radius:18px}
+.toasts .tpromo .tic{width:52px;height:52px;border-radius:14px;font-size:26px}
+.toasts .tpromo .tth b{font-size:19px!important;white-space:nowrap!important}
+@media(min-width:1400px){.toasts .toast.tpromo{width:min(340px,100%)}}
 
 /* Portada: mensaje de May y botones más grandes */
 .hero .msg1{gap:18px!important;max-width:640px}
@@ -1784,13 +1779,13 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 @media(max-width:600px){.hero .msg1 .mav{width:66px!important;height:66px!important}.hero .msg1 .mbub{font-size:16.5px!important;padding:14px 18px 12px!important}.hero .cta .btn{min-height:56px!important;font-size:17px!important}}
 
 /* Simulador: la barra arriba y destacada */
-.ctlw{margin:14px 0 14px;padding:16px 20px 14px;border:1.5px solid var(--ink);border-radius:16px;background:linear-gradient(135deg,#fbd9e5,#f7a8c4);box-shadow:4px 4px 0 var(--acc)}
+.ctlw{margin:10px 0 10px;padding:12px 18px 10px;border:1.5px solid var(--ink);border-radius:16px;background:linear-gradient(135deg,#fbd9e5,#f7a8c4);box-shadow:4px 4px 0 var(--acc)}
 .ctlk{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--acc);color:#fff;font:700 12px/1.2 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.ctlw .ctl{margin-top:10px!important;font-size:17px!important}
+.ctlw .ctl{margin-top:6px!important;font-size:17px!important}
 .ctlw .ctl span{font-weight:700;color:var(--ink)}
 .ctlw .ctl b{font:600 26px/1 Fraunces,Georgia,serif;color:var(--acc)}
 .ctlw .ctl{grid-template-columns:minmax(0,1fr) auto!important}.ctlw .ctl input{grid-column:1/-1!important;grid-row:2!important;width:100%!important;height:28px;accent-color:var(--acc)}
-.ctlh{display:block;margin-top:6px;font-size:14px;color:var(--ink);opacity:.8}
+.ctlh{display:block;margin-top:2px;font-size:13px;color:var(--ink);opacity:.8}
 .ctlw.mira{animation:ctlpulse 1.6s ease-in-out 2}
 @keyframes ctlpulse{50%{box-shadow:4px 4px 0 var(--acc),0 0 0 8px rgba(194,24,91,.18)}}
 
