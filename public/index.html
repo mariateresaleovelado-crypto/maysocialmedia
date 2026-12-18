@@ -1336,7 +1336,7 @@ img{max-width:100%}
 .cp-x:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .cp-w:not(.cub) .cp-x{transform:rotateY(-180deg);opacity:0;pointer-events:none}
 .cp-w.cub .cp-c{visibility:hidden}
-.cp-w:not(.cub) .cp-c{animation:cprev .9s cubic-bezier(.45,.05,.25,1) backwards}@keyframes cprev{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
+.cp-w:not(.cub) .cp-c{animation:cprev .9s cubic-bezier(.45,.05,.25,1) backwards,cpfade .9s linear backwards}@keyframes cprev{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}@keyframes cpfade{0%,49%{opacity:0}50%,100%{opacity:1}}
 .cp-go{display:flex;justify-content:center;margin-top:26px}.cp-go[hidden]{display:none}
 .cp-sw[hidden]{display:none!important}
 .cp-sw.sale{animation:vqin .6s cubic-bezier(.2,1,.3,1) both}
