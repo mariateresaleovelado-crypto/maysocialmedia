@@ -1922,7 +1922,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   </div>
   
 </div>
-<div class="vpx" id="vpw"><div class="vpx-s vpx-v"><video src="video/metodo-voice.mp4?v=3" poster="video/metodo-voice.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: qué es el Método VOICE"></video></div><div class="vpx-t" aria-label="Las cinco fases del Método VOICE"><button type="button" data-i="0" class="on vis"><em>V</em><span class="vxw">isibility</span><small>Que te encuentren</small><i></i></button><button type="button" data-i="1"><em>O</em><span class="vxw">utreach</span><small>Que te escriban</small><i></i></button><button type="button" data-i="2"><em>I</em><span class="vxw">mage</span><small>Que confíen en ti</small><i></i></button><button type="button" data-i="3"><em>C</em><span class="vxw">onversion</span><small>Que te elijan</small><i></i></button><button type="button" data-i="4"><em>E</em><span class="vxw">vents</span><small>Que hablen de ti</small><i></i></button></div></div>
+<div class="vpx" id="vpw"><div class="vpx-s vpx-v"><video src="video/metodo-voice.mp4?v=3" poster="video/metodo-voice.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: qué es el Método VOICE"></video></div><div class="vpx-t vv" aria-label="Lo que aporta el Método VOICE"><span class="vv-k">Lo que te llevas con VOICE</span><div class="vv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vv-ss" aria-live="polite"><div class="vv-s on" data-k="0,1,2,3"><strong>Un departamento entero</strong><p>Marketing y ventas funcionando sin contratar a nadie.</p></div><div class="vv-s" data-k="4,5"><strong>Una sola dirección</strong><p>May coordina a todo el equipo. Tú hablas con una persona.</p></div><div class="vv-s" data-k="6,7,8"><strong>Un método que encadena</strong><p>Primero que te vean, luego que te escriban y al final que te compren.</p></div><div class="vv-s" data-k="9,10"><strong>Resultados que se ven</strong><p>Informe claro cada mes: qué se hizo, qué funcionó y qué toca ahora.</p></div><div class="vv-s" data-k="11,1"><strong>Tiempo para lo tuyo</strong><p>Tú diriges tu negocio. Del marketing nos ocupamos nosotros.</p></div></div><div class="vv-c"><span>Estrategia</span><span>Contenido</span><span>Anuncios</span><span>Área comercial</span><span>Dirección de May</span><span>Un interlocutor</span><span>Visibilidad</span><span>Clientes nuevos</span><span>Ventas</span><span>Informes mensuales</span><span>Datos claros</span><span>Tranquilidad</span></div><div class="vv-d"><button type="button" aria-label="Un departamento entero" class="on"><i></i></button><button type="button" aria-label="Una sola dirección"><i></i></button><button type="button" aria-label="Un método que encadena"><i></i></button><button type="button" aria-label="Resultados que se ven"><i></i></button><button type="button" aria-label="Tiempo para lo tuyo"><i></i></button></div></div></div>
 <div class="vp-foot">
   <span>Cinco letras, un solo equipo y la dirección de May. Descubre cómo funciona cada fase.</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -2468,10 +2468,12 @@ $('#cpall').onclick=()=>$$('#cp .cub').forEach((w,k)=>setTimeout(()=>abre(w),k*1
 
 
 /* Adelanto VOICE en la portada */
-{const W=document.getElementById('vpw');if(W){const ps=[...W.querySelectorAll('.vpx-p')],ts=[...W.querySelectorAll('.vpx-t button')];let k=0,t=null;const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const on=i=>{k=i;ps.forEach((p,j)=>p.classList.toggle('on',j===i));ts.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('vis',j<=i);b.setAttribute('aria-pressed',j===i)})};
-const go=()=>{clearTimeout(t);if(calma)return;W.classList.add('play');t=setTimeout(()=>{on((k+1)%5);go()},5000)};
-ts.forEach((b,i)=>b.addEventListener('click',()=>{on(i);go()}));
+{const W=document.getElementById('vpw');if(W){const ss=[...W.querySelectorAll('.vv-s')],cs=[...W.querySelectorAll('.vv-c span')],ds=[...W.querySelectorAll('.vv-d button')];let k=0,t=null;const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const on=i=>{k=i;ss.forEach((p,j)=>p.classList.toggle('on',j===i));ds.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});const ks=ss[i].dataset.k.split(',').map(Number);cs.forEach((c,j)=>{const h=ks.includes(j);c.classList.toggle('hot',h);if(h)c.style.transitionDelay=(ks.indexOf(j)*.18+.25)+'s';else c.style.transitionDelay='0s';if(j<=Math.max(...ks))c.classList.add('seen')})};
+const go=()=>{clearTimeout(t);if(calma)return;W.classList.add('play');t=setTimeout(()=>{on((k+1)%ss.length);go()},4800)};
+ds.forEach((b,i)=>b.addEventListener('click',()=>{on(i);go()}));
+W.querySelector('.vv').addEventListener('mouseenter',()=>clearTimeout(t));W.querySelector('.vv').addEventListener('mouseleave',go);
+on(0);if(calma)cs.forEach(c=>c.classList.add('seen'));
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){on(k);go()}else{clearTimeout(t);W.classList.remove('play')}}),{threshold:.3}).observe(W)}}
 /* proceso */
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu aprobación."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
@@ -2793,6 +2795,40 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting){tryPlay()}else if(!v.paus
 /* Aviso del -20 % de Navidad más largo, crece hacia la izquierda */
 @media(min-width:1400px){.toasts .tpromo{width:370px!important;margin-left:-85px!important;padding:16px 20px!important}.toasts .tpromo .tth b{font-size:16px}}
 @media(min-width:1400px) and (max-width:1699px){.toasts .tpromo{width:330px!important;margin-left:-20px!important}}
+
+/* Inicio VOICE: lo que aporta, a la derecha del vídeo */
+.vv{position:relative;display:flex!important;flex-direction:column;justify-content:center;gap:clamp(14px,1.4vw,22px)!important;padding:clamp(24px,2.6vw,44px)!important;overflow:hidden}
+.vv-k{color:#f7a8c4;font:700 clamp(12px,.85vw,14px)/1 Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.vv-eq{display:flex;align-items:center;gap:4px;height:34px}
+.vv-eq i{flex:1;max-width:6px;height:20%;border-radius:9px;background:linear-gradient(#ff4f93,#c2185b);opacity:.85}
+.play .vv-eq i{animation:vveq 1.1s ease-in-out infinite alternate}
+.vv-eq i:nth-child(3n){animation-delay:-.3s}.vv-eq i:nth-child(4n+1){animation-delay:-.7s;background:#f7a8c4}.vv-eq i:nth-child(5n+2){animation-delay:-.5s}.vv-eq i:nth-child(7n){animation-delay:-.9s}
+@keyframes vveq{from{height:15%}to{height:100%}}
+.vv-ss{display:grid;min-height:clamp(120px,9.5vw,170px)}
+.vv-s{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s,transform .6s cubic-bezier(.2,1,.3,1),visibility 0s .5s}
+.vv-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .1s,transform .7s .1s cubic-bezier(.2,1,.3,1)}
+.vv-s strong{display:block;font:400 clamp(30px,2.7vw,50px)/1.02 Fraunces,Georgia,serif;color:#fff;margin-bottom:12px}
+.vv-s strong::first-letter{color:#ff4f93;font-style:italic}
+.vv-s p{margin:0;max-width:34ch;font-size:clamp(15.5px,1.08vw,18px);line-height:1.45;color:#f3d6e3}
+.vv-c{display:flex;flex-wrap:wrap;gap:8px}
+.vv-c span{padding:7px 13px;border-radius:99px;border:1px solid rgba(247,168,196,.22);color:rgba(247,168,196,.35);font:600 clamp(12.5px,.85vw,14px)/1 Figtree,sans-serif;transition:all .45s cubic-bezier(.2,1.4,.4,1)}
+.vv-c span.seen{opacity:1;transform:none}
+.vv-c span.hot{opacity:1;transform:scale(1.06);color:#fff;background:linear-gradient(135deg,#ff4f93,#c2185b);border-color:transparent;box-shadow:0 6px 22px -6px rgba(255,79,147,.8)}
+.vv-d{display:flex;gap:8px}
+.vv-d button{flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.vv-d i{display:block;width:100%;height:4px;border-radius:9px;background:rgba(247,168,196,.2);overflow:hidden;position:relative}
+.vv-d i::after{content:"";position:absolute;inset:0;background:#ff4f93;transform:scaleX(0);transform-origin:left}
+.vv-d .done i::after{transform:none}
+.play .vv-d .on i::after{animation:vvbar 4.8s linear forwards}
+.vv-d .on i::after{transform:none}.play .vv-d .on i::after{transform:scaleX(0)}
+@keyframes vvbar{to{transform:scaleX(1)}}
+.vv-d button:focus-visible{outline:2px solid #f7a8c4;outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.vv-eq i{height:60%}}
+.vpx-t.vv i{display:block!important}
+.vpx-t.vv .vv-d button{all:unset;flex:1 1 0!important;min-width:0;height:22px;display:flex!important;align-items:center;cursor:pointer}
+.vpx-t.vv .vv-d button i{width:100%}
+@media(max-width:860px){.vv{min-height:0!important}.vv-ss{min-height:130px}}
+
 </style>
 <script>
 /* Pregúntame por encima del aviso de cookies */
