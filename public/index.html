@@ -1922,7 +1922,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   </div>
   
 </div>
-<div class="vpx" id="vpw"><div class="vpx-s vpx-v"><video src="video/metodo-voice.mp4?v=3" poster="video/metodo-voice.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: qué es el Método VOICE"></video></div><div class="vpx-t vq" aria-label="Con VOICE: que te encuentren, que te escriban, que te recuerden, que te elijan y que te recomienden"><span class="vq-k" aria-hidden="true">Con VOICE, conseguimos</span><div class="vq-f" aria-hidden="true"><span class="vq-a">Que te</span><span class="vq-w"><span class="vq-t">encuentren</span><i class="vq-c"></i></span></div><span class="vq-n" aria-hidden="true"><b>01</b> / 05</span></div></div>
+<div class="vpx" id="vpw"><div class="vpx-s vpx-v"><video src="video/metodo-voice.mp4?v=3" poster="video/metodo-voice.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: qué es el Método VOICE"></video></div><div class="vpx-t vk"><span class="vk-k">Sube el volumen de tu marca</span><div class="vk-g"><div class="vk-d" role="slider" tabindex="0" aria-label="Volumen de tu marca" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><svg viewBox="0 0 220 220" aria-hidden="true"><g class="vk-ti"><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-135 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-125 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-115 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-105 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-95 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-85 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-75 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-65 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-55 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-45 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-35 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-25 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-15 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(-5 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(5 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(15 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(25 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(35 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(45 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(55 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(65 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(75 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(85 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(95 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(105 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(115 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(125 110 110)"/><line x1="110" y1="14" x2="110" y2="30" transform="rotate(135 110 110)"/></g><circle cx="110" cy="110" r="70" class="vk-o"/><circle cx="110" cy="110" r="58" class="vk-i"/><g class="vk-p"><line x1="110" y1="62" x2="110" y2="84"/></g></svg><span class="vk-h">Gíralo ↻</span></div><div class="vk-r"><strong class="vk-f">Nadie te oye</strong><ul class="vk-m"><li><span>Alcance</span><i><b></b></i></li><li><span>Mensajes</span><i><b></b></i></li><li><span>Clientes</span><i><b></b></i></li></ul></div></div></div></div>
 <div class="vp-foot">
   <span>Cinco letras, un solo equipo y la dirección de May. Descubre cómo funciona cada fase.</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -2468,9 +2468,18 @@ $('#cpall').onclick=()=>$$('#cp .cub').forEach((w,k)=>setTimeout(()=>abre(w),k*1
 
 
 /* Adelanto VOICE en la portada */
-{const W=document.getElementById('vpw');const B=W&&W.querySelector('.vq');if(B){const T=B.querySelector('.vq-t'),N=B.querySelector('.vq-n b');const P=['encuentren','escriban','recuerden','elijan','recomienden'];let i=0,vis=false,tm=null;const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;const wait=ms=>new Promise(r=>tm=setTimeout(r,ms));let busy=false;
-const loop=async()=>{if(busy)return;busy=true;while(vis&&!calma){await wait(2400);if(!vis)break;let w=T.textContent;while(w.length){w=w.slice(0,-1);T.textContent=w;await wait(45)}i=(i+1)%P.length;N.textContent='0'+(i+1);B.classList.add('cam');await wait(260);for(const ch of P[i]){T.textContent+=ch;await wait(75)}B.classList.remove('cam')}busy=false};
-if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)loop();else clearTimeout(tm)}),{threshold:.3}).observe(B)}}
+{const W=document.getElementById('vpw');const B=W&&W.querySelector('.vk');if(B){const D=B.querySelector('.vk-d'),TI=[...B.querySelectorAll('.vk-ti line')],PT=B.querySelector('.vk-p'),F=B.querySelector('.vk-f'),M=[...B.querySelectorAll('.vk-m b')];
+const FR=[[0,'Nadie te oye'],[20,'Empiezan a escucharte'],[45,'Te escriben'],[70,'Te eligen'],[90,'Todos hablan de ti']];let v=10,ft='',user=false,vis=false,raf=null,dir=1,t0=0;
+const set=n=>{v=Math.max(0,Math.min(100,n));const ang=-135+v*2.7;PT.setAttribute('transform','rotate('+ang+' 110 110)');TI.forEach((l,i)=>l.classList.toggle('on',i/27<=v/100&&v>0));D.setAttribute('aria-valuenow',Math.round(v));B.style.setProperty('--v',v/100);
+const k=[Math.pow(v/100,.7),Math.pow(v/100,1.3),Math.pow(v/100,2)];M.forEach((b,i)=>b.style.transform='scaleX('+Math.max(.03,k[i])+')');let f=FR[0][1];FR.forEach(([u,x])=>{if(v>=u)f=x});if(f!==ft){ft=f;F.classList.remove('in');void F.offsetWidth;F.textContent=f;F.classList.add('in');D.setAttribute('aria-valuetext',f)}};
+const demo=ts=>{if(user||!vis)return;if(!t0)t0=ts;const dt=Math.min(50,ts-t0);t0=ts;let n=v+dir*dt*.018;if(n>=100){n=100;dir=-1;t0=ts+1600}else if(n<=8){n=8;dir=1}set(n);raf=requestAnimationFrame(demo)};
+const stop=()=>{user=true;cancelAnimationFrame(raf);B.classList.add('user')};
+const fromPt=e=>{const r=D.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);let a=Math.atan2(x,-y)*180/Math.PI;a=Math.max(-135,Math.min(135,a));set((a+135)/2.7)};
+D.addEventListener('pointerdown',e=>{stop();D.setPointerCapture(e.pointerId);fromPt(e);D.classList.add('drag')});D.addEventListener('pointermove',e=>{if(D.classList.contains('drag'))fromPt(e)});['pointerup','pointercancel'].forEach(x=>D.addEventListener(x,()=>D.classList.remove('drag')));
+D.addEventListener('wheel',e=>{stop();e.preventDefault();set(v-Math.sign(e.deltaY)*6)},{passive:false});
+D.addEventListener('keydown',e=>{const k={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:20,PageDown:-20}[e.key];if(e.key==='Home'||e.key==='End'){stop();set(e.key==='Home'?0:100);e.preventDefault()}else if(k){stop();set(v+k);e.preventDefault()}});
+set(10);const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calma)set(60);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;cancelAnimationFrame(raf);t0=0;if(vis&&!user&&!calma)raf=requestAnimationFrame(demo)}),{threshold:.3}).observe(B)}}
 /* proceso */
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu aprobación."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
 $('#tline').insertAdjacentHTML('beforeend',S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><b>${i+1}</b><span>${s[0]}</span></button>`).join(''));
@@ -2792,22 +2801,32 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting){tryPlay()}else if(!v.paus
 @media(min-width:1400px){.toasts .tpromo{width:370px!important;margin-left:-85px!important;padding:16px 20px!important}.toasts .tpromo .tth b{font-size:16px}}
 @media(min-width:1400px) and (max-width:1699px){.toasts .tpromo{width:330px!important;margin-left:-20px!important}}
 
-/* Inicio VOICE: "Que te…" en gigante, la última palabra se escribe sola */
-.vpx-t.vq{display:flex!important;flex-direction:column;justify-content:center;gap:clamp(14px,1.4vw,24px);padding:0 0 0 clamp(0px,1vw,16px)!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
-.vq-k{color:#f7a8c4;font:700 clamp(12px,.85vw,14px)/1 Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.vpx-t.vq .vq-f{margin:0!important;font:400 clamp(50px,5vw,96px)/.95 Fraunces,Georgia,serif!important;color:#fff!important;letter-spacing:-.02em!important;max-width:none!important}
-.vpx-t.vq .vq-f span{font:inherit!important;font-style:inherit}
-.vpx-t.vq .vq-f .vq-w,.vpx-t.vq .vq-f .vq-t{font-style:italic!important}
-.vq-a{display:block}
-.vq-w{display:inline-flex;align-items:flex-end;font-style:italic;color:#ff4f93;text-shadow:0 8px 50px rgba(255,79,147,.45);white-space:nowrap}
-.vq-c{display:inline-block!important;width:.06em;height:.82em;margin:0 0 .08em .06em;background:#ff4f93;border-radius:2px;animation:vqblink 1s steps(1) infinite}
-.vq.cam .vq-c{animation:none}
-@keyframes vqblink{50%{opacity:0}}
-.vq-n{color:rgba(247,168,196,.55);font:600 clamp(13px,.9vw,15px)/1 Figtree,sans-serif;letter-spacing:.12em}
-.vq-n b{color:#fff}
-@media(max-width:1200px) and (min-width:861px){.vpx-t.vq .vq-f{font-size:clamp(44px,4.6vw,64px)!important}}
-@media(max-width:860px){.vpx-t.vq .vq-f{font-size:clamp(46px,13vw,72px)!important}.vpx-t.vq{padding:10px 0!important}}
-@media(prefers-reduced-motion:reduce){.vq-c{animation:none}}
+/* Inicio VOICE: mando de volumen que sube tu marca */
+.vpx-t.vk{display:flex!important;flex-direction:column;justify-content:center;gap:clamp(16px,1.6vw,26px);padding:0 0 0 clamp(0px,1vw,16px)!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;--v:.1}
+.vk-k{color:#f7a8c4;font:700 clamp(12px,.85vw,14px)/1 Figtree,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.vk-g{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,2.2vw,40px);align-items:center}
+.vk-d{position:relative;width:clamp(170px,14vw,250px);aspect-ratio:1;cursor:grab;touch-action:none;outline:none;border-radius:50%}
+.vk-d.drag{cursor:grabbing}
+.vk-d:focus-visible{box-shadow:0 0 0 3px #f7a8c4}
+.vk-d svg{display:block;width:100%;height:100%;overflow:visible}
+.vk-ti line{stroke:rgba(247,168,196,.22);stroke-width:5;stroke-linecap:round;transition:stroke .15s}
+.vk-ti line.on{stroke:#ff4f93;filter:drop-shadow(0 0 4px rgba(255,79,147,.8))}
+.vk-o{fill:#2a0b22;stroke:rgba(247,168,196,.25);stroke-width:2;filter:drop-shadow(0 calc(10px + var(--v)*14px) calc(20px + var(--v)*30px) rgba(255,79,147,calc(.15 + var(--v)*.5)))}
+.vk-i{fill:url(#vkg);fill:#3d1033;stroke:rgba(255,255,255,.08);stroke-width:2}
+.vk-p line{stroke:#fff;stroke-width:6;stroke-linecap:round}
+.vk-h{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;white-space:nowrap;color:rgba(247,168,196,.75);font:600 11px/1 Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;transition:opacity .3s}
+.vk.user .vk-h{opacity:0}
+.vk-r{min-width:0}
+.vpx-t.vk .vk-f{display:block;font:400 clamp(34px,3vw,56px)/1 Fraunces,Georgia,serif!important;color:#fff;margin-bottom:clamp(16px,1.6vw,26px);min-height:2em}
+.vk-f.in{animation:vkin .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes vkin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.vpx-t.vk .vk-m{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vpx-t.vk .vk-m li{display:grid;grid-template-columns:5.6em 1fr;align-items:center;gap:12px;color:#f3d6e3;font:600 clamp(13px,.9vw,15px)/1 Figtree,sans-serif!important}
+.vpx-t.vk .vk-m i{display:block!important;height:10px;border-radius:9px;background:rgba(247,168,196,.15);overflow:hidden}
+.vpx-t.vk .vk-m b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c2185b,#ff4f93);transform-origin:left;transform:scaleX(.03);transition:transform .2s ease-out}
+@media(max-width:1200px) and (min-width:861px){.vk-g{grid-template-columns:1fr;justify-items:start}}
+@media(max-width:860px){.vk-g{grid-template-columns:auto 1fr}.vk-d{width:140px}.vpx-t.vk .vk-f{font-size:clamp(26px,7vw,34px)!important}.vpx-t.vk{padding:10px 0!important}}
+@media(max-width:420px){.vk-g{grid-template-columns:1fr;justify-items:center}.vk-r{width:100%}.vk-d{width:170px}.vpx-t.vk .vk-f{text-align:center}}
 
 </style>
 <script>
