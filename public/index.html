@@ -1834,6 +1834,25 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 /* Delegar: final destacado */
 @media(max-width:700px){#metodo-voice .dl-z{min-height:420px}}
 #metodo-voice .dl-z.tu.fin #dlm{font-size:clamp(28px,2.6vw,42px)!important;line-height:1.15!important;max-width:18ch;animation:vqin .8s cubic-bezier(.2,1,.3,1) both}
+
+/* Servicios: versión seria */
+.ms.sx{position:static!important;height:auto!important;aspect-ratio:auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:none!important;padding:0!important}
+.sx-c{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:220px;padding:22px 22px 18px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-align:left;font:inherit;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.sx-t{display:flex;justify-content:space-between;align-items:center;width:100%}
+.sx-i{font:600 13px/1 Figtree,sans-serif;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.sx-c svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.sx-c b{font:400 clamp(23px,1.7vw,28px)/1.1 Fraunces,Georgia,serif;margin-top:8px}
+.sx-d{font-size:14.5px;line-height:1.45;color:color-mix(in srgb,var(--ink) 70%,transparent);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sx-f{display:flex;justify-content:space-between;width:100%;margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font:600 14px/1 Figtree,sans-serif}
+.sx-f span{color:var(--acc);transition:transform .25s}
+@media(hover:hover){.sx-c:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--acc)}.sx-c:hover .sx-f span{transform:translateX(4px)}}
+.sx-c:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sx-c .ms-n{position:absolute;top:-10px;right:-10px}
+.sx-v{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:28px;padding:22px 28px;background:#35102c;color:#fff;border-color:#35102c;box-shadow:6px 6px 0 var(--acc)}.sx-v b{margin:0;grid-column:1}.sx-v .sx-t{display:none}.sx-v .sx-d{grid-column:2;-webkit-line-clamp:2}.sx-v .sx-f{grid-column:3;margin:0;padding:0;border:0;gap:10px;width:auto;font-size:15px}
+@media(max-width:760px){.sx-v{grid-template-columns:1fr;row-gap:8px;padding:18px}.sx-v .sx-d,.sx-v .sx-f,.sx-v b{grid-column:1}}
+.sx-v .sx-i{color:#f7a8c4}.sx-v .sx-d{color:#e6c6d6}.sx-v .sx-f{border-color:rgba(255,255,255,.2)}.sx-v .sx-f span{color:#f7a8c4}
+@media(max-width:1100px){.ms.sx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.ms.sx{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sx-c{min-height:170px;padding:16px 14px 14px;gap:6px}.sx-c b{font-size:19px}.sx-d{font-size:13px;-webkit-line-clamp:2}.sx-f{font-size:12.5px;padding-top:10px}}
 </style>
 </head>
 <body>
@@ -1910,7 +1929,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <div class="sv-head"><div>
     <div class="kick">Servicios y precios</div>
     <h2>Todo lo que puedo hacer <em>por tu negocio</em></h2>
-    <p class="lead">Cada pieza de la mesa es un servicio. Abre la que necesites para ver qué incluye y cuánto cuesta.</p>
+    <p class="lead">Doce áreas de trabajo. Abre la que necesites para ver los servicios que incluye.</p>
 </div></div>
 <div class="sv-stage" id="mp"><div class="ms" id="mpmap" role="group" aria-label="Áreas de servicio"></div>
 <dialog class="mp-pan" id="tp" aria-labelledby="mp-h"></dialog></div>
@@ -2288,7 +2307,9 @@ const PZ=(()=>{const K='#35102c',C='#c2185b',P='#f7a8c4',S='#fbd9e5',W='#fff',T=
 v:()=>`<svg viewBox="0 0 240 250"><path fill="${W}" d="M22 6h178v60H22z" transform="rotate(-2 110 30)"/><path fill="${P}" d="M40 14h178v60H40z" transform="rotate(2 120 40)"/><path fill="#240a1e" d="M0 34h92l16 20h132v30H0z"/><path fill="${K}" d="M0 64h240v186H0z"/><path fill="${W}" d="M18 88h204v74H18z"/>${T(120,118,24,FG,'Todo el área, con el',K,M+' '+B+' textLength="184" lengthAdjust="spacingAndGlyphs"')}${T(120,150,30,FR,'Método VOICE',C,M+' font-weight="600" font-style="italic" textLength="184" lengthAdjust="spacingAndGlyphs"')}${T(20,220,26,FG,'Ver los planes →',W,B+' textLength="186" lengthAdjust="spacingAndGlyphs"')}</svg>`}})();
 const mpEl=$('#mp'),mpS=$('#mpmap'),pfp=$('#tp');
 let curCat=-1,mpOn=false;
+const SERIO=true,ICO=['M4 19V9M10 19V5M16 19v-7M22 19H2','M4 6h16v10H8l-4 4zM8 10h8M8 13h5','M3 7h13v10H3zM16 10l5-3v10l-5-3','M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5','M3 6h18v12H3zM3 7l9 6 9-6','M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z','M4 9h16v10H4zM8 5v4M16 5v4M4 13h16','M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5','M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0','M8 4h8v5H8zM12 9v3M5 21v-5h14v5M3 21h18','M3 17l6-6 4 4 8-8M15 7h6v6','M4 19.5V5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM19 18v3H6'];
 function mpDraw(){
+  if(SERIO){mpS.classList.add('sx');mpS.innerHTML=CATS.map((c,i)=>`<button type="button" class="sx-c" id="mp-${i}" data-i="${i}" aria-haspopup="dialog" aria-label="${c.name}, ${c.items.length} servicios"><span class="sx-t"><span class="sx-i">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg></span><b>${c.name}</b><span class="sx-d">${c.items.slice(0,3).map(x=>x[0]).join(' · ')}</span><span class="sx-f">${c.items.length} servicios<span>Ver →</span></span><span class="ms-n"></span></button>`).join('')+`<a class="sx-c sx-v" href="/metodo-voice"><span class="sx-t"><span class="sx-i">Todo el área</span></span><b>Método VOICE</b><span class="sx-d">Delega el marketing y las ventas completos en un solo equipo, con la dirección de May.</span><span class="sx-f">Ver el método<span>→</span></span></a>`;mpOn=true;mpPaint();return}
   const desde=c=>'desde '+Math.min(...c.items.map(x=>x[1])).toString().replace(/\B(?=(\d{3})+$)/g,'.')+' €',st=m=>`--x:${m[1]};--y:${m[2]};--w:${m[3]};--r:${m[4]}deg;--o:${m[5]}`;
   mpS.innerHTML=MESA.map(m=>{const c=CATS[m[0]],d=desde(c);return `<button type="button" class="ms-p${m[6]?' an':''}" id="mp-${m[0]}" data-i="${m[0]}" style="${st(m)}" aria-haspopup="dialog" aria-label="${c.name}, ${c.items.length} servicios, ${d}">${PZ[m[0]](d).replace('<svg ','<svg aria-hidden="true" ')}<span class="ms-n"></span></button>`}).join('')+`<a class="ms-p an" href="/metodo-voice" style="${st([0,1112,648,240,1.6,13])}" aria-label="Delegar todo el área con el Método VOICE">${PZ.v().replace('<svg ','<svg aria-hidden="true" ')}</a>`;
   mpOn=true;mpPaint();
@@ -2319,7 +2340,7 @@ function tab(i,fromUser){
 }
 window.__openTab=(i,u)=>setTimeout(()=>{if(i!==curCat)tab(i,u)},420);
 mpEl.addEventListener('click',e=>{
-  const z=e.target.closest('.ms-p[data-i]');if(z){tab(+z.dataset.i,true);return}
+  const z=e.target.closest('.ms-p[data-i],.sx-c[data-i]');if(z){tab(+z.dataset.i,true);return}
   if(e.target===pfp||e.target.closest('.mp-x')){closeCat(e.detail===0);return}
   const go=e.target.closest('[data-go]');if(go){tab(+go.dataset.go,true);return}
   if(e.target.closest('.add')||e.target.closest('a'))return;
