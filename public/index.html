@@ -332,6 +332,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 @media(max-width:700px){#en-tu-negocio .gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sobre-mi .vals{margin-top:24px}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+#sobre-mi .cta2 .btn{min-height:62px;padding:0 34px;font-size:18px;border-radius:10px}
 .split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,3.5vw,72px);align-items:stretch}
 .split2>.main{display:flex;flex-direction:column}
 .crow{display:flex;gap:28px;align-items:flex-start}
@@ -351,6 +352,9 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .svcc{border:1.5px solid var(--ink);border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--card) 70%);padding:22px 24px;box-shadow:6px 6px 0 var(--acc)}
 .svch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .svch span{font-size:13px;opacity:.65}
+#sobre-mi .svch{background:var(--deep);margin:-22px -24px 16px;padding:14px 24px;border-radius:11px 11px 0 0}
+#sobre-mi .svch small{color:#f7a8c4}
+#sobre-mi .svch span{opacity:1;color:#fbe9f1}
 .svt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .svt button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .svt svg{width:30px;height:30px;color:var(--acc);transition:color .2s}
@@ -1397,6 +1401,11 @@ img{max-width:100%}
 #contacto .contact-body .kick{margin-bottom:2px}
 #contacto .contact-body h2{margin:0!important}
 #contacto .contact-body .lead{margin:0!important}
+#contacto .contact-card{background:var(--deep);border-color:var(--deep);box-shadow:8px 8px 0 var(--acc)}
+#contacto .contact-body h2{color:#fbe9f1!important}
+#contacto .contact-body h2 em{color:#f7a8c4}
+#contacto .contact-body .lead{color:#e6c6d6!important}
+#contacto .contact-body .kick{color:#f7a8c4}
 @media(max-width:640px){
   #contacto .contact-card{grid-template-columns:minmax(0,1fr);border-radius:20px}
   #contacto .contact-media{height:auto}
