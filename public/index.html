@@ -2274,7 +2274,7 @@ const freqLabel=u=>u==='/mes'?'Mensual':u==='/envío'?'Por envío':u==='/página
 /* iPhone: cuando Safari encoge su barra queda libre la esquina y el asistente baja hasta ella */
 if(/iPhone/.test(navigator.userAgent)&&!navigator.standalone){let base=innerHeight,w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;base=innerHeight}base=Math.min(base,innerHeight);document.getElementById('chatb').classList.toggle('low',innerHeight-base>30)})}
 /* Mesa de trabajo: [índice, x, y, ancho, giro, orden en móvil, ancha en móvil] sobre un lienzo de 1360 x 900 */
-const MESA=[[0,4,8,350,-2.2,1,1],[1,366,0,226,1.6,2,0],[7,622,18,372,-1.1,4,1],[8,1066,0,230,2.6,8,0],
+const MESA=[[0,4,8,350,-2.2,1,1],[1,366,0,226,1.6,2,0],[7,622,18,372,-1.1,4,1],[8,1030,0,230,2.6,8,0],
  [2,18,312,322,1.8,5,0],[3,384,352,212,-2.4,3,0],[4,632,214,344,1.5,9,1],[9,1138,300,206,-1.8,10,0],
  [5,622,474,226,-1.4,7,0],[10,884,456,214,2,11,0],[6,2,650,352,-2.6,12,1],[11,384,664,206,2.4,6,0]];
 const PZ=(()=>{const K='#35102c',C='#c2185b',P='#f7a8c4',S='#fbd9e5',W='#fff',T=(x,y,z,f,t,c,o='')=>`<text x="${x}" y="${y}" font-family="${f}" font-size="${z}" fill="${c||K}" ${o}>${t}</text>`,
