@@ -1842,6 +1842,17 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .sx-v .sx-i{color:#f7a8c4}.sx-v .sx-d{color:#e6c6d6}.sx-v .sx-f{border-color:rgba(255,255,255,.2)}.sx-v .sx-f span{color:#f7a8c4}
 @media(max-width:1100px){.ms.sx{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.ms.sx{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sx-c{min-height:170px;padding:16px 14px 14px;gap:6px}.sx-c b{font-size:19px}.sx-d{font-size:13px;-webkit-line-clamp:2}.sx-f{font-size:12.5px;padding-top:10px}}
+
+/* Asistente más grande y legible en ordenador */
+@media(min-width:1000px){
+.chatp{width:min(480px,calc(100vw - 48px))!important;height:min(720px,calc(100dvh - 60px))!important;right:24px!important;bottom:24px!important;border-radius:20px}
+.chh{padding:16px 18px}.chh img{width:46px;height:46px}.chh b{font-size:21px}.chh small{font-size:13.5px}
+.chl{padding:18px;gap:12px}
+.msg{font-size:16.5px;line-height:1.55;padding:12px 16px}
+.chs button{font-size:14.5px;padding:8px 14px}
+.chf{padding:14px}.chf input{font-size:16.5px;padding:13px 14px}.chf button{font-size:16px;padding:0 18px}
+}
+@media(min-width:1600px){.chatp{width:520px!important;height:min(780px,calc(100dvh - 60px))!important}.msg{font-size:17px}}
 </style>
 </head>
 <body>
@@ -2218,7 +2229,7 @@ function quiz(){
   $('#qb').style.width=(qi/Q.length*100)+'%';
   if(qi<Q.length){
     const q=Q[qi];
-    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('<i'+(k<qi?' class="on"':'')+'></i>')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABCD'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
+    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>(k?`<i class="${k<=qi?'on':''}"></i>`:'')+`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABCD'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
     const o=$('#quiz .opts');
     if(o){const unlock=ev=>{if(ev.pointerType==='mouse'){o.classList.remove('q-lock');o.removeEventListener('pointermove',unlock)}};o.addEventListener('pointermove',unlock,{passive:true})}
     return;
