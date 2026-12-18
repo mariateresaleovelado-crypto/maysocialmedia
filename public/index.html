@@ -1836,6 +1836,17 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .chf{padding:14px}.chf input{font-size:16.5px;padding:13px 14px}.chf button{font-size:16px;padding:0 18px}
 }
 @media(min-width:1600px){.chatp{width:520px!important;height:min(780px,calc(100dvh - 60px))!important}.msg{font-size:17px}}
+
+/* Pregúntame: borde blanco para que destaque sobre fondos oscuros */
+.chatb{border:2px solid #fff!important}
+/* Test: la línea se rellena de rosa hasta cada número */
+.qsteps i{position:relative;height:3px!important;border-radius:3px;background:var(--line)!important;overflow:hidden}
+.qsteps i::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#f7a8c4,#ff4f93,var(--acc));transform:scaleX(0);transform-origin:left}
+.qsteps i.on::after{transform:scaleX(1)}
+.qsteps i.nv::after{animation:qfill .7s cubic-bezier(.4,0,.2,1) both}
+@keyframes qfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.qsteps span.done b,.qsteps span.now b{transition:background .3s}
+@media(prefers-reduced-motion:reduce){.qsteps i.nv::after{animation:none}}
 </style>
 </head>
 <body>
@@ -2212,7 +2223,7 @@ function quiz(){
   $('#qb').style.width=(qi/Q.length*100)+'%';
   if(qi<Q.length){
     const q=Q[qi];
-    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>(k?`<i class="${k<=qi?'on':''}"></i>`:'')+`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABCD'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
+    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>(k?`<i class="${k<qi?'on':k==qi?'on nv':''}"></i>`:'')+`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABCD'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
     const o=$('#quiz .opts');
     if(o){const unlock=ev=>{if(ev.pointerType==='mouse'){o.classList.remove('q-lock');o.removeEventListener('pointermove',unlock)}};o.addEventListener('pointermove',unlock,{passive:true})}
     return;
@@ -2438,7 +2449,9 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu aprobación."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
 $('#tline').insertAdjacentHTML('beforeend',S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><b>${i+1}</b><span>${s[0]}</span></button>`).join(''));
 const SX=[["30 minutos",["Conocemos tu negocio","Detectamos oportunidades","Sin compromiso"]],["En 48 horas",["Objetivos claros","Acciones y equipo","Precio cerrado"]],["Primera semana",["Estrategia y método","Calendario / guiones","Tú apruebas antes de salir"]],["Cada mes",["Informe con May","Ajustes del plan","Foco en clientes"]]];
-function step(i){$$('#tline button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<=i));$('#tfill').style.width=(i/3*100)+'%';
+function tfillA(i){const f=$('#tfill'),b=$$('#tline button')[i];if(!f||!b)return;const fr=f.getBoundingClientRect(),br=b.querySelector('b').getBoundingClientRect();f.style.width=Math.max(0,br.left+br.width/2-fr.left)+'px'}
+let tAct=0;addEventListener('resize',()=>tfillA(tAct));if('IntersectionObserver' in window&&$('#tline'))new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tfillA(tAct)})).observe($('#tline'));
+function step(i){tAct=i;$$('#tline button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<=i));tfillA(i);
 $('#tdet').innerHTML=`<div class="tdl"><div class="tdh"><span class="tnum">Paso ${i+1} de 4</span><span class="tchip">${SX[i][0]}</span></div><h3>${S[i][0]}</h3><p>${S[i][1]}</p><ul>${SX[i][1].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="tnext">${i<3?'Siguiente paso →':'Volver al inicio ↺'}</button></div><div class="tdr"><span class="tbig">0${i+1}</span><div class="tbar">${[0,1,2,3].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><small>${['Nos conocemos','Te propongo','Empezamos','Crecemos'][i]}</small></div>`;
 $('#tdet .tnext').onclick=()=>step(i<3?i+1:0)}
 $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)});
