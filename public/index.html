@@ -1796,6 +1796,24 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .hero .msg1 .mtop b{font-size:clamp(18px,1.4vw,22px)!important}
 .hero .cta{margin-top:clamp(22px,2.4vw,38px)!important;gap:14px!important}
 .hero .cta .btn{min-height:clamp(60px,4.4vw,72px)!important;padding:0 clamp(18px,1.5vw,28px)!important;font-size:clamp(18px,1.3vw,21px)!important}}
+
+/* Portada: adelanto del Método VOICE con onda */
+.vpw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,22px);margin-top:clamp(26px,3vw,44px)}
+.vpw-g{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px 16px;border-radius:18px;border:1px solid rgba(247,168,196,.18);background:rgba(255,255,255,.03);color:#fff;text-decoration:none;transition:background .4s,border-color .4s,transform .4s}
+.vpw-o{display:flex;justify-content:space-between;align-items:center;width:100%;height:clamp(70px,7vw,110px);padding:0 6%}
+.vpw-o i{display:block;width:clamp(4px,.55vw,8px);height:var(--h);border-radius:99px;background:#4a1a3e;transition:background .5s;transform-origin:center}
+.vpw-o i.pt{height:auto;aspect-ratio:1}
+.vpw-g em{font:italic 600 clamp(40px,4vw,64px)/1 Fraunces,Georgia,serif;color:#9a4f84;transition:color .4s}
+.vpw-g small{font:600 clamp(13px,1vw,16px)/1.2 Figtree,sans-serif!important;color:#cfaec1;letter-spacing:.04em}
+.vpw-g.on{background:rgba(255,79,147,.1);border-color:rgba(247,168,196,.5);transform:translateY(-4px)}
+.vpw-g.on .vpw-o i{background:var(--c,#f7a8c4);box-shadow:0 0 12px color-mix(in srgb,var(--c,#f7a8c4) 55%,transparent);animation:vwb 1.2s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.vpw-g.on .vpw-o i.pt{background:#f7a8c4}
+.vpw-g.on em{color:#fff;text-shadow:0 0 24px rgba(255,79,147,.7)}.vpw-g.on small{color:#fff}
+.vpw-g:focus-visible{outline:3px solid #f7a8c4;outline-offset:3px}
+#voice-preview .vp-top{grid-template-columns:minmax(0,1fr)!important}
+#voice-preview .vp-top h2{max-width:32ch}#voice-preview .vp-top .lead{max-width:70ch}
+@media(max-width:700px){.vpw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.vpw-g{padding:12px 4px;border-radius:12px;gap:6px}.vpw-o{height:56px;padding:0 4%}.vpw-o i{width:3px}.vpw-o i:nth-child(even){display:none}.vpw-g em{font-size:30px}.vpw-g small{font-size:10px!important;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.vpw-g.on .vpw-o i{animation:none}}
 </style>
 </head>
 <body>
@@ -1842,21 +1860,11 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
     <h2>Si no tienes área de marketing y ventas, <em>la creamos para ti</em></h2>
     <p class="lead">Vamos más allá de la publicación de contenidos: portavoz de marca, representación en eventos, posicionamiento en Google y acción comercial, con una metodología propia.</p>
   </div>
-  <div class="vp-roi-pill">
-    <small>Ventaja estratégica</small>
-    <b>Un departamento completo, operativo desde el inicio</b>
-    <p>Sin procesos de selección, rotación ni curvas de aprendizaje: cuentas con especialistas en redes, SEO, vídeo, eventos y acción comercial desde el primer día.</p>
-  </div>
+  
 </div>
-<div class="v-pills5">
-  <div class="v-letter"><span class="vl">V</span><span class="ven">Visibility</span><h3>Visibilidad</h3><p>Redes sociales, SEO en Google, Google Maps y anuncios para que te elijan primero.</p></div>
-  <div class="v-letter"><span class="vl">O</span><span class="ven">Outreach</span><h3>Captación activa</h3><p>Prospección B2B, atención telefónica y de WhatsApp, leads y agenda de citas.</p></div>
-  <div class="v-letter"><span class="vl">I</span><span class="ven">Image</span><h3>Imagen y portavoz</h3><p>Somos la portavoz de tu marca en vídeos promocionales y cuidamos cada pieza visual.</p></div>
-  <div class="v-letter"><span class="vl">C</span><span class="ven">Conversion</span><h3>Ventas y cierre</h3><p>Visitas comerciales, reuniones con clientes, seguimiento de presupuestos y CRM.</p></div>
-  <div class="v-letter"><span class="vl">E</span><span class="ven">Events</span><h3>Representación</h3><p>Te representamos en eventos, ferias, charlas, networking y acuerdos locales.</p></div>
-</div>
+<div class="vpw" id="vpw" aria-label="Las cinco fases del Método VOICE"><a class="vpw-g" href="/metodo-voice" style="--g:0"><span class="vpw-o" aria-hidden="true"></span><em>V</em><small>Visibilidad</small></a><a class="vpw-g" href="/metodo-voice" style="--g:1"><span class="vpw-o" aria-hidden="true"></span><em>O</em><small>Captación</small></a><a class="vpw-g" href="/metodo-voice" style="--g:2"><span class="vpw-o" aria-hidden="true"></span><em>I</em><small>Imagen</small></a><a class="vpw-g" href="/metodo-voice" style="--g:3"><span class="vpw-o" aria-hidden="true"></span><em>C</em><small>Cierre</small></a><a class="vpw-g" href="/metodo-voice" style="--g:4"><span class="vpw-o" aria-hidden="true"></span><em>E</em><small>Eventos</small></a></div>
 <div class="vp-foot">
-  <span>Equipo completo + dirección estratégica de May</span>
+  <span>Cinco fases, un solo equipo y la dirección de May. Descubre cómo funciona cada una.</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
     <a class="btn" href="/metodo-voice">Descubrir el Método VOICE →</a>
     <a class="btn ghl" href="/planes#planes-voice">Ver planes de empresa</a>
@@ -2392,6 +2400,14 @@ $('#cp').addEventListener('click',e=>{const w=e.target.closest('.cp-w');if(!w)re
 $('#cpall').onclick=()=>$$('#cp .cub').forEach((w,k)=>setTimeout(()=>abre(w),k*160));
 })();
 
+
+/* Adelanto VOICE en la portada */
+{const W=document.getElementById('vpw');if(W){const C=['#f7a8c4','#ff4f93','#c2185b','#fbd9e5','#e86aa0'];let sd=11;const r=()=>(sd=(sd*9301+49297)%233280)/233280;
+W.querySelectorAll('.vpw-o').forEach(o=>{o.innerHTML=Array.from({length:9},()=>{const t=r();return t<.18?'<i class="pt"></i>':`<i style="--h:${28+r()*62|0}%;--c:${C[r()*5|0]};--dl:${(r()*1.2).toFixed(2)}s"></i>`}).join('')});
+const gs=[...W.querySelectorAll('.vpw-g')];let k=0,t=null,calma=matchMedia('(prefers-reduced-motion:reduce)').matches;const on=i=>gs.forEach((g,j)=>g.classList.toggle('on',j===i));on(0);
+const go=()=>{if(calma)return;clearInterval(t);t=setInterval(()=>{k=(k+1)%5;on(k)},2200)};
+gs.forEach((g,i)=>{g.addEventListener('mouseenter',()=>{clearInterval(t);k=i;on(i)});g.addEventListener('focus',()=>{clearInterval(t);k=i;on(i)})});W.addEventListener('mouseleave',go);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?go():clearInterval(t)),{threshold:.3}).observe(W)}}
 /* proceso */
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu aprobación."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
 $('#tline').insertAdjacentHTML('beforeend',S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><b>${i+1}</b><span>${s[0]}</span></button>`).join(''));
