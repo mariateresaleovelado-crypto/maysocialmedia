@@ -257,7 +257,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 
 .bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:30;background:var(--ink);color:var(--bg);border:1.5px solid var(--pink);border-radius:10px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;width:min(580px,calc(100% - 24px));transition:transform .35s,opacity .35s,visibility .35s;opacity:0;visibility:hidden;pointer-events:none;margin-bottom:env(safe-area-inset-bottom)}
 .bar.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}.bar span{flex:1;font-size:15px}.bar .btn{background:var(--acc);border-color:var(--acc);color:#fff;min-height:44px;white-space:nowrap}
-.chatb{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 6px;border-radius:999px;border:2px solid #fff;background:#35102c;color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(53,16,44,.24);transition:bottom .35s,background .18s,box-shadow .18s}
+.chatb{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 6px;border-radius:999px;border:0;background:#35102c;color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(53,16,44,.24);transition:bottom .35s,background .18s,box-shadow .18s}
 .chatb img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%}.chatb:hover{background:#c2185b;box-shadow:0 8px 24px rgba(53,16,44,.3)}.chatb:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .chatp{position:fixed;right:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 90px));display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
 .chatp[hidden],.chatb[hidden],.chs[hidden]{display:none!important}
@@ -332,7 +332,6 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 @media(max-width:700px){#en-tu-negocio .gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sobre-mi .vals{margin-top:24px}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-#sobre-mi .cta2 .btn{min-height:62px;padding:0 34px;font-size:18px;border-radius:10px}
 .split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,3.5vw,72px);align-items:stretch}
 .split2>.main{display:flex;flex-direction:column}
 .crow{display:flex;gap:28px;align-items:flex-start}
@@ -352,9 +351,6 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .svcc{border:1.5px solid var(--ink);border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--card) 70%);padding:22px 24px;box-shadow:6px 6px 0 var(--acc)}
 .svch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .svch span{font-size:13px;opacity:.65}
-#sobre-mi .svch{background:var(--deep);margin:-22px -24px 16px;padding:14px 24px;border-radius:11px 11px 0 0}
-#sobre-mi .svch small{color:#f7a8c4}
-#sobre-mi .svch span{opacity:1;color:#fbe9f1}
 .svt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .svt button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .svt svg{width:30px;height:30px;color:var(--acc);transition:color .2s}
@@ -400,7 +396,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text
 .qsteps span b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);font-size:13px;background:var(--card)}
 .qsteps span.now{opacity:1;font-weight:600}.qsteps span.now b{background:var(--deep);color:#fff}
 .qsteps span.done{opacity:1}.qsteps span.done b{background:var(--acc);border-color:var(--acc);color:#fff}
-.qsteps i{flex:1;min-width:16px;max-width:80px;height:2px;background:var(--line);transition:background .5s}.qsteps i.on{background:var(--acc)}
+.qsteps i{flex:1;min-width:16px;max-width:80px;height:1.5px;background:var(--line)}.qsteps i.on{background:var(--acc)}
 #test .qin h3{font-size:clamp(26px,2.2vw,34px);margin:0}
 #test .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 #test .opts button{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:150px;padding:20px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;font:500 17px/1.35 Figtree;position:relative;transition:transform .2s,box-shadow .2s,background .2s,color .2s;-webkit-tap-highlight-color:transparent}
@@ -1271,13 +1267,7 @@ img{max-width:100%}
 .vz-l{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.4vw,22px);margin-top:18px}
 .vz-l button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px;border:0;border-radius:12px;background:none;color:#cfaec1;cursor:pointer;transition:background .3s,color .3s}
 .vz-l em{font:italic 600 clamp(26px,2.6vw,38px)/1 Fraunces,Georgia,serif}
-.vz-l small{font:400 clamp(20px,1.9vw,30px)/1.05 Fraunces,Georgia,serif!important;letter-spacing:-.01em}
-.vq:not(.play) .vz-l button{opacity:0}
-.vq.play .vz-l button{animation:vzin .7s cubic-bezier(.2,1.3,.4,1) both}
-.vq.play .vz-l button:nth-child(2){animation-delay:.25s}.vq.play .vz-l button:nth-child(3){animation-delay:.5s}.vq.play .vz-l button:nth-child(4){animation-delay:.75s}.vq.play .vz-l button:nth-child(5){animation-delay:1s}
-@keyframes vzin{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
-.vz-l button{flex-direction:column;min-height:clamp(120px,10vw,160px)!important}
-.vz-l em{font-size:clamp(44px,4.4vw,70px)!important}
+.vz-l small{font:600 14px/1.1 Figtree,sans-serif!important}
 .vz-l button.hecho{color:#f7a8c4}
 .vz-l button[aria-selected=true]{background:#fbd9e5;color:#35102c}
 @media(hover:hover){.vz-l button:not([aria-selected=true]):hover{color:#fff;background:rgba(255,255,255,.07)}}
@@ -1402,18 +1392,11 @@ img{max-width:100%}
 /* Sección Hablemos (#contacto): cabecera editorial integrada igual que el resto de la web */
 #contacto .contact-card{display:grid;grid-template-columns:clamp(165px,15vw,220px) minmax(0,1fr);align-items:center;background:linear-gradient(125deg,var(--pk2) 0%,var(--card) 60%);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
 #contacto .contact-media{display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden;height:100%}
-#contacto .contact-media{background:#fbd9e5;padding:16px}
-#contacto .contact-media img{border-radius:14px;border:2px solid #fff;-webkit-mask-image:none!important;mask-image:none!important;object-position:50% 22%;height:auto!important;aspect-ratio:4/5}
 #contacto .contact-media img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 85%;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to left,transparent 0%,#000 18%,#000 100%)}
 #contacto .contact-body{padding:24px 26px;display:flex;flex-direction:column;gap:8px;min-width:0}
 #contacto .contact-body .kick{margin-bottom:2px}
 #contacto .contact-body h2{margin:0!important}
 #contacto .contact-body .lead{margin:0!important}
-#contacto .contact-card{background:var(--deep);border-color:var(--deep);box-shadow:8px 8px 0 var(--acc)}
-#contacto .contact-body h2{color:#fbe9f1!important}
-#contacto .contact-body h2 em{color:#f7a8c4}
-#contacto .contact-body .lead{color:#e6c6d6!important}
-#contacto .contact-body .kick{color:#f7a8c4}
 @media(max-width:640px){
   #contacto .contact-card{grid-template-columns:minmax(0,1fr);border-radius:20px}
   #contacto .contact-media{height:auto}
@@ -2455,7 +2438,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{
 const S=[["Hablamos","Una llamada gratis de 30 minutos para conocer tu negocio, tus objetivos y si encajas mejor en un plan de redes, servicios sueltos o el Método VOICE."],["Propuesta","En 48 horas te enviamos una propuesta clara con objetivos, acciones concretas, equipo implicado y precio cerrado."],["Arranque","Diseñamos tu estrategia, calendario, guiones comerciales o sistema VOICE. Nada se publica ni se activa sin tu aprobación."],["Mejora","Cada mes revisas con May los resultados reales (visibilidad, contactos y ventas) y ajustamos el plan para seguir creciendo."]];
 $('#tline').insertAdjacentHTML('beforeend',S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><b>${i+1}</b><span>${s[0]}</span></button>`).join(''));
 const SX=[["30 minutos",["Conocemos tu negocio","Detectamos oportunidades","Sin compromiso"]],["En 48 horas",["Objetivos claros","Acciones y equipo","Precio cerrado"]],["Primera semana",["Estrategia y método","Calendario / guiones","Tú apruebas antes de salir"]],["Cada mes",["Informe con May","Ajustes del plan","Foco en clientes"]]];
-function step(i){$$('#tline button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<=i));$('#tfill').style.width='calc('+(i*25)+'% + 22px)';
+function step(i){$$('#tline button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<=i));$('#tfill').style.width=(i/3*100)+'%';
 $('#tdet').innerHTML=`<div class="tdl"><div class="tdh"><span class="tnum">Paso ${i+1} de 4</span><span class="tchip">${SX[i][0]}</span></div><h3>${S[i][0]}</h3><p>${S[i][1]}</p><ul>${SX[i][1].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="tnext">${i<3?'Siguiente paso →':'Volver al inicio ↺'}</button></div><div class="tdr"><span class="tbig">0${i+1}</span><div class="tbar">${[0,1,2,3].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><small>${['Nos conocemos','Te propongo','Empezamos','Crecemos'][i]}</small></div>`;
 $('#tdet .tnext').onclick=()=>step(i<3?i+1:0)}
 $('#tline').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)});
