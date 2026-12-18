@@ -1870,6 +1870,10 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 @media(max-width:600px){#contacto .contact-card.cv2{grid-template-columns:104px minmax(0,1fr)!important;gap:16px;padding:16px!important;box-shadow:6px 6px 0 var(--acc)!important}#contacto .cv2 .contact-body h2{font-size:27px!important}.cv2-b{display:none}.cv2-t span{font-size:12.5px}#contacto .cv2 .contact-media img{border-width:3px!important}}
 
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* Portada: sin hueco rosa al final */
+.hero{padding-bottom:clamp(20px,2vw,32px)!important}
+@media(min-width:1001px){.hero .wrap{align-items:end!important}.hero .wrap>div:first-child{align-self:center}}
 </style>
 </head>
 <body>
@@ -2760,5 +2764,10 @@ const tryPlay=()=>{if(!stop)v.play().catch(()=>{})};
 if(!calm){tryPlay();v.addEventListener('canplay',tryPlay,{once:true})}
 b.addEventListener('click',()=>{if(v.paused){stop=false;v.play().catch(()=>{})}else{stop=true;v.pause()}});
 new IntersectionObserver(es=>{if(es[0].isIntersecting){tryPlay()}else if(!v.paused)v.pause()},{rootMargin:'320px 0px',threshold:.01}).observe(v)})();</script>
+<script>
+/* Pregúntame por encima del aviso de cookies */
+(function(){function fit(){var b=document.querySelector('.chatb');if(!b)return;var c=document.getElementById('may-ck-banner');b.style.bottom='';if(!c)return;var cr=c.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.right>cr.left&&br.left<cr.right&&br.bottom>cr.top){b.style.bottom=(innerHeight-cr.top+10)+'px'}}
+new MutationObserver(fit).observe(document.body,{childList:true});addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,600);document.addEventListener('click',function(){setTimeout(fit,50)})})();
+</script>
 </body>
 </html>
