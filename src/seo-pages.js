@@ -1015,7 +1015,7 @@ function renderBlogArticle(g, cfg) {
 </div></section>
 <script>
 (function(){var ls=[].slice.call(document.querySelectorAll('.toc a'));if(!ls.length||!('IntersectionObserver' in window))return;
-var m={};ls.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)m[t.id]=a});
+var m={};ls.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)m[t.id]=a});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&m[e.target.id]){ls.forEach(function(x){x.classList.remove('on')});m[e.target.id].classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});Object.keys(m).forEach(function(id){io.observe(document.getElementById(id))});
 })();
 </script>

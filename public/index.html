@@ -1786,16 +1786,21 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .vpx-p.on strong{animation:vqin .6s cubic-bezier(.2,1,.3,1) both}
 .vpx-d{position:relative;max-width:34ch;font-size:clamp(17px,1.35vw,22px);line-height:1.45;color:#f3d6e3}
 .vpx-p.on .vpx-d{animation:vqin .7s .2s both}
-.vpx-t{display:flex;flex-direction:column;gap:8px;justify-content:center}
-.vpx-t button{position:relative;display:flex;align-items:center;gap:16px;padding:12px 18px;border:1px solid rgba(247,168,196,.18);border-radius:14px;background:rgba(255,255,255,.03);color:#cfaec1;cursor:pointer;text-align:left;overflow:hidden;transition:background .3s,border-color .3s,color .3s}
-.vpx-t em{font:italic 600 clamp(26px,2.2vw,34px)/1 Fraunces,Georgia,serif;color:#9a4f84;width:1.1em;text-align:center;transition:color .3s}
-.vpx-t span{font:600 clamp(15px,1.1vw,18px)/1.2 Figtree,sans-serif}
-.vpx-t button.on{background:#fbd9e5;border-color:#fbd9e5;color:#35102c}.vpx-t button.on em{color:var(--acc)}
-.vpx-t i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#ff4f93,#c2185b);transform:scaleX(0);transform-origin:left}
-.vpx.play .vpx-t button.on i{animation:vqbar 5s linear forwards}
-@media(hover:hover){.vpx-t button:not(.on):hover{color:#fff;border-color:rgba(247,168,196,.45)}}
-.vpx-t button:focus-visible{outline:3px solid #f7a8c4;outline-offset:2px}
-@media(max-width:860px){.vpx{grid-template-columns:minmax(0,1fr)}.vpx-t{flex-direction:row;gap:6px}.vpx-t button{flex:1;flex-direction:column;gap:4px;padding:10px 4px;text-align:center}.vpx-t span{font-size:11px}.vpx-t em{width:auto}.vpx-big{font-size:240px;left:auto;right:-10px}.vpx-p strong{font-size:42px}.vpx-d{font-size:17px}}
+.vpx-t{display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,.6vw,10px);padding:clamp(18px,2vw,30px) clamp(18px,2.4vw,40px);border:1px solid rgba(247,168,196,.22);border-radius:22px;background:radial-gradient(80% 70% at 0% 50%,rgba(255,79,147,.12),transparent 70%),rgba(255,255,255,.02);overflow:hidden}
+.vpx-t button{position:relative;display:flex!important;flex:none!important;flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:0!important;min-height:0!important;height:auto!important;padding:2px 0!important;border:0!important;background:none!important;color:#fff;cursor:pointer;text-align:left;white-space:nowrap;border-radius:0!important}
+.vpx-t em{margin-right:.06em}
+.vpx-t em{font:italic 600 clamp(40px,4.4vw,78px)/1 Fraunces,Georgia,serif;color:rgba(247,168,196,.25);transition:color .5s,text-shadow .5s}
+.vpx-t .vxw{font:400 clamp(28px,3vw,54px)/1 Fraunces,Georgia,serif;color:rgba(255,255,255,.9);clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.6,0,.2,1),color .5s}
+.vpx-t small{margin-left:14px;font:600 clamp(12px,.9vw,14px)/1 Figtree,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#f7a8c4;opacity:0;transform:translateX(-10px);transition:opacity .5s .5s,transform .5s .5s}
+.vpx-t button.vis em{color:#9a4f84}
+.vpx-t button.vis .vxw{clip-path:inset(0 0 0 0);color:rgba(255,255,255,.35)}
+.vpx-t button.on em{color:#ff4f93;text-shadow:0 0 28px rgba(255,79,147,.7)}
+.vpx-t button.on .vxw{color:#fff}
+.vpx-t button.on small{opacity:1;transform:none}
+.vpx-t i{display:none}
+@media(hover:hover){.vpx-t button:not(.on):hover em{color:#f7a8c4}}
+.vpx-t button:focus-visible{outline:3px solid #f7a8c4;outline-offset:4px;border-radius:6px}
+@media(max-width:860px){.vpx{grid-template-columns:minmax(0,1fr)}.vpx-t{padding:16px 18px}.vpx-t em{font-size:38px}.vpx-t .vxw{font-size:28px}.vpx-t small{font-size:10.5px!important;margin-left:10px}.vpx-big{font-size:240px;left:auto;right:-10px}.vpx-p strong{font-size:42px}.vpx-d{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.vpx-p.on .vpx-big,.vpx-p.on strong,.vpx-p.on .vpx-d{animation:none}}
 
 
@@ -1911,7 +1916,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
   </div>
   
 </div>
-<div class="vpx" id="vpw"><div class="vpx-s"><a class="vpx-p on" href="/metodo-voice" data-i="0"><span class="vpx-big" aria-hidden="true">V</span><span class="vpx-n">Fase 1 de 5</span><span class="vpx-k"><b>V</b> Visibility · Visibilidad</span><strong>Que te encuentren</strong><span class="vpx-d">Ponemos tu negocio donde busca tu cliente: redes, Google y anuncios, con una imagen coherente.</span></a><a class="vpx-p" href="/metodo-voice" data-i="1"><span class="vpx-big" aria-hidden="true">O</span><span class="vpx-n">Fase 2 de 5</span><span class="vpx-k"><b>O</b> Outreach · Captación</span><strong>Que te escriban</strong><span class="vpx-d">Atendemos cada mensaje y llamada en el día y buscamos clientes nuevos de forma activa.</span></a><a class="vpx-p" href="/metodo-voice" data-i="2"><span class="vpx-big" aria-hidden="true">I</span><span class="vpx-n">Fase 3 de 5</span><span class="vpx-k"><b>I</b> Image · Imagen</span><strong>Que confíen en ti</strong><span class="vpx-d">Damos cara y voz a tu marca con vídeo, diseño y fotografía.</span></a><a class="vpx-p" href="/metodo-voice" data-i="3"><span class="vpx-big" aria-hidden="true">C</span><span class="vpx-n">Fase 4 de 5</span><span class="vpx-k"><b>C</b> Conversion · Cierre</span><strong>Que te elijan</strong><span class="vpx-d">Preparamos cada propuesta y hacemos seguimiento del presupuesto hasta tener respuesta.</span></a><a class="vpx-p" href="/metodo-voice" data-i="4"><span class="vpx-big" aria-hidden="true">E</span><span class="vpx-n">Fase 5 de 5</span><span class="vpx-k"><b>E</b> Events · Eventos</span><strong>Que hablen de ti</strong><span class="vpx-d">Representamos a tu marca en ferias y eventos y convertimos clientes en recomendaciones.</span></a></div><div class="vpx-t" aria-label="Las cinco fases del Método VOICE"><button type="button" data-i="0" class=on><em>V</em><span>Visibilidad</span><i></i></button><button type="button" data-i="1"><em>O</em><span>Captación</span><i></i></button><button type="button" data-i="2"><em>I</em><span>Imagen</span><i></i></button><button type="button" data-i="3"><em>C</em><span>Cierre</span><i></i></button><button type="button" data-i="4"><em>E</em><span>Eventos</span><i></i></button></div></div>
+<div class="vpx" id="vpw"><div class="vpx-s"><a class="vpx-p on" href="/metodo-voice" data-i="0"><span class="vpx-big" aria-hidden="true">V</span><span class="vpx-n">Fase 1 de 5</span><span class="vpx-k"><b>V</b> Visibility · Visibilidad</span><strong>Que te encuentren</strong><span class="vpx-d">Ponemos tu negocio donde busca tu cliente: redes, Google y anuncios, con una imagen coherente.</span></a><a class="vpx-p" href="/metodo-voice" data-i="1"><span class="vpx-big" aria-hidden="true">O</span><span class="vpx-n">Fase 2 de 5</span><span class="vpx-k"><b>O</b> Outreach · Captación</span><strong>Que te escriban</strong><span class="vpx-d">Atendemos cada mensaje y llamada en el día y buscamos clientes nuevos de forma activa.</span></a><a class="vpx-p" href="/metodo-voice" data-i="2"><span class="vpx-big" aria-hidden="true">I</span><span class="vpx-n">Fase 3 de 5</span><span class="vpx-k"><b>I</b> Image · Imagen</span><strong>Que confíen en ti</strong><span class="vpx-d">Damos cara y voz a tu marca con vídeo, diseño y fotografía.</span></a><a class="vpx-p" href="/metodo-voice" data-i="3"><span class="vpx-big" aria-hidden="true">C</span><span class="vpx-n">Fase 4 de 5</span><span class="vpx-k"><b>C</b> Conversion · Cierre</span><strong>Que te elijan</strong><span class="vpx-d">Preparamos cada propuesta y hacemos seguimiento del presupuesto hasta tener respuesta.</span></a><a class="vpx-p" href="/metodo-voice" data-i="4"><span class="vpx-big" aria-hidden="true">E</span><span class="vpx-n">Fase 5 de 5</span><span class="vpx-k"><b>E</b> Events · Eventos</span><strong>Que hablen de ti</strong><span class="vpx-d">Representamos a tu marca en ferias y eventos y convertimos clientes en recomendaciones.</span></a></div><div class="vpx-t" aria-label="Las cinco fases del Método VOICE"><button type="button" data-i="0" class="on vis"><em>V</em><span class="vxw">isibility</span><small>Visibilidad</small><i></i></button><button type="button" data-i="1"><em>O</em><span class="vxw">utreach</span><small>Captación</small><i></i></button><button type="button" data-i="2"><em>I</em><span class="vxw">mage</span><small>Imagen</small><i></i></button><button type="button" data-i="3"><em>C</em><span class="vxw">onversion</span><small>Cierre</small><i></i></button><button type="button" data-i="4"><em>E</em><span class="vxw">vents</span><small>Eventos</small><i></i></button></div></div>
 <div class="vp-foot">
   <span>Cinco fases, un solo equipo y la dirección de May. Descubre cómo funciona cada una.</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -2457,7 +2462,7 @@ $('#cpall').onclick=()=>$$('#cp .cub').forEach((w,k)=>setTimeout(()=>abre(w),k*1
 
 /* Adelanto VOICE en la portada */
 {const W=document.getElementById('vpw');if(W){const ps=[...W.querySelectorAll('.vpx-p')],ts=[...W.querySelectorAll('.vpx-t button')];let k=0,t=null;const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const on=i=>{k=i;ps.forEach((p,j)=>p.classList.toggle('on',j===i));ts.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})};
+const on=i=>{k=i;ps.forEach((p,j)=>p.classList.toggle('on',j===i));ts.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('vis',j<=i);b.setAttribute('aria-pressed',j===i)})};
 const go=()=>{clearTimeout(t);if(calma)return;W.classList.add('play');t=setTimeout(()=>{on((k+1)%5);go()},5000)};
 ts.forEach((b,i)=>b.addEventListener('click',()=>{on(i);go()}));
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){on(k);go()}else{clearTimeout(t);W.classList.remove('play')}}),{threshold:.3}).observe(W)}}
