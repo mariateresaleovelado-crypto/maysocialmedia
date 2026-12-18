@@ -1782,6 +1782,17 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .hero .msg1 .mtime{font-size:13px!important}
 .hero .cta .btn{min-height:60px!important;padding:0 30px!important;font-size:18px!important}
 @media(max-width:600px){.hero .msg1 .mav{width:66px!important;height:66px!important}.hero .msg1 .mbub{font-size:16.5px!important;padding:14px 18px 12px!important}.hero .cta .btn{min-height:56px!important;font-size:17px!important}}
+
+/* Simulador: la barra arriba y destacada */
+.ctlw{margin:14px 0 14px;padding:16px 20px 14px;border:1.5px solid var(--ink);border-radius:16px;background:linear-gradient(135deg,#fbd9e5,#f7a8c4);box-shadow:4px 4px 0 var(--acc)}
+.ctlk{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--acc);color:#fff;font:700 12px/1.2 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ctlw .ctl{margin-top:10px!important;font-size:17px!important}
+.ctlw .ctl span{font-weight:700;color:var(--ink)}
+.ctlw .ctl b{font:600 26px/1 Fraunces,Georgia,serif;color:var(--acc)}
+.ctlw .ctl{grid-template-columns:minmax(0,1fr) auto!important}.ctlw .ctl input{grid-column:1/-1!important;grid-row:2!important;width:100%!important;height:28px;accent-color:var(--acc)}
+.ctlh{display:block;margin-top:6px;font-size:14px;color:var(--ink);opacity:.8}
+.ctlw.mira{animation:ctlpulse 1.6s ease-in-out 2}
+@keyframes ctlpulse{50%{box-shadow:4px 4px 0 var(--acc),0 0 0 8px rgba(194,24,91,.18)}}
 </style>
 </head>
 <body>
@@ -1803,10 +1814,10 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 <div class="simw"><div class="sim" id="simulador">
 <div class="simtop"><b><span class="dot"></span>Simulador de crecimiento</b>
 <div class="seg" id="metric"><button aria-pressed="true" data-m="f">Seguidores</button><button aria-pressed="false" data-m="r">Alcance</button><button aria-pressed="false" data-m="e">Interacciones</button></div></div>
+<div class="ctlw"><span class="ctlk">Empieza aquí · mueve la barra</span><label class="ctl"><span>¿Cuántos seguidores tienes hoy?</span><input type="range" id="base" min="100" max="20000" step="100" value="1200"><b id="bv"></b></label><span class="ctlh">Después elige un plan y mira cuánto podrías crecer en 12 meses.</span></div>
 <div class="seg" id="plansel" style="width:100%"><button aria-pressed="false" data-p="0">Esencial</button><button aria-pressed="true" data-p="1">Crecimiento</button><button aria-pressed="false" data-p="2"><span class="lg">Marketing </span>360</button></div>
 <div class="kpis"><div><small>Hoy</small><b id="k0"></b></div><div><small>En 12 meses con plan</small><b id="k1"></b><i id="k2"></i></div><div><small>En 12 meses sin plan</small><b id="k3"></b></div></div>
 <svg id="chart" role="img" aria-label="Gráfica de crecimiento simulado a 12 meses"></svg>
-<label class="ctl"><span>Tus seguidores hoy</span><input type="range" id="base" min="100" max="20000" step="100" value="1200"><b id="bv"></b></label>
 <p class="disc">Simulación orientativa basada en crecimientos habituales de cuentas bien gestionadas. Cada negocio es distinto: no es una garantía de resultados.</p>
 </div>
 </div></div></header>
