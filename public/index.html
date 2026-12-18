@@ -2218,7 +2218,7 @@ function quiz(){
   $('#qb').style.width=(qi/Q.length*100)+'%';
   if(qi<Q.length){
     const q=Q[qi];
-    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('<i class="${k<qi?'on':''}"></i>')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABCD'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
+    $('#quiz').innerHTML=`<div class="qsteps">${Q.map((_,k)=>`<span class="${k<qi?'done':k==qi?'now':''}"><b>${k<qi?'✓':k+1}</b>Pregunta ${k+1}</span>`).join('<i'+(k<qi?' class="on"':'')+'></i>')}</div><h3>${q[0]}</h3><div class="opts q-lock">${q.slice(1).map((o,k)=>`<button type="button" data-v="${o[1]}"><span class="ol">${'ABCD'[k]}</span><span>${o[0]}</span><em>→</em></button>`).join('')}</div>`;
     const o=$('#quiz .opts');
     if(o){const unlock=ev=>{if(ev.pointerType==='mouse'){o.classList.remove('q-lock');o.removeEventListener('pointermove',unlock)}};o.addEventListener('pointermove',unlock,{passive:true})}
     return;
