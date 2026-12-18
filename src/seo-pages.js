@@ -275,6 +275,71 @@ footer{background:light-dark(#fff,#21101b);color:var(--ink);border-top:1.5px sol
   .mstrip{grid-template-columns:minmax(0,1fr)}
   .mitem{border-right:0}
 }
+/* ===== Blog moderno (estilo Método VOICE) ===== */
+.bh{position:relative;overflow:hidden;padding:clamp(40px,5vw,80px) 0 clamp(46px,5vw,84px);color:#fff;background:radial-gradient(60% 70% at 85% 0%,rgba(255,79,147,.28),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(194,24,91,.3),transparent 70%),#2a0b22}
+.bh::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(70% 80% at 30% 30%,#000,transparent);mask-image:radial-gradient(70% 80% at 30% 30%,#000,transparent);pointer-events:none}
+.bh .wrap{position:relative}
+.bh-ghost{position:absolute;right:-.04em;top:-.18em;font:italic 600 clamp(180px,24vw,420px)/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(247,168,196,.16);pointer-events:none;user-select:none}
+.bh .crumb,.bh .crumb a{color:#cfaec1}
+.bh-kick{display:inline-flex;align-items:center;gap:10px;margin:14px 0 12px;color:#f7a8c4;font:700 13.5px/1.2 Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bh-kick i{width:9px;height:9px;border-radius:50%;background:#ff4f93;box-shadow:0 0 0 4px rgba(255,79,147,.2),0 0 14px #ff4f93}
+.bh h1{position:relative;color:#fff;font-size:clamp(40px,5.4vw,96px);line-height:.98;max-width:16ch;margin:0}
+.bh h1 em{color:#f7a8c4}
+.bh-lead{position:relative;max-width:52ch;margin:18px 0 0;color:#e6c6d6;font-size:clamp(17px,1.3vw,22px);line-height:1.5}
+.bh-wave{display:flex;align-items:center;gap:clamp(3px,.5vw,7px);height:48px;margin:30px 0 34px;max-width:620px}
+.bh-wave i{flex:1;height:var(--h);border-radius:99px;background:linear-gradient(#f7a8c4,#c2185b);opacity:.85;animation:bhw 1.4s ease-in-out var(--d) infinite alternate}
+@keyframes bhw{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+.bh-feat{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:24px;overflow:hidden;border:1px solid rgba(247,168,196,.3);background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:10px 10px 0 var(--acc);text-decoration:none;color:#fff;transition:transform .3s,box-shadow .3s}
+.bh-feat-media{position:relative;min-height:clamp(300px,26vw,440px);overflow:hidden}
+.bh-feat-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s}
+.bh-feat-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(42,11,34,.85))}
+.bh-feat-body{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(26px,3.6vw,60px)}
+.bh-pill{align-self:flex-start;padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,#ff4f93,#c2185b);font:700 12.5px/1.2 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bh-feat h2{color:#fff;margin:0;font-size:clamp(28px,2.8vw,52px);line-height:1.05}
+.bh-feat p{margin:0;color:#e6c6d6;font-size:clamp(16.5px,1.15vw,20px);line-height:1.55}
+.bh-go{display:inline-flex;align-items:center;gap:10px;color:#f7a8c4;font-weight:700;font-size:clamp(15.5px,1vw,18px)}
+.bh-go b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fbd9e5;color:#35102c;transition:transform .3s}
+@media(hover:hover){.bh-feat:hover{transform:translate(-3px,-3px);box-shadow:14px 14px 0 var(--acc)}.bh-feat:hover img{transform:scale(1.05)}.bh-feat:hover .bh-go b{transform:translateX(5px)}}
+/* lista de artículos */
+.bl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.bl .bfilter{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.bl .bfilter button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 15px/1 Figtree,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.bl .bfilter button span{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--pk2);color:var(--acc);font-size:12.5px}
+.bl .bfilter button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.bl .bfilter button[aria-pressed=true] span{background:var(--acc);color:#fff}
+.bl-list{display:grid;border-top:1.5px solid var(--ink)}
+.bl-row{position:relative;display:grid;grid-template-columns:clamp(70px,8vw,130px) minmax(0,1fr) clamp(140px,16vw,240px) 56px;align-items:center;gap:clamp(16px,2.6vw,40px);padding:clamp(22px,2.6vw,38px) 0;border-bottom:1.5px solid var(--line);color:var(--ink);text-decoration:none;transition:background .3s}
+.bl-row[hidden]{display:none}
+.bl-n{font:italic 600 clamp(52px,6vw,104px)/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--acc);transition:color .3s}
+.bl-tag{color:var(--acc);font:700 13px/1.2 Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.bl-b h3{margin:10px 0 8px;font-size:clamp(23px,2vw,36px);line-height:1.12}
+.bl-b p{margin:0;color:var(--soft);font-size:clamp(15.5px,1.05vw,18px);line-height:1.5;max-width:60ch}
+.bl-img{aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--pink);transition:transform .4s,box-shadow .4s}
+.bl-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.bl-go{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);font-size:22px;transition:background .3s,color .3s,transform .3s}
+@media(hover:hover){.bl-row:hover .bl-n{color:var(--acc)}.bl-row:hover .bl-img{transform:rotate(-2deg) scale(1.03);box-shadow:8px 8px 0 var(--acc)}.bl-row:hover .bl-img img{transform:scale(1.08)}.bl-row:hover .bl-go{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(-45deg)}}
+/* artículo */
+.bh-art{padding-bottom:clamp(40px,4vw,70px)}
+.bh-art h1{font-size:clamp(34px,3.8vw,68px);max-width:20ch;margin:0 0 20px}
+.bh-art .lead{color:#e6c6d6}
+.bh-art .author-chip{background:rgba(255,255,255,.08);border-color:rgba(247,168,196,.35);color:#fff}
+.bh-art .author-chip small{color:#cfaec1}
+.bh-art .hero-frame{border-color:rgba(247,168,196,.4)!important;box-shadow:10px 10px 0 var(--acc)!important}
+.bart .prose>p:first-child::first-letter{float:left;font:600 4.4em/.82 Fraunces,Georgia,serif;color:var(--acc);margin:.06em .12em 0 0}
+.bart .prose{counter-reset:h2n}
+.bart .prose h2{counter-increment:h2n;position:relative;padding-left:clamp(54px,4.5vw,74px)}
+.bart .prose h2::before{content:counter(h2n,decimal-leading-zero);position:absolute;left:0;top:.42em;font:italic 600 clamp(30px,2.4vw,42px)/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.bart .prose ol li::marker,.bart .prose ul li::marker{color:var(--acc);font-weight:700}
+.bart .callout{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 100% 0%,rgba(255,79,147,.3),transparent 70%),#2a0b22;color:#f3d6e3;border:0;border-radius:20px;padding:26px 28px;box-shadow:8px 8px 0 var(--acc)}
+.bart .callout b{color:#f7a8c4}.bart .callout strong{color:#fff}
+.bart .aside-box{border-radius:20px}
+.bart .toc a{position:relative;padding-left:14px;transition:color .25s}
+.bart .toc a::before{content:"";position:absolute;left:0;top:.35em;width:3px;height:1em;border-radius:3px;background:var(--line);transition:background .25s}
+.bart .toc a.on{color:var(--acc);font-weight:600}.bart .toc a.on::before{background:var(--acc)}
+.rprog{background:linear-gradient(90deg,#f7a8c4,#ff4f93,#c2185b)!important;box-shadow:0 0 10px rgba(255,79,147,.6)}
+@media(max-width:860px){.bh-feat{grid-template-columns:1fr}.bh-feat-media{min-height:260px}.bh-feat-media::after{background:linear-gradient(180deg,transparent 55%,rgba(42,11,34,.85))}
+ .bl-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"n img" "b b";gap:14px 16px}.bl-n{grid-area:n;font-size:56px}.bl-img{grid-area:img;justify-self:end;width:min(150px,40vw)}.bl-b{grid-area:b}.bl-go{display:none}.bh-ghost{font-size:180px;top:0}}
+@media(prefers-reduced-motion:reduce){.bh-wave i{animation:none}}
+
 `;
 
 function esc(s) {
@@ -783,53 +848,51 @@ function renderBlogIndex(cfg) {
   };
 
   const body = `
-<header class="hero"><div class="wrap">
+<header class="bh"><div class="wrap">
+  <span class="bh-ghost" aria-hidden="true">Blog</span>
   <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <span>Blog</span></nav>
-  <div class="kick">Blog de May Social Media</div>
+  <div class="bh-kick"><i></i>Blog de May Social Media</div>
   <h1>Marketing y redes sociales, <em>explicado claro</em></h1>
-  <p class="lead">Guías visuales, precios transparentes, ideas de reels y consejos prácticos para negocios que quieren atraer clientes de forma eficiente.</p>
-  <a class="bspot" href="/blog/${featured.slug}">
-    <div class="bspot-media">
-      <img src="${featured.image}" alt="${esc(featured.title)}" width="768" height="1024">
-    </div>
-    <div class="bspot-body">
-      <span class="tag">Artículo destacado · ${esc(featured.tag)}</span>
+  <p class="bh-lead">Guías visuales, ideas de reels y consejos prácticos para negocios que quieren atraer clientes de forma eficiente.</p>
+  <div class="bh-wave" aria-hidden="true">${Array.from({length:42},(_,i)=>`<i style="--h:${18+((i*37)%9)*9}%;--d:${(i%7)*.12}s"></i>`).join('')}</div>
+  <a class="bh-feat" href="/blog/${featured.slug}">
+    <div class="bh-feat-media"><img src="${featured.image}" alt="${esc(featured.title)}" width="768" height="1024"></div>
+    <div class="bh-feat-body">
+      <span class="bh-pill">Destacado · ${esc(featured.tag)}</span>
       <h2>${esc(featured.title)}</h2>
       <p>${esc(featured.excerpt)}</p>
-      <span class="go" style="color:var(--acc);font-weight:700;margin-top:6px">Leer artículo completo (${esc(featured.readTime)}) →</span>
+      <span class="bh-go">Leer artículo · ${esc(featured.readTime)} <b>→</b></span>
     </div>
   </a>
 </div></header>
 
-<section><div class="wrap">
-  <div class="sechead" style="margin-bottom:18px">
+<section class="bl"><div class="wrap">
+  <div class="bl-head">
     <div>
       <div class="kick">Explora por sección</div>
       <h2>Todos los <em>artículos</em></h2>
     </div>
+    <div class="bfilter" id="bfilter" role="group" aria-label="Secciones del blog">
+      <button type="button" data-sec="all" aria-pressed="true">Todos <span>${GUIDES.length}</span></button>
+      ${sections.map(s => `<button type="button" data-sec="${esc(s)}" aria-pressed="false">${esc(s)} <span>${GUIDES.filter(g=>g.tag===s).length}</span></button>`).join('')}
+    </div>
   </div>
-  <div class="bfilter" id="bfilter" role="group" aria-label="Secciones del blog">
-    <button type="button" data-sec="all" aria-pressed="true">Todos (${GUIDES.length})</button>
-    ${sections.map(s => `<button type="button" data-sec="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}
-  </div>
-  <div class="grid3" id="blist">
-    ${GUIDES.map(g => `
-      <a class="card gcard" href="/blog/${g.slug}" data-sec="${esc(g.tag)}">
-        <div class="gcard-media">
-          <img src="${g.image}" alt="${esc(g.title)}" loading="lazy" decoding="async" style="object-position:${g.coverPos || '50% 24%'}">
-          <span class="gcard-badge">${esc(g.tag)}</span>
-        </div>
-        <div class="gcard-body">
-          <span class="meta">${esc(g.readTime)}</span>
+  <div class="bl-list" id="blist">
+    ${GUIDES.map((g,i) => `
+      <a class="bl-row" href="/blog/${g.slug}" data-sec="${esc(g.tag)}">
+        <span class="bl-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+        <div class="bl-b">
+          <span class="bl-tag">${esc(g.tag)} · ${esc(g.readTime)}</span>
           <h3>${esc(g.title)}</h3>
-          <p style="margin:0;color:var(--soft)">${esc(g.excerpt)}</p>
-          <span class="go">Leer artículo →</span>
+          <p>${esc(g.excerpt)}</p>
         </div>
+        <div class="bl-img"><img src="${g.image}" alt="" loading="lazy" decoding="async" style="object-position:${g.coverPos || '50% 24%'}"></div>
+        <span class="bl-go" aria-hidden="true">→</span>
       </a>`).join('')}
   </div>
   <script>
   (function(){
-    var f=document.getElementById('bfilter'),cards=[].slice.call(document.querySelectorAll('#blist .gcard'));
+    var f=document.getElementById('bfilter'),cards=[].slice.call(document.querySelectorAll('#blist .bl-row'));
     if(!f)return;
     f.addEventListener('click',function(e){
       var b=e.target.closest('button[data-sec]');if(!b)return;
@@ -905,10 +968,10 @@ function renderBlogArticle(g, cfg) {
   };
 
   const body = `
-<header class="hero"><div class="wrap hero-grid">
+<header class="hero bh bh-art"><div class="wrap hero-grid">
   <div>
     <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <a href="/blog">Blog</a> <span>/</span> <span>${esc(g.tag)}</span></nav>
-    <div class="kick">${esc(g.tag)} · ${esc(g.readTime)}</div>
+    <div class="bh-kick"><i></i>${esc(g.tag)} · ${esc(g.readTime)}</div>
     <h1>${esc(g.title)}</h1>
     <p class="lead">${esc(g.excerpt)}</p>
     <div class="author-chip">
@@ -923,7 +986,7 @@ function renderBlogArticle(g, cfg) {
   </div>
 </div></header>
 
-<section><div class="wrap art-grid">
+<section class="bart"><div class="wrap art-grid">
   <article class="prose">
     ${g.content()}
   </article>
@@ -950,6 +1013,12 @@ function renderBlogArticle(g, cfg) {
     </div>` : ''}
   </aside>
 </div></section>
+<script>
+(function(){var ls=[].slice.call(document.querySelectorAll('.toc a'));if(!ls.length||!('IntersectionObserver' in window))return;
+var m={};ls.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)m[t.id]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&m[e.target.id]){ls.forEach(function(x){x.classList.remove('on')});m[e.target.id].classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});Object.keys(m).forEach(function(id){io.observe(document.getElementById(id))});
+})();
+</script>
 
 <section class="alt"><div class="wrap">
   <div class="ctabox">
