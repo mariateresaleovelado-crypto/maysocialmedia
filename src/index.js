@@ -401,8 +401,61 @@ async function avisarPedido(env, p) {
   }
 }
 
+// Cabeceras de seguridad para todas las respuestas que sirve el Worker
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://cdnjs.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://*.clarity.ms https://cdnjs.cloudflare.com",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "upgrade-insecure-requests"
+].join('; ');
+const SEGURIDAD = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
+};
+function conSeguridad(res) {
+  if (!res || res.status === 101) return res;
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SEGURIDAD)) if (!out.headers.has(k)) out.headers.set(k, v);
+  const tipo = out.headers.get('Content-Type') || '';
+  if (tipo.includes('text/html') && !out.headers.has('Content-Security-Policy')) out.headers.set('Content-Security-Policy', CSP);
+  return out;
+}
+
+// Límite de peticiones por IP (anti spam y anti abuso del asistente), con contador en KV por hora
+async function limite(env, request, tipo, max) {
+  if (!env.PEDIDOS) return true;
+  const ip = request.headers.get('CF-Connecting-IP') || 'local';
+  const hora = Math.floor(Date.now() / 3600000);
+  const key = `rl:${tipo}:${ip}:${hora}`;
+  try {
+    const n = parseInt(await env.PEDIDOS.get(key) || '0', 10);
+    if (n >= max) return false;
+    await env.PEDIDOS.put(key, String(n + 1), { expirationTtl: 3900 });
+  } catch {}
+  return true;
+}
+
 export default {
   async fetch(request, env, ctx) {
+    return conSeguridad(await manejar(request, env, ctx));
+  }
+};
+
+async function manejar(request, env, ctx) {
+  {
     const url = new URL(request.url);
 
     // Redirección canónica 301 de www.maysocialmedia.es -> maysocialmedia.es
@@ -490,11 +543,14 @@ export default {
 
     if ((url.pathname === '/api/pedido' || url.pathname === '/pedido') && request.method === 'POST') {
       if (!origenPermitido(origin, url)) return json({ ok: false, error: 'Origen no permitido' }, 403, h);
+      if (!(await limite(env, request, 'pedido', 8))) return json({ ok: false, error: 'Has enviado varias solicitudes seguidas. Escríbeme por WhatsApp al 636 09 56 22 y te atiendo enseguida.' }, 429, h);
       let b;
       try { b = await request.json(); } catch { return json({ ok: false, error: 'Petición JSON no válida' }, 400, h); }
       if (!b || typeof b !== 'object' || Array.isArray(b)) {
         return json({ ok: false, error: 'Petición JSON no válida' }, 400, h);
       }
+      // Campo trampa: los robots lo rellenan, las personas no lo ven
+      if (typeof b.web === 'string' && b.web.trim()) return json({ ok: true, avisado: true, id: makeOrderId(), items: [], mensual: 0, unico: 0, oferta: false, descuento: 0, totalPrimero: 0 }, 200, h);
 
       const nombre = cleanText(b.nombre, 120);
       const negocio = cleanText(b.negocio, 140);
@@ -586,6 +642,7 @@ export default {
       if (request.method === 'GET') return json({ ok: true, servicio: 'asistente May Social Media' }, 200, h);
       if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405, h);
       if (!origenPermitido(origin, url)) return json({ error: 'Origen no permitido' }, 403, h);
+      if (!(await limite(env, request, 'chat', 60))) return json({ unavailable: true, error: 'Has hecho muchas preguntas seguidas. Si quieres, escribe a May por WhatsApp al 636 09 56 22.' }, 429, h);
       if (!env.GEMINI_API_KEY) return json({ error: 'Falta configurar la clave de Gemini' }, 500, h);
 
       let body;
@@ -665,4 +722,5 @@ export default {
 
     return new Response('Not found', { status: 404 });
   }
-};
+}
+

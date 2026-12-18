@@ -1868,6 +1868,8 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 .cv2-t span{padding:6px 12px;border-radius:99px;background:#fff;border:1.5px solid var(--ink);font:600 13.5px/1.1 Figtree,sans-serif;color:var(--ink)}
 .cv2-t span:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(max-width:600px){#contacto .contact-card.cv2{grid-template-columns:104px minmax(0,1fr)!important;gap:16px;padding:16px!important;box-shadow:6px 6px 0 var(--acc)!important}#contacto .cv2 .contact-body h2{font-size:27px!important}.cv2-b{display:none}.cv2-t span{font-size:12.5px}#contacto .cv2 .contact-media img{border-width:3px!important}}
+
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -2129,6 +2131,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 </div>
 <div class="hbox">
 <form id="f" novalidate>
+<div class="hp" aria-hidden="true"><label>No rellenes este campo<input id="fweb" name="web" tabindex="-1" autocomplete="off"></label></div>
 <fieldset class="hcan"><legend>Elige cómo</legend>
 <label><input type="radio" name="canal" value="whatsapp" checked><span><b>WhatsApp</b><small>Con el mensaje preparado</small></span></label>
 <label><input type="radio" name="canal" value="llamada"><span><b>Llamada</b><small>En menos de 24 h</small></span></label>
@@ -2545,7 +2548,7 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();
   /* la ventana se abre antes de esperar al servidor, para que el navegador no la bloquee */
   if(k==='whatsapp')window.open(wa,'_blank','noopener');
   const btn=$('#hgo');btn.disabled=true;if(h.cita)btn.textContent='Enviando…';
-  const env=fetch(API+'/pedido',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({itemIds:picked,nombre:x.nombre,negocio:x.negocio,contacto:x.contacto,canal:k,dia,fecha,franja,notas:[x.objs.length?'Le gustaría: '+x.objs.join('; '):'',x.notas].filter(Boolean).join('\n')})}).then(async r=>({s:r.status,d:await r.json().catch(()=>null)})).catch(()=>null);
+  const env=fetch(API+'/pedido',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({web:($('#fweb')||{}).value||'',itemIds:picked,nombre:x.nombre,negocio:x.negocio,contacto:x.contacto,canal:k,dia,fecha,franja,notas:[x.objs.length?'Le gustaría: '+x.objs.join('; '):'',x.notas].filter(Boolean).join('\n')})}).then(async r=>({s:r.status,d:await r.json().catch(()=>null)})).catch(()=>null);
   let ok=true;
   if(h.cita){const q=await env;if(q&&q.s>=400&&q.s<500){btn.disabled=false;btn.textContent=h.go;return err((q.d&&q.d.error)||'Revisa tus datos e inténtalo de nuevo.','#c')}ok=!!(q&&q.d&&q.d.ok&&q.d.avisado)}
   
