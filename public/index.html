@@ -1847,6 +1847,22 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 @keyframes qfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .qsteps span.done b,.qsteps span.now b{transition:background .3s}
 @media(prefers-reduced-motion:reduce){.qsteps i.nv::after{animation:none}}
+
+/* Hablemos: cabecera nueva, clara, con la foto bien encuadrada */
+#contacto .contact-card.cv2{display:grid!important;grid-template-columns:clamp(170px,15vw,230px) minmax(0,1fr)!important;align-items:center;gap:clamp(20px,2.6vw,40px);padding:clamp(20px,2.2vw,30px)!important;background:linear-gradient(135deg,#fff 0%,#fde6ee 100%)!important;border:1.5px solid var(--ink)!important;border-radius:22px!important;box-shadow:8px 8px 0 var(--acc)!important;overflow:visible!important}
+#contacto .cv2 .contact-media{position:relative;height:auto!important;padding:0!important;background:none!important;overflow:visible!important}
+#contacto .cv2 .contact-media img{width:100%!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;object-position:50% 22%!important;border-radius:18px!important;border:5px solid #fff!important;box-shadow:0 0 0 1.5px var(--ink),6px 6px 0 var(--pink)!important;-webkit-mask-image:none!important;mask-image:none!important;transform:rotate(-2deg)}
+.cv2-b{position:absolute;right:-14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:14px 14px 4px 14px;background:#35102c;color:#fff;font:600 13.5px/1.1 Figtree,sans-serif;box-shadow:3px 3px 0 var(--acc);white-space:nowrap}
+.cv2-b i{color:#7ee0a8;font-style:normal;font-size:12px}
+#contacto .cv2 .contact-body{padding:0!important;gap:10px!important}
+#contacto .cv2 .contact-body .kick{color:var(--acc)!important}
+#contacto .cv2 .contact-body h2{color:var(--ink)!important;font-size:clamp(32px,3vw,52px)!important;line-height:1.02!important}
+#contacto .cv2 .contact-body h2 em{color:var(--acc)!important}
+#contacto .cv2 .contact-body .lead{color:var(--soft)!important;font-size:clamp(16.5px,1.15vw,19px)!important}
+.cv2-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cv2-t span{padding:6px 12px;border-radius:99px;background:#fff;border:1.5px solid var(--ink);font:600 13.5px/1.1 Figtree,sans-serif;color:var(--ink)}
+.cv2-t span:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:600px){#contacto .contact-card.cv2{grid-template-columns:104px minmax(0,1fr)!important;gap:16px;padding:16px!important;box-shadow:6px 6px 0 var(--acc)!important}#contacto .cv2 .contact-body h2{font-size:27px!important}.cv2-b{display:none}.cv2-t span{font-size:12.5px}#contacto .cv2 .contact-media img{border-width:3px!important}}
 </style>
 </head>
 <body>
@@ -2100,8 +2116,8 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 }
 </style>
 <section id="contacto" data-page="contacto"><div class="wrap split2">
-<div class="main"><div class="contact-card"><div class="contact-media"><img src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"></div><div class="contact-body"><div class="kick">Hablemos</div><h2>¿Cómo prefieres <em>que hablemos?</em></h2>
-<p class="lead">La primera conversación es gratis y sin compromiso. No pagas nada ahora.</p></div></div>
+<div class="main"><div class="contact-card cv2"><div class="contact-media"><img src="img/mesa.jpg" alt="May sonriendo en su mesa de trabajo" width="1200" height="1600" loading="lazy"><span class="cv2-b">Te respondo yo <i>✓✓</i></span></div><div class="contact-body"><div class="kick">Hablemos</div><h2>¿Cómo prefieres <em>que hablemos?</em></h2>
+<p class="lead">La primera conversación es gratis y sin compromiso. No pagas nada ahora.</p><div class="cv2-t"><span>Gratis</span><span>Sin compromiso</span><span>Respuesta en 24 h</span></div></div></div>
 <div class="hsel" id="hsel" hidden></div>
 <p class="hno" id="hno">No es necesario elegir un servicio para contactar. Si lo prefieres, mira los <a href="/servicios">servicios</a> o los <a href="/planes">planes</a>, añade lo que te interese y tu selección aparecerá aquí.</p>
 <div class="ways"><div><small>Email</small><b><a href="mailto:hola@maysocialmedia.es" style="text-decoration:none">hola@maysocialmedia.es</a></b></div><div><small>WhatsApp y teléfono</small><b><a href="https://wa.me/34636095622" target="_blank" rel="noopener" style="text-decoration:none">636 09 56 22</a></b></div></div>
