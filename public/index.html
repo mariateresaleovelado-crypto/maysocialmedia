@@ -1762,10 +1762,12 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 @media(max-width:700px){#proceso .tline::before,#proceso .tline .fill{top:18.5px!important}#proceso .tline::after{top:13px!important}}
 
 /* Solo el aviso del -20 % más grande */
-.toasts .toast.tpromo{gap:15px;padding:16px 20px!important;font-size:15.5px!important;max-width:420px;border-radius:18px}
-.toasts .tpromo .tic{width:52px;height:52px;border-radius:14px;font-size:26px}
-.toasts .tpromo .tth b{font-size:19px!important;white-space:nowrap!important}
-@media(min-width:1400px){.toasts .toast.tpromo{width:min(340px,100%)}}
+.toasts .toast.tpromo{gap:18px;padding:22px 24px!important;font-size:17px!important;max-width:460px;border-radius:20px;box-shadow:7px 7px 0 var(--ink)!important}
+.toasts .tpromo .tic{width:64px;height:64px;border-radius:16px;font-size:32px}
+.toasts .tpromo .tth b{font-size:21px!important;white-space:nowrap!important}
+.toasts .tpromo .tth small{display:none}
+@media(min-width:1400px){.toasts .toast.tpromo{width:min(380px,100%)}}
+@media(max-width:600px){.toasts .toast.tpromo{padding:16px 18px!important;font-size:15px!important}.toasts .tpromo .tic{width:52px;height:52px;font-size:26px}.toasts .tpromo .tth b{font-size:19px!important}}
 
 /* Portada: mensaje de May y botones más grandes */
 .hero .msg1{gap:18px!important;max-width:640px}
