@@ -1826,11 +1826,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 @media(max-width:860px){.vpx{grid-template-columns:minmax(0,1fr)}.vpx-t{flex-direction:row;gap:6px}.vpx-t button{flex:1;flex-direction:column;gap:4px;padding:10px 4px;text-align:center}.vpx-t span{font-size:11px}.vpx-t em{width:auto}.vpx-big{font-size:240px;left:auto;right:-10px}.vpx-p strong{font-size:42px}.vpx-d{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.vpx-p.on .vpx-big,.vpx-p.on strong,.vpx-p.on .vpx-d{animation:none}}
 
-/* Delegar con el scroll */
-.dl-track.scr{height:calc(100vh + 11 * 11vh)}
-.dl-track.scr .dl-st{position:sticky;top:86px}
-.dl-track.scr .dl{min-height:0}
-.dl-track.scr .dl-r{margin-top:14px}
+
 
 #dl .nt{cursor:default!important;pointer-events:none}
 #dlall[hidden]{display:none!important}
@@ -1995,15 +1991,13 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
   <div class="mv-block">
     <h2>¿Qué te gustaría <em>dejar de hacer?</em></h2>
-    <p class="lead">El Método VOICE sustituye a un área propia de marketing y ventas. Sigue bajando y mira cómo el equipo VOICE va asumiendo cada tarea.</p>
-    <div class="dl-track" id="dltr"><div class="dl-st">
+    <p class="lead">El Método VOICE sustituye a un área propia de marketing y ventas. Mira cómo el equipo VOICE va asumiendo cada tarea de tu mesa.</p>
     <div class="dl" id="dl">
       <div class="dl-z tu"><h3>Tu mesa</h3><div class="dl-n" id="dla"></div><p class="dl-m" id="dlm"></p></div>
       <div class="dl-z eq"><h3>El equipo VOICE</h3><div class="dl-n" id="dlb"></div><p class="dl-v" id="dlv">Las tareas que delegues aparecerán aquí, con el especialista que se ocupa de cada una.</p></div>
     </div>
     <div class="dl-f"><p id="dlt" role="status"></p><button type="button" class="btn gh" id="dlall" hidden>Delegar todo el área</button></div>
     <div class="dl-r" id="dlr" hidden aria-live="polite"></div>
-    </div></div>
   </div>
 
   <div class="mv-block">
@@ -2384,7 +2378,7 @@ const N=[['Publicar en redes','Desde el plan Crecimiento'],['Grabar y editar ví
 A.innerHTML=N.map((n,i)=>`<span class="nt" data-n="${i}" style="--r:${[-2,1.5,-1,2.2,1,-2.2,1.8,-1.4,2,-1.6,1.2][i]}deg">${n[0]}<small>${n[1]}</small></span>`).join('');
 /* recomendación según lo que se delega */
 const PV=n=>{const v=(typeof VOICE_PLANS!=='undefined'?VOICE_PLANS:[]).find(x=>x.id===n),p=(typeof PLANS!=='undefined'?PLANS:[]).find(x=>x.id===n),o=v||p;return o?{n:o.name,pr:String(o.price).replace(/\B(?=(\d{3})+$)/g,'.')}:{n:'',pr:''}};
-function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(!sel.length){box.hidden=true;return}
+function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(!sel.length){if(!box.innerHTML)box.hidden=true;return}
  const has=a=>a.some(k=>sel.includes(k));let id,txt,url;
  if(has([7,8,9,10])){id='v-dedicado';txt='Una persona de May Social Media representa a tu marca en ferias, eventos y reuniones, y llevamos tu área comercial: WhatsApp, llamadas, captación y presupuestos. Incluye todo el marketing, el SEO y la imagen.'}
  else if(has([5,6])){id='v-voice';txt='Tu negocio gana posiciones en Google y tiene una cara visible: vídeos cada mes con portavoz y derechos de imagen para tus anuncios. Incluye todo el marketing.'}
@@ -2392,18 +2386,15 @@ function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(
  else{id='p-crece';txt='Publicaciones, reels, respuesta a comentarios y mensajes e informe de métricas: con un plan de redes es suficiente. Si más adelante quieres delegar más, pasas a un plan VOICE.'}
  const q=PV(id),voice=id.startsWith('v-'),tareas=sel.sort((a,b)=>a-b).map(k=>N[k][0].toLowerCase()),msg=encodeURIComponent(`Hola May, me gustaría delegar estas tareas: ${tareas.join(', ')}. He visto que encaja el plan ${q.n}. ¿Podemos hablarlo?`);
  box.innerHTML=`<div><span class="dl-rb">${sel.length===1?'Con esta tarea':'Con estas '+sel.length+' tareas'}, te encaja</span><h3>${q.n}</h3><p>${txt}${id==='v-dedicado'?'':' Los planes superiores también lo incluyen.'}</p></div><div class="dl-rp"><small>desde</small><b>${q.pr} €</b><small>/mes${voice?' · mínimo 3 meses':''}</small></div><div class="dl-ra"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Hablarlo con May →</a><a class="btn gh" href="${voice?'/planes#planes-voice':'/planes'}">Ver el plan</a></div>`;box.hidden=false}
-const est=()=>{rec();const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===N.length);$('#dlt').textContent=n===N.length?`Las ${N.length} tareas están en manos del equipo VOICE.`:n?`${n} de ${N.length} tareas delegadas`:'Baja para delegar tus tareas';$('#dlm').textContent=n===N.length?'Solo queda lo importante: dirigir tu negocio y aprobar cada paso.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===N.length?'Volver a empezar':'Delegar todo el área'};
+const est=()=>{rec();const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===N.length);$('#dlt').textContent=n===N.length?`Las ${N.length} tareas están en manos del equipo VOICE.`:n?`${n} de ${N.length} tareas delegadas`:'Tus tareas, todavía en tu mesa';$('#dlm').textContent=n===N.length?'Solo queda lo importante: dirigir tu negocio y aprobar cada paso.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===N.length?'Volver a empezar':'Delegar todo el área'};
 function mueve(bs,a){const all=$$('.nt'),de=new Map(all.map(x=>[x,x.getBoundingClientRect()]));bs.forEach(x=>a.append(x));[...a.querySelectorAll('.nt')].sort((p,q)=>p.dataset.n-q.dataset.n).forEach(x=>a.append(x));est();if(calm.matches)return;
  all.forEach(x=>{const o=de.get(x),d=x.getBoundingClientRect(),dx=o.left-d.left,dy=o.top-d.top;if(!dx&&!dy)return;const r=getComputedStyle(x).getPropertyValue('--r');x.style.zIndex=bs.includes(x)?3:1;x.animate([{transform:`translate(${dx}px,${dy}px) rotate(${r})`},{transform:`rotate(${r})`}],{duration:bs.includes(x)?520:300,delay:bs.length>1?bs.indexOf(x)*55:0,fill:'backwards',easing:'cubic-bezier(.3,.9,.3,1)'}).onfinish=()=>{x.style.zIndex=''}})}
-let dlMano=false;
-$('#dlall').onclick=()=>{dlMano=true;const q=A.children.length;mueve(q?[...A.children]:[...Bz.children].sort((a,b)=>a.dataset.n-b.dataset.n),q?Bz:A)};est();
-/* delegar con el scroll: las tareas pasan solas al equipo VOICE mientras bajas */
-{const T=$('#dltr'),grande=()=>innerWidth>900&&innerHeight>=820&&!calm.matches;let raf=0,auto=null;
-const ajusta=n=>{if(dlMano)return;const ya=Bz.querySelectorAll('.nt').length;if(n>ya){const m=[...A.querySelectorAll('.nt')].sort((a,b)=>a.dataset.n-b.dataset.n).slice(0,n-ya);if(m.length)mueve(m,Bz)}else if(n<ya){const m=[...Bz.querySelectorAll('.nt')].sort((a,b)=>b.dataset.n-a.dataset.n).slice(0,ya-n);if(m.length)mueve(m,A)}};
-const modo=()=>{T.classList.toggle('scr',grande())};modo();addEventListener('resize',modo);
-addEventListener('scroll',()=>{if(raf||!T.classList.contains('scr')||dlMano||!T.offsetParent)return;raf=requestAnimationFrame(()=>{raf=0;const r=T.getBoundingClientRect(),lim=r.height-innerHeight+90,p=Math.min(1,Math.max(0,(90-r.top)/Math.max(1,lim)));ajusta(Math.round(p*N.length))})},{passive:true});
-/* móvil o pantalla baja: las tareas pasan una a una al aparecer la sección */
-if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||T.classList.contains('scr')||dlMano||calm.matches||auto)return;let k=0;auto=setInterval(()=>{if(dlMano||k>=N.length){clearInterval(auto);return}k++;ajusta(k)},650)}),{threshold:.35}).observe($('#dl'))}
+$('#dlall').onclick=()=>{const q=A.children.length;mueve(q?[...A.children]:[...Bz.children].sort((a,b)=>a.dataset.n-b.dataset.n),q?Bz:A)};est();
+/* delegar como un vídeo: las tareas pasan solas, se queda un momento y vuelve a empezar */
+{const ajusta=n=>{const ya=Bz.querySelectorAll('.nt').length;if(n>ya){const m=[...A.querySelectorAll('.nt')].sort((a,b)=>a.dataset.n-b.dataset.n).slice(0,n-ya);if(m.length)mueve(m,Bz)}else if(n<ya)mueve([...Bz.querySelectorAll('.nt')],A)};
+let k=0,t=null,viendo=false;const paso=()=>{if(!viendo)return;if(k<N.length){k++;ajusta(k);t=setTimeout(paso,k===N.length?4200:750)}else{k=0;ajusta(0);t=setTimeout(paso,1400)}};
+if(calm.matches)ajusta(N.length);
+else if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{viendo=e.isIntersecting;clearTimeout(t);if(viendo)t=setTimeout(paso,600)}),{threshold:.35}).observe($('#dl'))}
 /* comparativa */
 {const K='#35102c',A='#c2185b',P='#f7a8c4',L='fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"',per=(x,y,c='currentColor')=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/><path fill="${c}" d="M${x-11} ${y+28}c0-11 5-17 11-17s11 6 11 17z"/>`;
 const D=[
