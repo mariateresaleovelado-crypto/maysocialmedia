@@ -1830,6 +1830,10 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
 
 #dl .nt{cursor:default!important;pointer-events:none}
 #dlall[hidden]{display:none!important}
+
+/* Delegar: final destacado */
+@media(max-width:700px){#metodo-voice .dl-z{min-height:420px}}
+#metodo-voice .dl-z.tu.fin #dlm{font-size:clamp(28px,2.6vw,42px)!important;line-height:1.15!important;max-width:18ch;animation:vqin .8s cubic-bezier(.2,1,.3,1) both}
 </style>
 </head>
 <body>
@@ -1996,8 +2000,7 @@ nav .links a{white-space:nowrap;font-size:clamp(14.5px,.88vw,19px)!important}
       <div class="dl-z tu"><h3>Tu mesa</h3><div class="dl-n" id="dla"></div><p class="dl-m" id="dlm"></p></div>
       <div class="dl-z eq"><h3>El equipo VOICE</h3><div class="dl-n" id="dlb"></div><p class="dl-v" id="dlv">Las tareas que delegues aparecerán aquí, con el especialista que se ocupa de cada una.</p></div>
     </div>
-    <div class="dl-f"><p id="dlt" role="status"></p><button type="button" class="btn gh" id="dlall" hidden>Delegar todo el área</button></div>
-    <div class="dl-r" id="dlr" hidden aria-live="polite"></div>
+    <p id="dlt" hidden></p><button type="button" id="dlall" hidden></button>
   </div>
 
   <div class="mv-block">
@@ -2374,11 +2377,11 @@ VW.addEventListener('click',e=>{const g=e.target.closest('.vw-g');if(g)ver(+g.da
 L.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();ver((at+d+5)%5,true);$('#vz'+at).focus()}});
 ver(0);
 /* tareas */
-const N=[['Publicar en redes','Desde el plan Crecimiento'],['Grabar y editar vídeos','Desde el plan Crecimiento'],['Revisar las métricas','Desde el plan Crecimiento'],['Crear tu imagen de marca','Desde Dirección de Marketing'],['Llevar la web y los anuncios','Desde Dirección de Marketing'],['Salir el primero en Google','Desde VOICE Completo'],['Poner cara a tu marca','Desde VOICE Completo'],['Atender WhatsApp y llamadas','En VOICE Representación'],['Captar y seguir clientes','En VOICE Representación'],['Representarte en ferias','En VOICE Representación'],['Cerrar alianzas con empresas','En VOICE Representación']],A=$('#dla'),Bz=$('#dlb'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-A.innerHTML=N.map((n,i)=>`<span class="nt" data-n="${i}" style="--r:${[-2,1.5,-1,2.2,1,-2.2,1.8,-1.4,2,-1.6,1.2][i]}deg">${n[0]}<small>${n[1]}</small></span>`).join('');
+const N=[['Publicar en redes',''],['Grabar y editar reels',''],['Responder comentarios',''],['Revisar las métricas',''],['Crear tu imagen de marca',''],['Llevar la web y los anuncios',''],['Salir el primero en Google',''],['Poner cara a tu marca',''],['Atender WhatsApp y llamadas',''],['Seguir los presupuestos',''],['Representarte en ferias','']],A=$('#dla'),Bz=$('#dlb'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+A.innerHTML=N.map((n,i)=>`<span class="nt" data-n="${i}" style="--r:${[-2,1.5,-1,2.2,1,-2.2,1.8,-1.4,2,-1.6,1.2][i]}deg">${n[0]}</span>`).join('');
 /* recomendación según lo que se delega */
 const PV=n=>{const v=(typeof VOICE_PLANS!=='undefined'?VOICE_PLANS:[]).find(x=>x.id===n),p=(typeof PLANS!=='undefined'?PLANS:[]).find(x=>x.id===n),o=v||p;return o?{n:o.name,pr:String(o.price).replace(/\B(?=(\d{3})+$)/g,'.')}:{n:'',pr:''}};
-function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(!sel.length){if(!box.innerHTML)box.hidden=true;return}
+function rec(){if(!$('#dlr'))return;const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(!sel.length){if(!box.innerHTML)box.hidden=true;return}
  const has=a=>a.some(k=>sel.includes(k));let id,txt,url;
  if(has([7,8,9,10])){id='v-dedicado';txt='Una persona de May Social Media representa a tu marca en ferias, eventos y reuniones, y llevamos tu área comercial: WhatsApp, llamadas, captación y presupuestos. Incluye todo el marketing, el SEO y la imagen.'}
  else if(has([5,6])){id='v-voice';txt='Tu negocio gana posiciones en Google y tiene una cara visible: vídeos cada mes con portavoz y derechos de imagen para tus anuncios. Incluye todo el marketing.'}
@@ -2386,13 +2389,13 @@ function rec(){const sel=[...Bz.children].map(x=>+x.dataset.n),box=$('#dlr');if(
  else{id='p-crece';txt='Publicaciones, reels, respuesta a comentarios y mensajes e informe de métricas: con un plan de redes es suficiente. Si más adelante quieres delegar más, pasas a un plan VOICE.'}
  const q=PV(id),voice=id.startsWith('v-'),tareas=sel.sort((a,b)=>a-b).map(k=>N[k][0].toLowerCase()),msg=encodeURIComponent(`Hola May, me gustaría delegar estas tareas: ${tareas.join(', ')}. He visto que encaja el plan ${q.n}. ¿Podemos hablarlo?`);
  box.innerHTML=`<div><span class="dl-rb">${sel.length===1?'Con esta tarea':'Con estas '+sel.length+' tareas'}, te encaja</span><h3>${q.n}</h3><p>${txt}${id==='v-dedicado'?'':' Los planes superiores también lo incluyen.'}</p></div><div class="dl-rp"><small>desde</small><b>${q.pr} €</b><small>/mes${voice?' · mínimo 3 meses':''}</small></div><div class="dl-ra"><a class="btn" href="https://wa.me/34636095622?text=${msg}" target="_blank" rel="noopener">Hablarlo con May →</a><a class="btn gh" href="${voice?'/planes#planes-voice':'/planes'}">Ver el plan</a></div>`;box.hidden=false}
-const est=()=>{rec();const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===N.length);$('#dlt').textContent=n===N.length?`Las ${N.length} tareas están en manos del equipo VOICE.`:n?`${n} de ${N.length} tareas delegadas`:'Tus tareas, todavía en tu mesa';$('#dlm').textContent=n===N.length?'Solo queda lo importante: dirigir tu negocio y aprobar cada paso.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===N.length?'Volver a empezar':'Delegar todo el área'};
+const est=()=>{rec();const n=Bz.children.length;$('#dlv').hidden=n>0;$('.dl-z.tu').classList.toggle('fin',n===N.length);$('#dlt').textContent=n===N.length?`Las ${N.length} tareas están en manos del equipo VOICE.`:n?`${n} de ${N.length} tareas delegadas`:'Tus tareas, todavía en tu mesa';$('#dlm').textContent=n===N.length?'Solo queda lo importante: dirigir tu negocio. Del resto nos ocupamos nosotros.':n>3?'Cada vez más tiempo para tu negocio.':'';$('#dlall').textContent=n===N.length?'Volver a empezar':'Delegar todo el área'};
 function mueve(bs,a){const all=$$('.nt'),de=new Map(all.map(x=>[x,x.getBoundingClientRect()]));bs.forEach(x=>a.append(x));[...a.querySelectorAll('.nt')].sort((p,q)=>p.dataset.n-q.dataset.n).forEach(x=>a.append(x));est();if(calm.matches)return;
  all.forEach(x=>{const o=de.get(x),d=x.getBoundingClientRect(),dx=o.left-d.left,dy=o.top-d.top;if(!dx&&!dy)return;const r=getComputedStyle(x).getPropertyValue('--r');x.style.zIndex=bs.includes(x)?3:1;x.animate([{transform:`translate(${dx}px,${dy}px) rotate(${r})`},{transform:`rotate(${r})`}],{duration:bs.includes(x)?520:300,delay:bs.length>1?bs.indexOf(x)*55:0,fill:'backwards',easing:'cubic-bezier(.3,.9,.3,1)'}).onfinish=()=>{x.style.zIndex=''}})}
 $('#dlall').onclick=()=>{const q=A.children.length;mueve(q?[...A.children]:[...Bz.children].sort((a,b)=>a.dataset.n-b.dataset.n),q?Bz:A)};est();
 /* delegar como un vídeo: las tareas pasan solas, se queda un momento y vuelve a empezar */
 {const ajusta=n=>{const ya=Bz.querySelectorAll('.nt').length;if(n>ya){const m=[...A.querySelectorAll('.nt')].sort((a,b)=>a.dataset.n-b.dataset.n).slice(0,n-ya);if(m.length)mueve(m,Bz)}else if(n<ya)mueve([...Bz.querySelectorAll('.nt')],A)};
-let k=0,t=null,viendo=false;const paso=()=>{if(!viendo)return;if(k<N.length){k++;ajusta(k);t=setTimeout(paso,k===N.length?4200:750)}else{k=0;ajusta(0);t=setTimeout(paso,1400)}};
+let k=0,t=null,viendo=false;const paso=()=>{if(!viendo)return;if(k<N.length){k++;ajusta(k);t=setTimeout(paso,k===N.length?6000:750)}else{k=0;ajusta(0);t=setTimeout(paso,1400)}};
 if(calm.matches)ajusta(N.length);
 else if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{viendo=e.isIntersecting;clearTimeout(t);if(viendo)t=setTimeout(paso,600)}),{threshold:.35}).observe($('#dl'))}
 /* comparativa */
